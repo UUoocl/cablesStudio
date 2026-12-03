@@ -1,0 +1,47 @@
+{
+    "id": "8f4a2c1e-9b7d-4e3a-a5f6-1c2d3e4f5a6b",
+    "authorName": "Cables GL",
+    "description": "Send any OBS WebSocket v5 request with dynamically generated input and output ports matching the selected request.",
+    "layout": {
+        "portsIn": [
+            {
+                "type": 2,
+                "name": "obsConnection",
+                "objType": "obsConnection"
+            },
+            {
+                "type": 0,
+                "name": "Category",
+                "subType": "string"
+            },
+            {
+                "type": 0,
+                "name": "Request Type",
+                "subType": "string"
+            },
+            {
+                "type": 1,
+                "name": "Send Request"
+            }
+        ],
+        "portsOut": [
+            {
+                "type": 0,
+                "name": "Success",
+                "subType": "boolean"
+            },
+            {
+                "type": 2,
+                "name": "Raw Result"
+            },
+            {
+                "type": 1,
+                "name": "On Result"
+            },
+            {
+                "type": 5,
+                "name": "Error"
+            }
+        ]
+    }
+}

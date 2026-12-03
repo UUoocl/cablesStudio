@@ -1,0 +1,594 @@
+const FOLLOW_MODES = ["Deadzone", "Center", "Edge Push"];
+const EASING_MODES = [
+    "Exponential",
+    "Ease Out Quad",
+    "Ease Out Cubic",
+    "Ease In Out Quad",
+    "Ease In Out Cubic",
+    "Ease Out Expo"
+];
+const OVERLAY_ANCHORS = [
+    "Full Perimeter",
+    "View Window",
+    "Top",
+    "Bottom",
+    "Left",
+    "Right",
+    "Top-Left",
+    "Top-Right",
+    "Bottom-Left",
+    "Bottom-Right"
+];
+
+const OBS_ALIGN_TOP_LEFT = 5;
+
+const
+    inShow = op.inTriggerButton("Show Editor"),
+    inStoreData = op.inString("Store Data", ""),
+    inSceneName = op.inString("Scene Name", ""),
+    inSources = op.inArray("OBS Sources", []),
+    inMonitors = op.inArray("Monitors", []),
+    inCanvasWidth = op.inInt("Canvas Width", 1920),
+    inCanvasHeight = op.inInt("Canvas Height", 1080),
+    inMouseX = op.inFloat("Mouse X", 0),
+    inMouseY = op.inFloat("Mouse Y", 0),
+    inZoomScale = op.inFloat("Zoom Scale", 1.0),
+    inFollowMode = op.inDropDown("Follow Mode", FOLLOW_MODES, "Deadzone", true),
+    inDeadzone = op.inFloat("Deadzone Margin", 0.2),
+    inSmoothing = op.inFloat("Smoothing", 0.15),
+    inEasing = op.inDropDown("Easing", EASING_MODES, "Exponential", true),
+    inClamp = op.inBool("Clamp to Monitor", true),
+    inUpdate = op.inTrigger("Update"),
+
+    outBatchRequest = op.outObject("Batch Request", null),
+    outTransforms = op.outArray("Transforms", []),
+    outPerimeterBounds = op.outObject("Perimeter Bounds", null),
+    outActiveMonitor = op.outNumber("Active Monitor Index", -1),
+    outViewMouseX = op.outNumber("View Mouse X", 0),
+    outViewMouseY = op.outNumber("View Mouse Y", 0),
+    outViewMouse = op.outObject("View Mouse", null),
+    outTrigger = op.outTrigger("On Transform");
+
+inShow.setUiAttribs({ "hidePort": true });
+inStoreData.setUiAttribs({ "hidePort": true, "greyout": true });
+inFollowMode.set("Deadzone");
+inFollowMode.defaultValue = "Deadzone";
+inEasing.set("Exponential");
+inEasing.defaultValue = "Exponential";
+inZoomScale.setUiAttribs({
+    tooltip: "Zoom multiplier (values < 1.0 zoom out to fit multiple monitors in the OBS canvas)."
+});
+
+let zoomLevel = 1.0;
+let viewX = 0;
+let viewY = 0;
+let viewInitialized = false;
+
+const tweenState = {
+    startX: 0,
+    startY: 0,
+    startZoom: 1.0,
+    targetX: 0,
+    targetY: 0,
+    targetZoom: 1.0,
+    progress: 1.0
+};
+
+const monitorCurrentState = {}; // monitorIndex -> { x, y, scale }
+const lastSentTransforms = {}; // sceneItemId -> { positionX, positionY, scaleX, scaleY }
+
+let editorContainerId = null;
+let editorState = null;
+let editorTab = null;
+let lastPreviewSnapshot = null;
+
+function clamp(val, min, max) {
+    return Math.max(min, Math.min(max, val));
+}
+
+function lerp(a, b, t) {
+    return a + (b - a) * t;
+}
+
+function applyEasing(name, t) {
+    const x = clamp(t, 0, 1);
+    switch (name) {
+    case "Ease Out Quad":
+        return 1 - (1 - x) * (1 - x);
+    case "Ease Out Cubic":
+        return 1 - Math.pow(1 - x, 3);
+    case "Ease In Out Quad":
+        return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+    case "Ease In Out Cubic":
+        return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    case "Ease Out Expo":
+        return x === 1 ? 1 : 1 - Math.pow(2, -10 * x);
+    default:
+        return x;
+    }
+}
+
+function parseStoreData() {
+    const raw = inStoreData.get();
+    if (raw && typeof raw === "string") {
+        try {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+                return {
+                    monitors: (parsed.monitors && typeof parsed.monitors === "object") ? parsed.monitors : {},
+                    overlays: Array.isArray(parsed.overlays) ? parsed.overlays : []
+                };
+            }
+        } catch (e) {}
+    }
+    return { monitors: {}, overlays: [] };
+}
+
+function getSourcesList() {
+    const raw = inSources.get();
+    if (!Array.isArray(raw)) return [];
+    return raw.filter((s) => s && typeof s === "object" && s.sceneItemId !== undefined);
+}
+
+function getMonitorsList() {
+    const raw = inMonitors.get();
+    if (!Array.isArray(raw)) return [];
+    return raw.filter((m) =>
+        m &&
+        typeof m === "object" &&
+        typeof m.monitorWidth === "number" &&
+        typeof m.monitorHeight === "number" &&
+        m.monitorWidth > 0 &&
+        m.monitorHeight > 0
+    );
+}
+
+function findSourceByName(sources, name) {
+    if (!name) return null;
+    for (let i = 0; i < sources.length; i++) {
+        if (sources[i].sourceName === name) return sources[i];
+    }
+    return null;
+}
+
+function getSourceBaseDimensions(source) {
+    const tf = source.sceneItemTransform || {};
+    const w = (typeof tf.sourceWidth === "number" && tf.sourceWidth > 0) ? tf.sourceWidth : (tf.width || 1920);
+    const h = (typeof tf.sourceHeight === "number" && tf.sourceHeight > 0) ? tf.sourceHeight : (tf.height || 1080);
+    return { width: w, height: h };
+}
+
+function findActiveMonitorIndex(monitors, mouseX, mouseY) {
+    if (monitors.length === 0) return -1;
+    for (let i = 0; i < monitors.length; i++) {
+        const m = monitors[i];
+        const mx = m.monitorPositionX || 0;
+        const my = m.monitorPositionY || 0;
+        if (
+            mouseX >= mx &&
+            mouseX < mx + m.monitorWidth &&
+            mouseY >= my &&
+            mouseY < my + m.monitorHeight
+        ) {
+            return m.monitorIndex !== undefined ? m.monitorIndex : i;
+        }
+    }
+    return monitors[0].monitorIndex !== undefined ? monitors[0].monitorIndex : 0;
+}
+
+function computeOverlayTransform(source, perimeterRect, viewRect, currentZoom, anchor) {
+    const base = getSourceBaseDimensions(source);
+
+    if (anchor === "View Window") {
+        return {
+            alignment: OBS_ALIGN_TOP_LEFT,
+            positionX: viewRect.x,
+            positionY: viewRect.y,
+            scaleX: viewRect.width / base.width,
+            scaleY: viewRect.height / base.height
+        };
+    }
+
+    if (anchor === "Full Perimeter") {
+        return {
+            alignment: OBS_ALIGN_TOP_LEFT,
+            positionX: perimeterRect.x,
+            positionY: perimeterRect.y,
+            scaleX: perimeterRect.width / base.width,
+            scaleY: perimeterRect.height / base.height
+        };
+    }
+
+    const scaleX = currentZoom;
+    const scaleY = currentZoom;
+    const w = base.width * scaleX;
+    const h = base.height * scaleY;
+
+    let x = perimeterRect.x;
+    let y = perimeterRect.y;
+
+    switch (anchor) {
+    case "Top":
+        x = perimeterRect.x + (perimeterRect.width - w) / 2;
+        y = perimeterRect.y;
+        break;
+    case "Bottom":
+        x = perimeterRect.x + (perimeterRect.width - w) / 2;
+        y = perimeterRect.y + perimeterRect.height - h;
+        break;
+    case "Left":
+        x = perimeterRect.x;
+        y = perimeterRect.y + (perimeterRect.height - h) / 2;
+        break;
+    case "Right":
+        x = perimeterRect.x + perimeterRect.width - w;
+        y = perimeterRect.y + (perimeterRect.height - h) / 2;
+        break;
+    case "Top-Left":
+        x = perimeterRect.x;
+        y = perimeterRect.y;
+        break;
+    case "Top-Right":
+        x = perimeterRect.x + perimeterRect.width - w;
+        y = perimeterRect.y;
+        break;
+    case "Bottom-Left":
+        x = perimeterRect.x;
+        y = perimeterRect.y + perimeterRect.height - h;
+        break;
+    case "Bottom-Right":
+        x = perimeterRect.x + perimeterRect.width - w;
+        y = perimeterRect.y + perimeterRect.height - h;
+        break;
+    }
+
+    return {
+        alignment: OBS_ALIGN_TOP_LEFT,
+        positionX: x,
+        positionY: y,
+        scaleX,
+        scaleY
+    };
+}
+
+function hasTransformChanged(sceneItemId, tf) {
+    const prev = lastSentTransforms[sceneItemId];
+    if (!prev) return true;
+    return (
+        Math.abs(prev.positionX - tf.positionX) > 0.01 ||
+        Math.abs(prev.positionY - tf.positionY) > 0.01 ||
+        Math.abs(prev.scaleX - tf.scaleX) > 0.0001 ||
+        Math.abs(prev.scaleY - tf.scaleY) > 0.0001
+    );
+}
+
+function updateTransforms() {
+    const monitors = getMonitorsList();
+    const sources = getSourcesList();
+    if (monitors.length === 0 || sources.length === 0) return;
+
+    const store = parseStoreData();
+    const mouseX = inMouseX.get() || 0;
+    const mouseY = inMouseY.get() || 0;
+    outActiveMonitor.set(findActiveMonitorIndex(monitors, mouseX, mouseY));
+
+    // Build list of mapped monitors
+    const mappedMonitors = [];
+    for (let i = 0; i < monitors.length; i++) {
+        const m = monitors[i];
+        const idx = String(m.monitorIndex !== undefined ? m.monitorIndex : i);
+        const cfg = store.monitors[idx];
+        if (!cfg || !cfg.sourceName) continue;
+        const srcObj = findSourceByName(sources, cfg.sourceName);
+        if (!srcObj) continue;
+
+        let resFactor = cfg.resolutionFactor;
+        if (!resFactor || resFactor <= 0) {
+            const base = getSourceBaseDimensions(srcObj);
+            resFactor = base.width / m.monitorWidth;
+        }
+
+        mappedMonitors.push({
+            index: idx,
+            x: m.monitorPositionX || 0,
+            y: m.monitorPositionY || 0,
+            width: m.monitorWidth,
+            height: m.monitorHeight,
+            source: srcObj,
+            sourceName: cfg.sourceName,
+            resolutionFactor: resFactor || 1.0
+        });
+    }
+
+    if (mappedMonitors.length === 0) return;
+
+    const canvasW = Math.max(1, inCanvasWidth.get() || 1920);
+    const canvasH = Math.max(1, inCanvasHeight.get() || 1080);
+    const stageCenterX = canvasW / 2;
+    const stageCenterY = canvasH / 2;
+
+    const rawZoom = inZoomScale.get();
+    const targetZoom = Math.max(0.05, (typeof rawZoom === "number" && rawZoom > 0) ? rawZoom : 1.0);
+    const smoothing = clamp(inSmoothing.get() || 0, 0, 0.99);
+    const alpha = smoothing > 0 ? (1 - smoothing) : 1;
+    const easing = inEasing.get() || "Exponential";
+
+    const layoutMinX = Math.min(...mappedMonitors.map((m) => m.x));
+    const layoutMaxX = Math.max(...mappedMonitors.map((m) => m.x + m.width));
+    const layoutMinY = Math.min(...mappedMonitors.map((m) => m.y));
+    const layoutMaxY = Math.max(...mappedMonitors.map((m) => m.y + m.height));
+    const layoutW = layoutMaxX - layoutMinX;
+    const layoutH = layoutMaxY - layoutMinY;
+
+    if (!viewInitialized) {
+        zoomLevel = targetZoom;
+        viewX = (layoutMinX + layoutMaxX) / 2 - stageCenterX;
+        viewY = (layoutMinY + layoutMaxY) / 2 - stageCenterY;
+        tweenState.startX = tweenState.targetX = viewX;
+        tweenState.startY = tweenState.targetY = viewY;
+        tweenState.startZoom = tweenState.targetZoom = zoomLevel;
+        tweenState.progress = 1.0;
+        viewInitialized = true;
+    }
+
+    const mode = inFollowMode.get() || "Deadzone";
+    const marginFrac = clamp(inDeadzone.get() || 0, 0, 0.45);
+    const evalZoom = easing === "Exponential" ? lerp(zoomLevel, targetZoom, alpha) : targetZoom;
+    const bbHalfX = (canvasW * (0.5 - marginFrac)) / evalZoom;
+    const bbHalfY = (canvasH * (0.5 - marginFrac)) / evalZoom;
+
+    const targetViewX = mouseX - stageCenterX;
+    const targetViewY = mouseY - stageCenterY;
+
+    let desiredViewX = viewX;
+    let desiredViewY = viewY;
+
+    if (mode === "Center") {
+        desiredViewX = targetViewX;
+        desiredViewY = targetViewY;
+    } else if (mode === "Edge Push") {
+        if (Math.abs(targetViewX - viewX) > bbHalfX) {
+            desiredViewX = targetViewX - Math.sign(targetViewX - viewX) * bbHalfX;
+        }
+        if (Math.abs(targetViewY - viewY) > bbHalfY) {
+            desiredViewY = targetViewY - Math.sign(targetViewY - viewY) * bbHalfY;
+        }
+    } else {
+        // Deadzone (default)
+        const followX = (layoutW * evalZoom) > canvasW;
+        const followY = (layoutH * evalZoom) > canvasH;
+
+        if (followX && Math.abs(targetViewX - viewX) > bbHalfX) {
+            desiredViewX = targetViewX - Math.sign(targetViewX - viewX) * bbHalfX;
+        } else if (!followX) {
+            desiredViewX = (layoutMinX + layoutMaxX) / 2 - stageCenterX;
+        }
+
+        if (followY && Math.abs(targetViewY - viewY) > bbHalfY) {
+            desiredViewY = targetViewY - Math.sign(targetViewY - viewY) * bbHalfY;
+        } else if (!followY) {
+            desiredViewY = (layoutMinY + layoutMaxY) / 2 - stageCenterY;
+        }
+    }
+
+    // Clamp to combined outer perimeter if enabled
+    if (inClamp.get()) {
+        const limitX1 = layoutMinX - stageCenterX + stageCenterX / evalZoom;
+        const limitX2 = layoutMaxX - stageCenterX - stageCenterX / evalZoom;
+        const limitY1 = layoutMinY - stageCenterY + stageCenterY / evalZoom;
+        const limitY2 = layoutMaxY - stageCenterY - stageCenterY / evalZoom;
+
+        if (limitX1 <= limitX2) {
+            desiredViewX = clamp(desiredViewX, limitX1, limitX2);
+        } else {
+            desiredViewX = (layoutMinX + layoutMaxX) / 2 - stageCenterX;
+        }
+
+        if (limitY1 <= limitY2) {
+            desiredViewY = clamp(desiredViewY, limitY1, limitY2);
+        } else {
+            desiredViewY = (layoutMinY + layoutMaxY) / 2 - stageCenterY;
+        }
+    }
+
+    if (smoothing <= 0) {
+        zoomLevel = targetZoom;
+        viewX = desiredViewX;
+        viewY = desiredViewY;
+        tweenState.progress = 1.0;
+    } else if (easing === "Exponential") {
+        zoomLevel = evalZoom;
+        if (Math.abs(zoomLevel - targetZoom) < 0.0005) zoomLevel = targetZoom;
+        viewX = lerp(viewX, desiredViewX, alpha);
+        viewY = lerp(viewY, desiredViewY, alpha);
+    } else {
+        const targetChanged =
+            Math.abs(desiredViewX - tweenState.targetX) > 0.5 ||
+            Math.abs(desiredViewY - tweenState.targetY) > 0.5 ||
+            Math.abs(targetZoom - tweenState.targetZoom) > 0.001;
+
+        if (targetChanged) {
+            tweenState.startX = viewX;
+            tweenState.startY = viewY;
+            tweenState.startZoom = zoomLevel;
+            tweenState.targetX = desiredViewX;
+            tweenState.targetY = desiredViewY;
+            tweenState.targetZoom = targetZoom;
+            tweenState.progress = tweenState.progress >= 1.0 ? 0.0 : Math.min(tweenState.progress, 0.25);
+        }
+
+        tweenState.progress = Math.min(1.0, tweenState.progress + alpha);
+        const eased = applyEasing(easing, tweenState.progress);
+        viewX = lerp(tweenState.startX, tweenState.targetX, eased);
+        viewY = lerp(tweenState.startY, tweenState.targetY, eased);
+        zoomLevel = lerp(tweenState.startZoom, tweenState.targetZoom, eased);
+    }
+
+    const sceneName = (inSceneName.get() || "").trim();
+    const computedTransforms = [];
+    const batchRequests = [];
+
+    function pushTransform(source, tf) {
+        computedTransforms.push({
+            sourceName: source.sourceName,
+            sceneItemId: source.sceneItemId,
+            sceneItemTransform: tf
+        });
+
+        if (hasTransformChanged(source.sceneItemId, tf)) {
+            lastSentTransforms[source.sceneItemId] = {
+                positionX: tf.positionX,
+                positionY: tf.positionY,
+                scaleX: tf.scaleX,
+                scaleY: tf.scaleY
+            };
+            const reqData = {
+                sceneItemId: source.sceneItemId,
+                sceneItemTransform: tf
+            };
+            if (sceneName) reqData.sceneName = sceneName;
+            batchRequests.push({
+                requestType: "SetSceneItemTransform",
+                requestData: reqData
+            });
+        }
+    }
+
+    // 1. Transform all mapped monitor sources
+    const previewMonitors = [];
+    for (let i = 0; i < mappedMonitors.length; i++) {
+        const mon = mappedMonitors[i];
+        const targetScale = zoomLevel / mon.resolutionFactor;
+        const targetX = stageCenterX - (stageCenterX + viewX - mon.x) * zoomLevel;
+        const targetY = stageCenterY - (stageCenterY + viewY - mon.y) * zoomLevel;
+
+        let cur = monitorCurrentState[mon.index];
+        if (!cur) {
+            cur = { x: targetX, y: targetY, scale: targetScale };
+            monitorCurrentState[mon.index] = cur;
+        } else {
+            cur.x = targetX;
+            cur.y = targetY;
+            cur.scale = targetScale;
+        }
+
+        pushTransform(mon.source, {
+            alignment: OBS_ALIGN_TOP_LEFT,
+            positionX: cur.x,
+            positionY: cur.y,
+            scaleX: cur.scale,
+            scaleY: cur.scale
+        });
+
+        previewMonitors.push({
+            sourceName: mon.sourceName,
+            x: cur.x,
+            y: cur.y,
+            width: mon.width * zoomLevel,
+            height: mon.height * zoomLevel
+        });
+    }
+
+    // 2. Combined Outer Perimeter Bounds
+    const perimeterRect = {
+        x: stageCenterX - (stageCenterX + viewX - layoutMinX) * zoomLevel,
+        y: stageCenterY - (stageCenterY + viewY - layoutMinY) * zoomLevel,
+        width: layoutW * zoomLevel,
+        height: layoutH * zoomLevel
+    };
+    outPerimeterBounds.set(perimeterRect);
+
+    // 3. Relative mouse position in the OBS view window
+    const viewMouseX = stageCenterX + (mouseX - (stageCenterX + viewX)) * zoomLevel;
+    const viewMouseY = stageCenterY + (mouseY - (stageCenterY + viewY)) * zoomLevel;
+    outViewMouseX.set(viewMouseX);
+    outViewMouseY.set(viewMouseY);
+    outViewMouse.set({
+        x: viewMouseX,
+        y: viewMouseY,
+        normX: viewMouseX / canvasW,
+        normY: viewMouseY / canvasH
+    });
+
+    // 4. Transform all configured perimeter / view-window overlays
+    const viewRect = { x: 0, y: 0, width: canvasW, height: canvasH };
+    const overlays = store.overlays || [];
+    for (let i = 0; i < overlays.length; i++) {
+        const ov = overlays[i];
+        if (!ov || !ov.sourceName) continue;
+        const ovSource = findSourceByName(sources, ov.sourceName);
+        if (!ovSource) continue;
+        const tf = computeOverlayTransform(ovSource, perimeterRect, viewRect, zoomLevel, ov.anchor || "Full Perimeter");
+        pushTransform(ovSource, tf);
+    }
+
+    outTransforms.set(computedTransforms);
+
+    lastPreviewSnapshot = {
+        zoomLevel,
+        monitors: previewMonitors,
+        perimeter: perimeterRect,
+        deadzoneRect: mode === "Center" ? null : {
+            x: canvasW * marginFrac,
+            y: canvasH * marginFrac,
+            width: canvasW * (1 - marginFrac * 2),
+            height: canvasH * (1 - marginFrac * 2)
+        },
+        cursor: {
+            x: viewMouseX,
+            y: viewMouseY
+        }
+    };
+
+    if (typeof CABLES !== "undefined" && CABLES.UI && editorState && typeof editorState.drawPreview === "function") {
+        editorState.drawPreview();
+    }
+
+    if (batchRequests.length > 0) {
+        outBatchRequest.set({ requests: batchRequests });
+        outTrigger.trigger();
+    }
+}
+
+function openEditorTab() {
+    if (typeof CABLES === "undefined" || !CABLES.UI) return;
+
+    const containerId = "obs-mouse-follow-editor-" + op.id;
+    const tabName = "Mouse Follow " + op.id.substring(0, 6);
+    const html = `<div id="${containerId}" style="width:100%;height:100%;overflow:hidden;"></div>`;
+    const tab = new CABLES.UI.Tab(tabName, { "icon": "edit", "padding": false, "singleton": true });
+
+    gui.mainTabs.addTab(tab, true);
+    tab.html(html);
+    gui.maintabPanel.show(true);
+
+    editorContainerId = containerId;
+    editorTab = tab;
+    editorState = null;
+
+    const container = document.getElementById(containerId);
+    if (container && typeof initMouseFollowEditor === "function") {
+        editorState = initMouseFollowEditor(container);
+    }
+}
+
+function refreshEditorIfOpen() {
+    if (typeof CABLES !== "undefined" && CABLES.UI && editorState && typeof editorState.renderLists === "function") {
+        editorState.renderLists();
+        editorState.drawPreview();
+    }
+}
+
+inShow.onTriggered = openEditorTab;
+inMonitors.onChange = refreshEditorIfOpen;
+inSources.onChange = refreshEditorIfOpen;
+inUpdate.onTriggered = updateTransforms;
+
+op.onDelete = () => {
+    if (editorTab && typeof gui !== "undefined" && gui && gui.mainTabs && typeof gui.mainTabs.closeTab === "function") {
+        gui.mainTabs.closeTab(editorTab.id);
+    }
+    editorTab = null;
+    editorState = null;
+    editorContainerId = null;
+};

@@ -6,7 +6,7 @@
     "userId": "6a5204fba38f50d1a7edfab5",
     "cachedUsername": "",
     "created": 1783760123008,
-    "updated": 1794781117651,
+    "updated": 1795055022973,
     "visibility": "private",
     "ops": [
         {
@@ -20,8 +20,8 @@
                 "comment_title": "Normalize Position",
                 "title": "Normalize Position",
                 "translate": {
-                    "x": -694.5104324961562,
-                    "y": -341.9967280108853
+                    "x": -1577.856765145891,
+                    "y": -321.9779417772906
                 },
                 "area": {
                     "w": 432.5031019745726,
@@ -44,8 +44,8 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": -418.29844421749044,
-                    "y": -250.46083213584095
+                    "x": -1301.6447768672251,
+                    "y": -230.44204590224624
                 },
                 "comment": "y"
             },
@@ -101,8 +101,8 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": -637.2000026146411,
-                    "y": -243.58054140615877
+                    "x": -1520.5463352643758,
+                    "y": -223.56175517256406
                 },
                 "comment": "x"
             },
@@ -160,8 +160,8 @@
                 "comment_title": "mapRange",
                 "comment_text": "Set the old min and max to the screen area to capture.\nExample. main screen \nx min 0, max 1920\ny min 0, max 1200\n\nset the new min and max to 0 and 1.    ",
                 "translate": {
-                    "x": -647.5482769026651,
-                    "y": -201.15827067959492
+                    "x": -1534.9751963144865,
+                    "y": -181.1394844460002
                 }
             },
             "portsIn": [
@@ -186,8 +186,8 @@
                 "comment_title": "Clicks",
                 "title": "Clicks",
                 "translate": {
-                    "x": -192.53053786475812,
-                    "y": 51.975130174569586
+                    "x": -1075.8768705144928,
+                    "y": 71.9939164081643
                 },
                 "area": {
                     "w": 310.1728659537796,
@@ -213,8 +213,8 @@
                 "comment_title": "Position",
                 "title": "Position",
                 "translate": {
-                    "x": -763.9267209677523,
-                    "y": 59.74933472371299
+                    "x": -1647.273053617487,
+                    "y": 79.7681209573077
                 },
                 "area": {
                     "w": 457.4773623163133,
@@ -237,8 +237,8 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": -716.0756107573138,
-                    "y": -648.0516241511618
+                    "x": -1585.080894034238,
+                    "y": -628.0328379175671
                 }
             },
             "portsIn": [
@@ -281,8 +281,8 @@
             "uiAttribs": {
                 "extendTitlePort": "Key",
                 "translate": {
-                    "x": -716.0756107573138,
-                    "y": 270.82183483346967
+                    "x": -1585.080894034238,
+                    "y": 290.8406210670644
                 }
             },
             "portsIn": [
@@ -318,8 +318,8 @@
             "uiAttribs": {
                 "extendTitlePort": "Key",
                 "translate": {
-                    "x": -716.0756107573138,
-                    "y": 152.67411553502484
+                    "x": -1585.080894034238,
+                    "y": 172.69290176861955
                 }
             },
             "portsIn": [
@@ -351,8 +351,8 @@
             "uiAttribs": {
                 "extendTitlePort": "Key",
                 "translate": {
-                    "x": -716.0756107573138,
-                    "y": -471.3047317375731
+                    "x": -1585.080894034238,
+                    "y": -451.2859455039784
                 }
             },
             "portsIn": [
@@ -384,8 +384,8 @@
             "uiAttribs": {
                 "extendTitlePort": "Key",
                 "translate": {
-                    "x": -716.0756107573138,
-                    "y": 207.04412861106584
+                    "x": -1585.080894034238,
+                    "y": 227.06291484466055
                 }
             },
             "portsIn": [
@@ -412,12 +412,12 @@
             "opId": "7f8a1b2c-3d4e-5f6a-7b8c-9d0e1f2a3b4c",
             "id": "7x4vi10nq",
             "attribs": {
-                "area": "mjq0g2aoj"
+                "area": "fskseukgi"
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 2701.29770561608,
-                    "y": -1924.5620579012527
+                    "x": 2244.6032642112623,
+                    "y": -3041.6568498469433
                 }
             },
             "portsIn": [
@@ -431,7 +431,7 @@
                 },
                 {
                     "name": "Collection",
-                    "value": "screenRecording"
+                    "value": "cablesStudio"
                 },
                 {
                     "name": "Debug Port",
@@ -453,11 +453,25 @@
                 },
                 {
                     "name": "OBS Port",
-                    "value": "4455"
+                    "links": [
+                        {
+                            "portIn": "Port",
+                            "portOut": "OBS Port",
+                            "objIn": "ir3iry8gw",
+                            "objOut": "7x4vi10nq"
+                        }
+                    ]
                 },
                 {
                     "name": "Password",
-                    "value": "ad6bb443-548c-4732-83a1-08758bc3cdb7"
+                    "links": [
+                        {
+                            "portIn": "Password",
+                            "portOut": "Password",
+                            "objIn": "ir3iry8gw",
+                            "objOut": "7x4vi10nq"
+                        }
+                    ]
                 },
                 {
                     "name": "Error",
@@ -473,8 +487,8 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": -172.97880110861718,
-                    "y": -1045.369315849567
+                    "x": -1041.9840843855413,
+                    "y": -1025.3505296159724
                 }
             },
             "portsIn": [
@@ -612,8 +626,8 @@
                 "comment_title": "Scroll",
                 "title": "Scroll",
                 "translate": {
-                    "x": 193.716633942896,
-                    "y": 64.63712231962973
+                    "x": -689.6296987068387,
+                    "y": 84.65590855322444
                 },
                 "area": {
                     "w": 308.1978489296999,
@@ -637,8 +651,8 @@
             "uiAttribs": {
                 "extendTitlePort": "Key",
                 "translate": {
-                    "x": 230.98648465019892,
-                    "y": 243.37033232874626
+                    "x": -638.0187986267254,
+                    "y": 263.38911856234097
                 }
             },
             "portsIn": [
@@ -656,8 +670,8 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": -465.2084624253512,
-                    "y": -699.5944980847523
+                    "x": -1348.5547950750858,
+                    "y": -679.5757118511576
                 }
             },
             "portsOut": [
@@ -694,8 +708,8 @@
             "uiAttribs": {
                 "extendTitlePort": "Key",
                 "translate": {
-                    "x": -124.97880110861718,
-                    "y": 269.1346455815409
+                    "x": -993.9840843855415,
+                    "y": 289.1534318151356
                 }
             },
             "portsIn": [
@@ -726,8 +740,8 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": -76.97880110861718,
-                    "y": 173.10181550182494
+                    "x": -945.9840843855415,
+                    "y": 193.12060173541965
                 }
             },
             "portsIn": [
@@ -758,8 +772,8 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": -100.97880110861718,
-                    "y": 215.59846350689156
+                    "x": -969.9840843855415,
+                    "y": 235.61724974048627
                 }
             },
             "portsIn": [
@@ -813,8 +827,8 @@
             "uiAttribs": {
                 "extendTitlePort": "Key",
                 "translate": {
-                    "x": -124.97880110861718,
-                    "y": 321.82461634984315
+                    "x": -993.9840843855415,
+                    "y": 341.84340258343786
                 }
             },
             "portsIn": [
@@ -845,8 +859,8 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": -503.8903969912003,
-                    "y": -527.4351831438662
+                    "x": -1387.236729640935,
+                    "y": -507.4163969102715
                 }
             },
             "portsIn": [
@@ -914,8 +928,8 @@
             "uiAttribs": {
                 "extendTitlePort": "Key",
                 "translate": {
-                    "x": 230.98648465019892,
-                    "y": 169.94531979692056
+                    "x": -638.0187986267254,
+                    "y": 189.96410603051527
                 }
             },
             "portsIn": [
@@ -949,8 +963,8 @@
                 "comment_title": "Mouse Object",
                 "title": "Mouse Object",
                 "translate": {
-                    "x": -750.4886335204205,
-                    "y": -795.5013819104809
+                    "x": -1633.8349661701552,
+                    "y": -775.4825956768861
                 },
                 "area": {
                     "w": 425.28401624245816,
@@ -1110,18 +1124,12 @@
                             "portOut": "On WS Message",
                             "objIn": "k28eenlrx",
                             "objOut": "esgruuzis"
-                        },
-                        {
-                            "portIn": "Trigger",
-                            "portOut": "On WS Message",
-                            "objIn": "l30fgf7ks",
-                            "objOut": "esgruuzis"
                         }
                     ]
                 },
                 {
                     "name": "WS Message Channel",
-                    "value": "clientRegistry"
+                    "value": ""
                 },
                 {
                     "name": "WS Message Data",
@@ -1135,14 +1143,14 @@
                         {
                             "portIn": "Object",
                             "portOut": "WS Message Data",
-                            "objIn": "lu59i09gd",
+                            "objIn": "u6l67518i",
                             "objOut": "esgruuzis"
                         }
                     ]
                 },
                 {
                     "name": "WS Active Clients",
-                    "value": 0
+                    "value": 6
                 },
                 {
                     "name": "Error",
@@ -1177,8 +1185,8 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 2713.29770561608,
-                    "y": -1877.1735664906184
+                    "x": 2832.516616202162,
+                    "y": -1853.3297843734022
                 }
             },
             "portsIn": [
@@ -1261,8 +1269,8 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 1092.0076445592122,
-                    "y": 45.98510662801985
+                    "x": 1078.6148903662265,
+                    "y": 46.72266025400244
                 }
             },
             "portsIn": [
@@ -1306,6 +1314,18 @@
                             "portIn": "MIDI Event In",
                             "portOut": "CC",
                             "objIn": "x4tj0m2f3",
+                            "objOut": "cgna8axrr"
+                        },
+                        {
+                            "portIn": "MIDI Event In",
+                            "portOut": "CC",
+                            "objIn": "grbm3q89p",
+                            "objOut": "cgna8axrr"
+                        },
+                        {
+                            "portIn": "MIDI Event In",
+                            "portOut": "CC",
+                            "objIn": "cd7pn8z03",
                             "objOut": "cgna8axrr"
                         }
                     ]
@@ -1399,8 +1419,8 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 2183.4121921898495,
-                    "y": 516.0297537007443
+                    "x": 2026.6522821538138,
+                    "y": 621.2671758228382
                 }
             },
             "portsOut": [
@@ -1429,8 +1449,8 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 2183.4121921898495,
-                    "y": 573.4987368206243
+                    "x": 2026.6522821538138,
+                    "y": 678.7361589427182
                 }
             },
             "portsIn": [
@@ -1963,59 +1983,59 @@
                 },
                 {
                     "name": "Output 2",
-                    "value": 57
+                    "value": 5
                 },
                 {
                     "name": "Output 3",
-                    "value": 57
+                    "value": 5
                 },
                 {
                     "name": "Output 4",
-                    "value": 57
+                    "value": 5
                 },
                 {
                     "name": "Output 5",
-                    "value": 57
+                    "value": 5
                 },
                 {
                     "name": "Output 6",
-                    "value": 57
+                    "value": 5
                 },
                 {
                     "name": "Output 7",
-                    "value": 57
+                    "value": 5
                 },
                 {
                     "name": "Output 8",
-                    "value": 57
+                    "value": 5
                 },
                 {
                     "name": "Output 9",
-                    "value": 57
+                    "value": 5
                 },
                 {
                     "name": "Output 10",
-                    "value": 57
+                    "value": 5
                 },
                 {
                     "name": "Output 11",
-                    "value": 57
+                    "value": 5
                 },
                 {
                     "name": "Output 12",
-                    "value": 57
+                    "value": 5
                 },
                 {
                     "name": "Output 13",
-                    "value": 57
+                    "value": 5
                 },
                 {
                     "name": "Output 14",
-                    "value": 57
+                    "value": 5
                 },
                 {
                     "name": "Output 15",
-                    "value": 57
+                    "value": 5
                 }
             ]
         },
@@ -2030,8 +2050,8 @@
                 "comment_title": "Mouse Input",
                 "title": "Mouse Input",
                 "translate": {
-                    "x": -851,
-                    "y": -1086.1260986448874
+                    "x": -1734.3463326497347,
+                    "y": -1066.1073124112927
                 },
                 "area": {
                     "w": 1429.0962192915772,
@@ -2342,8 +2362,8 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 218.15406317749125,
-                    "y": -583.3815396510018
+                    "x": -650.851220099433,
+                    "y": -563.3627534174071
                 }
             },
             "portsOut": [
@@ -2380,8 +2400,8 @@
             "uiAttribs": {
                 "title": "var set",
                 "translate": {
-                    "x": 230.15406317749125,
-                    "y": -513.8620515326114
+                    "x": -638.851220099433,
+                    "y": -493.8432652990167
                 }
             },
             "portsIn": [
@@ -2433,8 +2453,8 @@
             "uiAttribs": {
                 "title": ">varWsTrigger",
                 "translate": {
-                    "x": 218.15406317749125,
-                    "y": -479.2537997634083
+                    "x": -650.851220099433,
+                    "y": -459.2350135298136
                 }
             },
             "portsIn": [
@@ -2488,8 +2508,8 @@
                 "comment_title": "Mouse Output",
                 "title": "Mouse Output",
                 "translate": {
-                    "x": 148.46946213524188,
-                    "y": -710.3446459089018
+                    "x": -734.8768705144928,
+                    "y": -690.3258596753071
                 },
                 "area": {
                     "w": 380.063702326505,
@@ -2533,8 +2553,8 @@
             "uiAttribs": {
                 "title": "var get",
                 "translate": {
-                    "x": 2268.880034775186,
-                    "y": -780.9394327968619
+                    "x": 2269.55311564171,
+                    "y": -814.5934761230815
                 }
             },
             "portsIn": [
@@ -2566,8 +2586,8 @@
             "uiAttribs": {
                 "title": ">varControlSettingTrigger",
                 "translate": {
-                    "x": 2307.1204301251655,
-                    "y": -744.8692621455156
+                    "x": 2306.4473492586408,
+                    "y": -757.657798609479
                 }
             },
             "portsIn": [
@@ -2658,8 +2678,8 @@
                 "comment_title": "MIDI to Overlay Settings",
                 "title": "MIDI to Overlay Settings",
                 "translate": {
-                    "x": 723.0689042977699,
-                    "y": -33.91619275542189
+                    "x": 590,
+                    "y": -41.584313383700675
                 },
                 "area": {
                     "w": 2458.1225430937784,
@@ -2709,8 +2729,8 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 3612.4901153851324,
-                    "y": -150.4460856742354
+                    "x": 3894.586270686013,
+                    "y": -111.05688583079987
                 }
             },
             "portsIn": [
@@ -2762,12 +2782,6 @@
                     "name": "Event Key Index",
                     "links": [
                         {
-                            "portIn": "Index",
-                            "portOut": "Event Key Index",
-                            "objIn": "3efxicjjl",
-                            "objOut": "mbkhw4v2i"
-                        },
-                        {
                             "portIn": "Number 0",
                             "portOut": "Event Key Index",
                             "objIn": "fsldof1gn",
@@ -2777,6 +2791,12 @@
                             "portIn": "Key Index",
                             "portOut": "Event Key Index",
                             "objIn": "lx50khphi",
+                            "objOut": "mbkhw4v2i"
+                        },
+                        {
+                            "portIn": "Index",
+                            "portOut": "Event Key Index",
+                            "objIn": "bjhr6mpdv",
                             "objOut": "mbkhw4v2i"
                         }
                     ]
@@ -2814,8 +2834,8 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 3806.376550696476,
-                    "y": 100.24921576601332
+                    "x": 4081.5885523045263,
+                    "y": 165.69597224597646
                 }
             },
             "portsIn": [
@@ -3009,8 +3029,8 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 3896.3803858584047,
-                    "y": 230.42835298476064
+                    "x": 4171.592387466454,
+                    "y": 295.8751094647238
                 }
             },
             "portsIn": [
@@ -3045,8 +3065,8 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 3896.3803858584047,
-                    "y": 160.32651396454253
+                    "x": 4171.592387466454,
+                    "y": 225.77327044450567
                 }
             },
             "portsIn": [
@@ -3164,8 +3184,8 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 3806.376550696476,
-                    "y": -156.2569169903809
+                    "x": 4081.5885523045263,
+                    "y": -90.81016051041775
                 }
             },
             "portsOut": [
@@ -3201,8 +3221,8 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 3818.376550696476,
-                    "y": -75.54685093366996
+                    "x": 4093.5885523045263,
+                    "y": -10.100094453706816
                 }
             },
             "portsIn": [
@@ -3292,59 +3312,59 @@
                 },
                 {
                     "name": "Output 2",
-                    "value": 0
+                    "value": 14
                 },
                 {
                     "name": "Output 3",
-                    "value": 0
+                    "value": 14
                 },
                 {
                     "name": "Output 4",
-                    "value": 0
+                    "value": 14
                 },
                 {
                     "name": "Output 5",
-                    "value": 0
+                    "value": 14
                 },
                 {
                     "name": "Output 6",
-                    "value": 0
+                    "value": 14
                 },
                 {
                     "name": "Output 7",
-                    "value": 0
+                    "value": 14
                 },
                 {
                     "name": "Output 8",
-                    "value": 0
+                    "value": 14
                 },
                 {
                     "name": "Output 9",
-                    "value": 0
+                    "value": 14
                 },
                 {
                     "name": "Output 10",
-                    "value": 0
+                    "value": 14
                 },
                 {
                     "name": "Output 11",
-                    "value": 0
+                    "value": 14
                 },
                 {
                     "name": "Output 12",
-                    "value": 0
+                    "value": 14
                 },
                 {
                     "name": "Output 13",
-                    "value": 0
+                    "value": 14
                 },
                 {
                     "name": "Output 14",
-                    "value": 0
+                    "value": 14
                 },
                 {
                     "name": "Output 15",
-                    "value": 0
+                    "value": 14
                 }
             ]
         },
@@ -3356,8 +3376,8 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 3758.376550696476,
-                    "y": -427.59636538687096
+                    "x": 4033.5885523045263,
+                    "y": -362.1496089069078
                 }
             },
             "portsIn": [
@@ -3419,8 +3439,8 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 3758.376550696476,
-                    "y": -236.02109206595878
+                    "x": 4033.5885523045263,
+                    "y": -170.57433558599564
                 }
             },
             "portsIn": [
@@ -3447,7 +3467,7 @@
                 },
                 {
                     "name": "bs between",
-                    "value": 1
+                    "value": 0
                 }
             ]
         },
@@ -3459,8 +3479,8 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 3770.376550696476,
-                    "y": -312.10391712508704
+                    "x": 4045.5885523045263,
+                    "y": -246.6571606451239
                 }
             },
             "portsIn": [
@@ -3539,15 +3559,15 @@
                 },
                 {
                     "name": "Output 1",
-                    "value": 0
+                    "value": 15
                 },
                 {
                     "name": "Output 2",
-                    "value": 0
+                    "value": 15
                 },
                 {
                     "name": "Output 3",
-                    "value": 0
+                    "value": 15
                 },
                 {
                     "name": "Output 4",
@@ -3562,47 +3582,47 @@
                 },
                 {
                     "name": "Output 5",
-                    "value": 0
+                    "value": 15
                 },
                 {
                     "name": "Output 6",
-                    "value": 0
+                    "value": 15
                 },
                 {
                     "name": "Output 7",
-                    "value": 0
+                    "value": 15
                 },
                 {
                     "name": "Output 8",
-                    "value": 0
+                    "value": 15
                 },
                 {
                     "name": "Output 9",
-                    "value": 0
+                    "value": 15
                 },
                 {
                     "name": "Output 10",
-                    "value": 0
+                    "value": 15
                 },
                 {
                     "name": "Output 11",
-                    "value": 0
+                    "value": 15
                 },
                 {
                     "name": "Output 12",
-                    "value": 0
+                    "value": 15
                 },
                 {
                     "name": "Output 13",
-                    "value": 0
+                    "value": 15
                 },
                 {
                     "name": "Output 14",
-                    "value": 0
+                    "value": 15
                 },
                 {
                     "name": "Output 15",
-                    "value": 0
+                    "value": 15
                 }
             ]
         },
@@ -3615,8 +3635,8 @@
             "uiAttribs": {
                 "mathTitle": true,
                 "translate": {
-                    "x": 3770.376550696476,
-                    "y": -370.31937489551615
+                    "x": 4045.5885523045263,
+                    "y": -304.872618415553
                 }
             },
             "portsIn": [
@@ -3648,8 +3668,8 @@
             "uiAttribs": {
                 "title": ">stream deck key loop",
                 "translate": {
-                    "x": 3794.376550696476,
-                    "y": 352.7444402470335
+                    "x": 4069.5885523045263,
+                    "y": 418.1911967269966
                 }
             },
             "portsIn": [
@@ -3668,8 +3688,8 @@
             "uiAttribs": {
                 "title": ">stream deck key loop",
                 "translate": {
-                    "x": 3946.0033242062987,
-                    "y": -528.5590034818961
+                    "x": 4231.097788779853,
+                    "y": -418.67135707966827
                 }
             },
             "portsIn": [
@@ -3703,8 +3723,8 @@
                 "resizableY": false,
                 "stretchPorts": true,
                 "translate": {
-                    "x": 3746.376550696476,
-                    "y": -533.9688333839863
+                    "x": 4021.5885523045263,
+                    "y": -424.0811869817585
                 }
             },
             "portsOut": [
@@ -3743,12 +3763,12 @@
                 "comment_title": "Stream Deck-Load Button Textures",
                 "title": "Stream Deck-Load Button Textures",
                 "translate": {
-                    "x": 3577.0146889041152,
-                    "y": -697.2049551145387
+                    "x": 3227.9653210109786,
+                    "y": -638.4706864786745
                 },
                 "area": {
-                    "w": 768.244402099167,
-                    "h": 1106.8789831908593,
+                    "w": 1471.0628173858058,
+                    "h": 1158.758109908975,
                     "id": "ntmdroh1u"
                 },
                 "color": "#db88ff"
@@ -3768,8 +3788,8 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 3770.376550696476,
-                    "y": -601.577958380291
+                    "x": 4045.5885523045263,
+                    "y": -491.69031197806316
                 }
             },
             "portsIn": [
@@ -3804,8 +3824,8 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 3646.611071531992,
-                    "y": -594.0570888818038
+                    "x": 3931.705536105545,
+                    "y": -484.169442479576
                 }
             },
             "portsOut": [
@@ -3988,7 +4008,7 @@
             "portsOut": [
                 {
                     "name": "Index 0 Value",
-                    "value": 0.112
+                    "value": 0
                 },
                 {
                     "name": "Index 1 Value",
@@ -4025,23 +4045,23 @@
                 },
                 {
                     "name": "Index 4 Value",
-                    "value": 0
+                    "value": 1
                 },
                 {
                     "name": "Index 5 Value",
-                    "value": 0.128
+                    "value": 1
                 },
                 {
                     "name": "Index 6 Value",
-                    "value": 0
+                    "value": 1
                 },
                 {
                     "name": "Index 7 Value",
-                    "value": 0.104
+                    "value": 1
                 },
                 {
                     "name": "Index 8 Value",
-                    "value": 0.128
+                    "value": 1
                 },
                 {
                     "name": "Index 9 Value",
@@ -4474,8 +4494,8 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 3782.376550696476,
-                    "y": 289.2326594821874
+                    "x": 4057.5885523045263,
+                    "y": 354.67941596215053
                 }
             },
             "portsIn": [
@@ -4506,7 +4526,7 @@
                 },
                 {
                     "name": "Actual FPS",
-                    "value": 0
+                    "value": 14
                 }
             ]
         },
@@ -4751,8 +4771,8 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 2195.4121921898495,
-                    "y": 456.02241303033543
+                    "x": 2038.6522821538138,
+                    "y": 561.2598351524293
                 }
             },
             "portsIn": [
@@ -5204,11 +5224,13 @@
         {
             "opId": "5199b608-e895-420f-9391-da8e10370b2e",
             "id": "3efxicjjl",
-            "attribs": {},
+            "attribs": {
+                "area": "udrt988iv"
+            },
             "uiAttribs": {
                 "translate": {
-                    "x": 1858.2747630602644,
-                    "y": -237.80568109400602
+                    "x": 3432.0791183934944,
+                    "y": -323.35035402009663
                 }
             },
             "portsOut": [
@@ -5216,9 +5238,9 @@
                     "name": "Result",
                     "links": [
                         {
-                            "portIn": "String 0",
+                            "portIn": "String",
                             "portOut": "Result",
-                            "objIn": "yttb27elc",
+                            "objIn": "91k5d1tq8",
                             "objOut": "3efxicjjl"
                         }
                     ]
@@ -5232,11 +5254,13 @@
         {
             "opId": "4a053e7a-6b00-4e71-bd51-90cdb190994c",
             "id": "91k5d1tq8",
-            "attribs": {},
+            "attribs": {
+                "area": "udrt988iv"
+            },
             "uiAttribs": {
                 "translate": {
-                    "x": 2223.3505097496445,
-                    "y": -117.26703932847505
+                    "x": 3432.0791183934944,
+                    "y": -251.26125729825412
                 },
                 "comment": "stream deck key label"
             },
@@ -5280,8 +5304,8 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": -1744.6016676682727,
-                    "y": -958.2370380437692
+                    "x": -2497.8851490046327,
+                    "y": -944.8911805547061
                 }
             },
             "portsIn": [
@@ -5353,8 +5377,8 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": -1744.6016676682727,
-                    "y": -883.0708017006748
+                    "x": -2497.8851490046327,
+                    "y": -869.7249442116117
                 }
             },
             "portsIn": [
@@ -5399,8 +5423,8 @@
                 "comment_title": "Keyboard Input",
                 "title": "Keyboard Input",
                 "translate": {
-                    "x": -1846.9739909934947,
-                    "y": -1083.8828513971835
+                    "x": -2601.0149391255627,
+                    "y": -1070.5369939081204
                 },
                 "area": {
                     "w": 684.6743537982702,
@@ -5424,8 +5448,8 @@
             "uiAttribs": {
                 "title": ">varWsTrigger",
                 "translate": {
-                    "x": -1402.062768431246,
-                    "y": -718.0486892487593
+                    "x": -2149.4307878187824,
+                    "y": -704.7028317596962
                 }
             },
             "portsIn": [
@@ -5444,8 +5468,8 @@
             "uiAttribs": {
                 "title": "var set",
                 "translate": {
-                    "x": -1390.062768431246,
-                    "y": -752.6569410179624
+                    "x": -2137.4307878187824,
+                    "y": -739.3110835288993
                 }
             },
             "portsIn": [
@@ -5463,8 +5487,8 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": -1402.062768431246,
-                    "y": -821.5596867825255
+                    "x": -2149.4307878187824,
+                    "y": -808.2138292934625
                 }
             },
             "portsOut": [
@@ -5501,8 +5525,8 @@
             "uiAttribs": {
                 "extendTitlePort": "Key",
                 "translate": {
-                    "x": -1744.6016676682727,
-                    "y": -758.4586804898345
+                    "x": -2497.8851490046327,
+                    "y": -745.1128230007714
                 }
             },
             "portsIn": [
@@ -5534,8 +5558,8 @@
             "uiAttribs": {
                 "extendTitlePort": "Key",
                 "translate": {
-                    "x": -1744.6016676682727,
-                    "y": -823.435344360787
+                    "x": -2497.8851490046327,
+                    "y": -810.0894868717239
                 }
             },
             "portsIn": [
@@ -5571,8 +5595,8 @@
             "uiAttribs": {
                 "extendTitlePort": "Key",
                 "translate": {
-                    "x": -1744.6016676682727,
-                    "y": -691.4346083584871
+                    "x": -2497.8851490046327,
+                    "y": -678.0887508694241
                 }
             },
             "portsIn": [
@@ -5604,8 +5628,8 @@
             "uiAttribs": {
                 "extendTitlePort": "Key",
                 "translate": {
-                    "x": -1744.6016676682727,
-                    "y": -625.4431764989603
+                    "x": -2497.8851490046327,
+                    "y": -612.0973190098972
                 }
             },
             "portsIn": [
@@ -5675,8 +5699,8 @@
                     "y": -918.6726531831941
                 },
                 "area": {
-                    "w": 607.795983683634,
-                    "h": 418.3893722972829,
+                    "w": 603.0740154549885,
+                    "h": 302.09408322184174,
                     "id": "17tdktoyz"
                 }
             },
@@ -5696,8 +5720,8 @@
             "uiAttribs": {
                 "title": "var set",
                 "translate": {
-                    "x": 2397.89497985941,
-                    "y": 290.89349503265396
+                    "x": 639.339315774142,
+                    "y": 646.1830841429044
                 }
             },
             "portsIn": [
@@ -5759,7 +5783,7 @@
                 },
                 {
                     "name": "MIDI Channel",
-                    "value": 1
+                    "value": 2
                 },
                 {
                     "name": "Message Type",
@@ -5775,11 +5799,11 @@
                 },
                 {
                     "name": "CC Number",
-                    "value": 57
+                    "value": 5
                 },
                 {
                     "name": "CC Value",
-                    "value": 15
+                    "value": 0
                 },
                 {
                     "name": "Pitch Bend Value",
@@ -5834,8 +5858,8 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 2397.89497985941,
-                    "y": 229.26899471648233
+                    "x": 639.339315774142,
+                    "y": 584.5585838267327
                 }
             },
             "portsIn": [
@@ -5933,8 +5957,8 @@
             "uiAttribs": {
                 "widthOnlyGrow": true,
                 "translate": {
-                    "x": 2593.408505853898,
-                    "y": 288.8461473647578
+                    "x": 829.7407613497776,
+                    "y": 644.1357364750081
                 }
             },
             "portsOut": [
@@ -5952,8 +5976,8 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 2385.89497985941,
-                    "y": 165.33751354651577
+                    "x": 627.339315774142,
+                    "y": 520.627102656766
                 }
             },
             "portsIn": [
@@ -5987,8 +6011,8 @@
                 "comment_title": "knob range 25-48",
                 "title": "knob range 25-48",
                 "translate": {
-                    "x": 2378,
-                    "y": 81.29690951800575
+                    "x": 614.3322554958795,
+                    "y": 436.5864986282561
                 },
                 "area": {
                     "w": 438.44124510430515,
@@ -7138,12 +7162,12 @@
             "opId": "57b03878-c707-48ee-ad8e-9b85ff901dc0",
             "id": "7s7yqf5i0",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "m8d6ure77"
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 1343.7148684236872,
-                    "y": 100.51763520722439
+                    "x": 1489.5675712222917,
+                    "y": 102.06795609951268
                 },
                 "comment": "clients "
             },
@@ -7220,8 +7244,8 @@
                 "comment_title": "Shortcuts Request",
                 "title": "Shortcuts Request",
                 "translate": {
-                    "x": 1586.2497981559463,
-                    "y": -4079.7765150733626
+                    "x": 1074.8492808092967,
+                    "y": -4474.789328472154
                 },
                 "area": {
                     "w": 642.0692198248432,
@@ -7246,8 +7270,8 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 1736.88266779467,
-                    "y": -3810.4940251837925
+                    "x": 1232.5359506872844,
+                    "y": -4205.506838582584
                 }
             },
             "portsIn": [
@@ -7290,8 +7314,8 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 1818.1795590859576,
-                    "y": -3756.399839752741
+                    "x": 1306.779041739308,
+                    "y": -4151.412653151533
                 }
             },
             "portsIn": [
@@ -7357,8 +7381,8 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 1895.2524463205996,
-                    "y": -3816.5460916674074
+                    "x": 1383.85192897395,
+                    "y": -4211.558905066199
                 }
             },
             "portsIn": [
@@ -7397,8 +7421,8 @@
                 "comment_title": "Shortcuts Response",
                 "title": "Shortcuts Response",
                 "translate": {
-                    "x": 1586.2497981559463,
-                    "y": -3616.388448540867
+                    "x": 1074.8492808092967,
+                    "y": -4011.401261939659
                 },
                 "area": {
                     "w": 1016.7174604419952,
@@ -7423,8 +7447,8 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 1736.88266779467,
-                    "y": -3695.0573260762503
+                    "x": 1232.5359506872844,
+                    "y": -4090.070139475042
                 }
             }
         },
@@ -7439,8 +7463,8 @@
                 "comment_title": "Shortcuts URL Protocol",
                 "title": "Shortcuts URL Protocol",
                 "translate": {
-                    "x": 1572,
-                    "y": -4174.117293221116
+                    "x": 1060.5994826533504,
+                    "y": -4569.130106619908
                 },
                 "area": {
                     "w": 1120.469689664692,
@@ -7464,8 +7488,8 @@
             "uiAttribs": {
                 "title": "var get",
                 "translate": {
-                    "x": 1756.5455938994533,
-                    "y": -3535.981193353918
+                    "x": 1252.1988767920677,
+                    "y": -3930.99400675271
                 }
             },
             "portsIn": [
@@ -7496,8 +7520,8 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 1772.88266779467,
-                    "y": -3937.286222544491
+                    "x": 1268.5359506872844,
+                    "y": -4332.299035943282
                 }
             },
             "portsOut": [
@@ -7534,8 +7558,8 @@
             "uiAttribs": {
                 "title": "var get",
                 "translate": {
-                    "x": 1772,
-                    "y": -4001.552441396048
+                    "x": 1264,
+                    "y": -4396.565254794839
                 }
             },
             "portsIn": [
@@ -7554,8 +7578,8 @@
             "uiAttribs": {
                 "extendTitlePort": "Key",
                 "translate": {
-                    "x": 1784.88266779467,
-                    "y": -3872.3040850754946
+                    "x": 1280.5359506872844,
+                    "y": -4267.316898474286
                 }
             },
             "portsIn": [
@@ -7594,8 +7618,8 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 1756.5455938994533,
-                    "y": -3481.6222189923387
+                    "x": 1252.1988767920677,
+                    "y": -3876.6350323911306
                 }
             },
             "portsOut": [
@@ -7616,12 +7640,12 @@
             "opId": "af548d59-d2d8-4ee6-b938-15e79200817c",
             "id": "0cgmh7zdl",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "m8d6ure77"
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 1504,
-                    "y": 116.5202270276286
+                    "x": 1850.0231431032867,
+                    "y": 382.26319430167956
                 },
                 "loading": false
             },
@@ -7697,7 +7721,7 @@
                 },
                 {
                     "name": "Duration MS",
-                    "value": 30013
+                    "value": 8
                 }
             ]
         },
@@ -7709,8 +7733,8 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 1768.5455938994533,
-                    "y": -3420.7683528468347
+                    "x": 1264.1988767920677,
+                    "y": -3815.7811662456265
                 }
             },
             "portsOut": [
@@ -7747,8 +7771,8 @@
             "uiAttribs": {
                 "extendTitlePort": "Key",
                 "translate": {
-                    "x": 1682.5833641486893,
-                    "y": -3356.3646348196194
+                    "x": 1171.1828468020396,
+                    "y": -3751.3774482184112
                 }
             },
             "portsIn": [
@@ -7787,8 +7811,8 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 1771.5571383952447,
-                    "y": -3239.048905271405
+                    "x": 1264,
+                    "y": -3634.061718670197
                 },
                 "color": "#07F78C"
             }
@@ -7801,8 +7825,8 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 1831.8177070212178,
-                    "y": -3296.119159539533
+                    "x": 1320.4171896745681,
+                    "y": -3691.131972938325
                 }
             }
         },
@@ -7815,8 +7839,8 @@
             "uiAttribs": {
                 "extendTitlePort": "Key",
                 "translate": {
-                    "x": 1922.0330096322189,
-                    "y": -3356.0761620213184
+                    "x": 1410.6324922855692,
+                    "y": -3751.0889754201103
                 }
             },
             "portsIn": [
@@ -7848,8 +7872,8 @@
             "uiAttribs": {
                 "title": "var set",
                 "translate": {
-                    "x": 2163,
-                    "y": -3451.7729269794518
+                    "x": 1654,
+                    "y": -3846.7857403782436
                 }
             },
             "portsIn": [
@@ -7870,8 +7894,8 @@
                 "comment_title": "Shortcuts Variables",
                 "title": "Shortcuts Variables",
                 "translate": {
-                    "x": 2137,
-                    "y": -3537.3792731943863
+                    "x": 1625.5994826533504,
+                    "y": -3932.392086593178
                 },
                 "area": {
                     "w": 260.7580289019302,
@@ -7895,8 +7919,8 @@
             "uiAttribs": {
                 "title": "var get",
                 "translate": {
-                    "x": -1123.0268379968736,
-                    "y": -2526.07031774793
+                    "x": -395.09889412496534,
+                    "y": -2308.3722410759574
                 }
             },
             "portsIn": [
@@ -7927,20 +7951,14 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": -1123.0268379968736,
-                    "y": -2414.199168767402
+                    "x": -395.09889412496534,
+                    "y": -2196.5010920954296
                 }
             },
             "portsOut": [
                 {
                     "name": "Changed",
                     "links": [
-                        {
-                            "portIn": "Trigger",
-                            "portOut": "Changed",
-                            "objIn": "050rei2wp",
-                            "objOut": "fju3citai"
-                        },
                         {
                             "portIn": "Trigger",
                             "portOut": "Changed",
@@ -7963,34 +7981,6 @@
             ]
         },
         {
-            "opId": "4533060f-3cd4-4572-ac78-dad0710a3f7a",
-            "id": "050rei2wp",
-            "attribs": {
-                "area": "hzsvj8kl4"
-            },
-            "uiAttribs": {
-                "height": 100,
-                "width": 130,
-                "resizable": true,
-                "translate": {
-                    "x": -1384.2868556457015,
-                    "y": -2275.7768117142355
-                }
-            },
-            "portsIn": [
-                {
-                    "name": "Count Overlay",
-                    "value": 1
-                }
-            ],
-            "portsOut": [
-                {
-                    "name": "Count",
-                    "value": 4
-                }
-            ]
-        },
-        {
             "opId": "38f79614-b0de-4960-8da5-2827e7f43415",
             "id": "dms83jw5l",
             "attribs": {
@@ -8001,12 +7991,12 @@
                 "comment_title": "Get Camo Scenes Shortcut",
                 "title": "Get Camo Scenes Shortcut",
                 "translate": {
-                    "x": -1448.20764786703,
-                    "y": -2655.0210965737206
+                    "x": -720.2797039951216,
+                    "y": -2437.323019901748
                 },
                 "area": {
-                    "w": 1024.6011675890009,
-                    "h": 723.1757658852846,
+                    "w": 860.0435140857384,
+                    "h": 553.2776579800761,
                     "id": "hzsvj8kl4"
                 }
             },
@@ -8018,99 +8008,18 @@
             ]
         },
         {
-            "opId": "d09bc53e-9f52-4872-94c7-4ef777512222",
-            "id": "lu59i09gd",
-            "attribs": {
-                "area": "mjq0g2aoj"
-            },
-            "uiAttribs": {
-                "height": 340.43350757892244,
-                "width": 327.6253031494048,
-                "resizable": true,
-                "vizLayerMaxZoom": 3500,
-                "translate": {
-                    "x": 2064.498621303552,
-                    "y": -1427.730287433346
-                }
-            },
-            "portsIn": [
-                {
-                    "name": "ZoomText",
-                    "value": 0
-                },
-                {
-                    "name": "Line Numbers",
-                    "value": 0
-                },
-                {
-                    "name": "Sort Keys",
-                    "value": 0
-                },
-                {
-                    "name": "Hide Array Data",
-                    "value": 1
-                },
-                {
-                    "name": "Font Size",
-                    "value": 10
-                },
-                {
-                    "name": "Scroll",
-                    "value": 0
-                },
-                {
-                    "name": "Search",
-                    "value": ""
-                }
-            ]
-        },
-        {
-            "opId": "4533060f-3cd4-4572-ac78-dad0710a3f7a",
-            "id": "l30fgf7ks",
-            "attribs": {
-                "area": "mjq0g2aoj"
-            },
-            "uiAttribs": {
-                "height": 100,
-                "width": 130,
-                "resizable": true,
-                "translate": {
-                    "x": 2257.559242605972,
-                    "y": -1541.6486276913538
-                }
-            },
-            "portsIn": [
-                {
-                    "name": "Count Overlay",
-                    "value": 1
-                }
-            ],
-            "portsOut": [
-                {
-                    "name": "Count",
-                    "value": 2
-                }
-            ]
-        },
-        {
             "opId": "3fab881c-c2cf-42a0-9c42-2d8edfd93f57",
             "id": "ka4m4qrbf",
-            "attribs": {},
+            "attribs": {
+                "area": "fcqwdk05j"
+            },
             "uiAttribs": {
                 "translate": {
-                    "x": 1858.2747630602644,
-                    "y": -314.7688435443571
+                    "x": 873.6941673774257,
+                    "y": -631.6476727712651
                 }
             },
             "portsIn": [
-                {
-                    "name": "Array 2",
-                    "value": 0
-                },
-                {
-                    "name": "Array 3",
-                    "value": 0
-                },
                 {
                     "name": "Array 4",
                     "value": 0
@@ -8145,47 +8054,27 @@
                             "portOut": "Result",
                             "objIn": "3efxicjjl",
                             "objOut": "ka4m4qrbf"
+                        },
+                        {
+                            "portIn": "Array",
+                            "portOut": "Result",
+                            "objIn": "bjhr6mpdv",
+                            "objOut": "ka4m4qrbf"
                         }
                     ]
                 }
             ]
         },
         {
-            "opId": "4533060f-3cd4-4572-ac78-dad0710a3f7a",
-            "id": "3m8qmiyn9",
-            "attribs": {
-                "area": "9f09yv43w"
-            },
-            "uiAttribs": {
-                "height": 100,
-                "width": 130,
-                "resizable": true,
-                "translate": {
-                    "x": 1397.3249376580889,
-                    "y": 224.32893244648486
-                }
-            },
-            "portsIn": [
-                {
-                    "name": "Count Overlay",
-                    "value": 1
-                }
-            ],
-            "portsOut": [
-                {
-                    "name": "Count",
-                    "value": 9
-                }
-            ]
-        },
-        {
             "opId": "43ed1123-1312-4383-b843-27b8ec540c09",
             "id": "bqerlwk7t",
-            "attribs": {},
+            "attribs": {
+                "area": "fcqwdk05j"
+            },
             "uiAttribs": {
                 "translate": {
-                    "x": 1808.3519173827476,
-                    "y": -483.0237033429986
+                    "x": 803.6979109654432,
+                    "y": -806.0216864281629
                 }
             },
             "portsOut": [
@@ -8206,12 +8095,12 @@
             "opId": "57b03878-c707-48ee-ad8e-9b85ff901dc0",
             "id": "x4tj0m2f3",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "m8d6ure77"
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 1572.2600054126697,
-                    "y": 4.310417214997365
+                    "x": 1661.0443242170686,
+                    "y": 82.81322542447623
                 },
                 "comment": "camo"
             },
@@ -8275,13 +8164,13 @@
             "opId": "ce1eaf2b-943b-4dc0-ab5e-ee11b63c9ed0",
             "id": "8ukxkva18",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "m8d6ure77"
             },
             "uiAttribs": {
                 "title": ">Refresh Stream Deck Trigger Out",
                 "translate": {
-                    "x": 1367.7148684236872,
-                    "y": 168.78356093151356
+                    "x": 1513.5675712222917,
+                    "y": 201.35251577129847
                 }
             },
             "portsIn": [
@@ -8289,30 +8178,19 @@
                     "name": "Named Trigger",
                     "value": "Refresh Stream Deck Trigger Out"
                 }
-            ],
-            "portsOut": [
-                {
-                    "name": "Next",
-                    "links": [
-                        {
-                            "portIn": "Trigger",
-                            "portOut": "Next",
-                            "objIn": "3m8qmiyn9",
-                            "objOut": "8ukxkva18"
-                        }
-                    ]
-                }
             ]
         },
         {
             "opId": "0816c999-f2db-466b-9777-2814573574c5",
             "id": "mz9dpu4ci",
-            "attribs": {},
+            "attribs": {
+                "area": "ntmdroh1u"
+            },
             "uiAttribs": {
                 "title": ">Refresh Stream Deck Trigger Out",
                 "translate": {
-                    "x": 3295.1173494429863,
-                    "y": -653.20120370264
+                    "x": 3931.705536105545,
+                    "y": -551.8152662962403
                 }
             },
             "portsIn": [
@@ -8344,8 +8222,8 @@
             "uiAttribs": {
                 "extendTitlePort": "key",
                 "translate": {
-                    "x": -1111.0268379968736,
-                    "y": -2333.450033270902
+                    "x": -383.09889412496534,
+                    "y": -2115.7519565989296
                 }
             },
             "portsIn": [
@@ -8368,7 +8246,7 @@
                 },
                 {
                     "name": "Length",
-                    "value": 0
+                    "value": 4
                 }
             ]
         },
@@ -8381,8 +8259,8 @@
             "uiAttribs": {
                 "title": "var set",
                 "translate": {
-                    "x": -1132.0444822339578,
-                    "y": -2217.337950372236
+                    "x": -404.1165383620495,
+                    "y": -1999.6398737002633
                 }
             },
             "portsIn": [
@@ -8395,12 +8273,14 @@
         {
             "opId": "afa79294-aa9c-43bc-a49a-cade000a1de5",
             "id": "8w49ddz8i",
-            "attribs": {},
+            "attribs": {
+                "area": "fcqwdk05j"
+            },
             "uiAttribs": {
                 "title": "var get",
                 "translate": {
-                    "x": 2040.8790105694088,
-                    "y": -417.86103157030334
+                    "x": 992.6634320991355,
+                    "y": -733.4729970040186
                 }
             },
             "portsIn": [
@@ -8432,8 +8312,8 @@
             "uiAttribs": {
                 "title": ">Refresh Stream Deck Trigger Out",
                 "translate": {
-                    "x": -908.4702811375442,
-                    "y": -2246.6943236006496
+                    "x": -180.54233726563598,
+                    "y": -2028.996246928677
                 }
             },
             "portsIn": [
@@ -8447,15 +8327,15 @@
             "opId": "a466bc1f-06e9-4595-8849-bffb9fe22f99",
             "id": "uclsbcrfg",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "m8d6ure77"
             },
             "uiAttribs": {
                 "resizable": true,
                 "resizableY": false,
                 "stretchPorts": true,
                 "translate": {
-                    "x": 1640.9174684712273,
-                    "y": 55.47828962652604
+                    "x": 1814.9024250085115,
+                    "y": 136.20206523642702
                 }
             },
             "portsOut": [
@@ -8492,7 +8372,7 @@
             "uiAttribs": {
                 "translate": {
                     "x": 318.7488319875027,
-                    "y": -2106.5395113873965
+                    "y": -2098.1319917109827
                 }
             },
             "portsOut": [
@@ -8509,7 +8389,7 @@
                 },
                 {
                     "name": "Stdout",
-                    "value": ""
+                    "value": "{\"items\":[\"OBS_Full_Screen (2)\",\"OBS_Stage\",\"OBS_Full_Screen (1)\",\"OBS_Full_Screen\"],\"shortcut\":\"GetCamoObsScenes\"}"
                 },
                 {
                     "name": "Stderr",
@@ -8572,7 +8452,7 @@
             "uiAttribs": {
                 "translate": {
                     "x": 354.7488319875027,
-                    "y": -2056.1382268485613
+                    "y": -2045.4377472603985
                 }
             },
             "portsOut": [
@@ -8637,7 +8517,7 @@
                 },
                 {
                     "name": "Found",
-                    "value": 0
+                    "value": 1
                 }
             ]
         },
@@ -8665,8 +8545,7 @@
                 "translate": {
                     "x": 342.7488319875027,
                     "y": -1924.0079453694839
-                },
-                "extendTitle": ""
+                }
             },
             "portsOut": [
                 {
@@ -8685,11 +8564,13 @@
         {
             "opId": "9998ff83-335b-40cd-aa0e-4cae558cb551",
             "id": "jkvn2e7xi",
-            "attribs": {},
+            "attribs": {
+                "area": "fcqwdk05j"
+            },
             "uiAttribs": {
                 "translate": {
-                    "x": 1807.9240894878906,
-                    "y": -118.13388197521779
+                    "x": 872.6493231333226,
+                    "y": -544.2980290138642
                 }
             },
             "portsIn": [
@@ -8706,12 +8587,6 @@
                 {
                     "name": "Index 0 string",
                     "links": [
-                        {
-                            "portIn": "String",
-                            "portOut": "Index 0 string",
-                            "objIn": "hpt44l51z",
-                            "objOut": "jkvn2e7xi"
-                        },
                         {
                             "portIn": "Strings_0",
                             "portOut": "Index 0 string",
@@ -8751,11 +8626,25 @@
                 },
                 {
                     "name": "Index 2 string",
-                    "value": ""
+                    "links": [
+                        {
+                            "portIn": "String 0",
+                            "portOut": "Index 2 string",
+                            "objIn": "aeuk8ulf3",
+                            "objOut": "jkvn2e7xi"
+                        }
+                    ]
                 },
                 {
                     "name": "Index 3 string",
-                    "value": ""
+                    "links": [
+                        {
+                            "portIn": "Filter Value",
+                            "portOut": "Index 3 string",
+                            "objIn": "hc8ilrw6c",
+                            "objOut": "jkvn2e7xi"
+                        }
+                    ]
                 },
                 {
                     "name": "Index 4 string",
@@ -8784,67 +8673,15 @@
             ]
         },
         {
-            "opId": "b4c93fde-85c6-4c7e-9962-a6463a84838b",
-            "id": "hpt44l51z",
-            "attribs": {},
-            "uiAttribs": {
-                "height": 200,
-                "width": 400,
-                "resizable": true,
-                "vizLayerMaxZoom": 3500,
-                "translate": {
-                    "x": 1187.6332093256701,
-                    "y": -311.61112776062987
-                },
-                "comment": ""
-            },
-            "portsIn": [
-                {
-                    "name": "ZoomText",
-                    "value": 0
-                },
-                {
-                    "name": "Line Numbers",
-                    "value": 0
-                },
-                {
-                    "name": "Whitespace",
-                    "value": 0
-                },
-                {
-                    "name": "Wrap lines",
-                    "value": 0
-                },
-                {
-                    "name": "Syntax index",
-                    "value": 0
-                },
-                {
-                    "name": "Syntax",
-                    "value": "text"
-                },
-                {
-                    "name": "Font Size",
-                    "value": 10
-                },
-                {
-                    "name": "Scroll",
-                    "value": 0
-                },
-                {
-                    "name": "Scroll to diagnose",
-                    "value": 1
-                }
-            ]
-        },
-        {
             "opId": "98e8a6cf-1f2f-4cb8-9e33-e5189e3d70ce",
             "id": "pcr7bz2hx",
-            "attribs": {},
+            "attribs": {
+                "area": "fcqwdk05j"
+            },
             "uiAttribs": {
                 "translate": {
-                    "x": 1808.3519173827476,
-                    "y": -409.0836989157616
+                    "x": 803.6979109654432,
+                    "y": -732.6521582529984
                 }
             },
             "portsIn": [
@@ -8914,9 +8751,9 @@
                     "name": "Output 0",
                     "links": [
                         {
-                            "portIn": "Index",
+                            "portIn": "number1",
                             "portOut": "Output 0",
-                            "objIn": "ka4m4qrbf",
+                            "objIn": "uyndsq1sh",
                             "objOut": "pcr7bz2hx"
                         }
                     ]
@@ -8927,66 +8764,73 @@
                         {
                             "portIn": "Index",
                             "portOut": "Output 1",
-                            "objIn": "jkvn2e7xi",
+                            "objIn": "ka4m4qrbf",
                             "objOut": "pcr7bz2hx"
                         }
                     ]
                 },
                 {
                     "name": "Output 2",
-                    "value": 0
+                    "links": [
+                        {
+                            "portIn": "Index",
+                            "portOut": "Output 2",
+                            "objIn": "jkvn2e7xi",
+                            "objOut": "pcr7bz2hx"
+                        }
+                    ]
                 },
                 {
                     "name": "Output 3",
-                    "value": 0
+                    "value": 3
                 },
                 {
                     "name": "Output 4",
-                    "value": 0
+                    "value": 3
                 },
                 {
                     "name": "Output 5",
-                    "value": 0
+                    "value": 3
                 },
                 {
                     "name": "Output 6",
-                    "value": 0
+                    "value": 3
                 },
                 {
                     "name": "Output 7",
-                    "value": 0
+                    "value": 3
                 },
                 {
                     "name": "Output 8",
-                    "value": 0
+                    "value": 3
                 },
                 {
                     "name": "Output 9",
-                    "value": 0
+                    "value": 3
                 },
                 {
                     "name": "Output 10",
-                    "value": 0
+                    "value": 3
                 },
                 {
                     "name": "Output 11",
-                    "value": 0
+                    "value": 3
                 },
                 {
                     "name": "Output 12",
-                    "value": 0
+                    "value": 3
                 },
                 {
                     "name": "Output 13",
-                    "value": 0
+                    "value": 3
                 },
                 {
                     "name": "Output 14",
-                    "value": 0
+                    "value": 3
                 },
                 {
                     "name": "Output 15",
-                    "value": 0
+                    "value": 3
                 }
             ]
         },
@@ -8994,12 +8838,12 @@
             "opId": "e437c074-190f-4adb-8265-3fddea27fe33",
             "id": "mnntbvfpq",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "m8d6ure77"
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 1734.3745894631522,
-                    "y": 122.34712361857041
+                    "x": 1838.9024250085115,
+                    "y": 243.07764733315236
                 }
             },
             "portsOut": [
@@ -9020,12 +8864,12 @@
             "opId": "2ce8a4d3-37d3-4cdc-abd1-a560fbe841ee",
             "id": "kwjce3787",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "m8d6ure77"
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 1850.0822372786386,
-                    "y": 82.37527499896979
+                    "x": 1850.9024250085115,
+                    "y": 180.20386707809962
                 }
             },
             "portsIn": [
@@ -9056,14 +8900,15 @@
             "opId": "c7608375-5b45-4bca-87ef-d0c5e970779a",
             "id": "lur0qy623",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "m8d6ure77"
             },
             "uiAttribs": {
                 "title": "var set",
                 "translate": {
-                    "x": 1790.4813301598872,
-                    "y": 226.40618908357018
-                }
+                    "x": 1850.9024250085115,
+                    "y": 321.9083191218791
+                },
+                "comment": "get camo scenes  "
             },
             "portsIn": [
                 {
@@ -9163,18 +9008,6 @@
                             "portOut": "Output 1",
                             "objIn": "3qa0wdake",
                             "objOut": "nqbfpv96a"
-                        },
-                        {
-                            "portIn": "data",
-                            "portOut": "Output 1",
-                            "objIn": "4tqfu6pxk",
-                            "objOut": "nqbfpv96a"
-                        },
-                        {
-                            "portIn": "data",
-                            "portOut": "Output 1",
-                            "objIn": "rzsd60e91",
-                            "objOut": "nqbfpv96a"
                         }
                     ]
                 }
@@ -9190,7 +9023,7 @@
                 "extendTitlePort": "Key",
                 "translate": {
                     "x": 267.0246849498151,
-                    "y": -2192.1868725419345
+                    "y": -2209.766231865345
                 }
             },
             "portsIn": [
@@ -9214,12 +9047,12 @@
             "opId": "4a053e7a-6b00-4e71-bd51-90cdb190994c",
             "id": "3kvnz7934",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "udrt988iv"
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 2398.608815995285,
-                    "y": -63.22106836175734
+                    "x": 3432.0791183934944,
+                    "y": -192.90023316894207
                 },
                 "comment": "stream deck key label"
             },
@@ -9256,169 +9089,16 @@
             ]
         },
         {
-            "opId": "ee0459bd-3dc1-4b32-b6c1-01f98d06eebd",
-            "id": "yttb27elc",
-            "attribs": {},
-            "uiAttribs": {
-                "translate": {
-                    "x": 1950.0325053559761,
-                    "y": -179.5766269222299
-                }
-            },
-            "portsIn": [
-                {
-                    "name": "String 1",
-                    "value": ""
-                },
-                {
-                    "name": "String 2",
-                    "value": ""
-                },
-                {
-                    "name": "String 3",
-                    "value": ""
-                },
-                {
-                    "name": "String 4",
-                    "value": ""
-                },
-                {
-                    "name": "String 5",
-                    "value": ""
-                },
-                {
-                    "name": "String 6",
-                    "value": ""
-                },
-                {
-                    "name": "String 7",
-                    "value": ""
-                },
-                {
-                    "name": "String 8",
-                    "value": ""
-                },
-                {
-                    "name": "String 9",
-                    "value": ""
-                },
-                {
-                    "name": "String 10",
-                    "value": ""
-                },
-                {
-                    "name": "String 11",
-                    "value": ""
-                },
-                {
-                    "name": "String 12",
-                    "value": ""
-                },
-                {
-                    "name": "String 13",
-                    "value": ""
-                },
-                {
-                    "name": "String 14",
-                    "value": ""
-                },
-                {
-                    "name": "String 15",
-                    "value": ""
-                }
-            ],
-            "portsOut": [
-                {
-                    "name": "Output 0",
-                    "links": [
-                        {
-                            "portIn": "String in",
-                            "portOut": "Output 0",
-                            "objIn": "jkvn2e7xi",
-                            "objOut": "yttb27elc"
-                        }
-                    ]
-                },
-                {
-                    "name": "Output 1",
-                    "links": [
-                        {
-                            "portIn": "String",
-                            "portOut": "Output 1",
-                            "objIn": "91k5d1tq8",
-                            "objOut": "yttb27elc"
-                        }
-                    ]
-                },
-                {
-                    "name": "Output 2",
-                    "value": ""
-                },
-                {
-                    "name": "Output 3",
-                    "value": ""
-                },
-                {
-                    "name": "Output 4",
-                    "value": ""
-                },
-                {
-                    "name": "Output 5",
-                    "value": ""
-                },
-                {
-                    "name": "Output 6",
-                    "value": ""
-                },
-                {
-                    "name": "Output 7",
-                    "value": ""
-                },
-                {
-                    "name": "Output 8",
-                    "value": ""
-                },
-                {
-                    "name": "Output 9",
-                    "value": ""
-                },
-                {
-                    "name": "Output 10",
-                    "value": ""
-                },
-                {
-                    "name": "Output 11",
-                    "value": ""
-                },
-                {
-                    "name": "Output 12",
-                    "value": ""
-                },
-                {
-                    "name": "Output 13",
-                    "value": ""
-                },
-                {
-                    "name": "Output 14",
-                    "value": ""
-                },
-                {
-                    "name": "Output 15",
-                    "value": ""
-                }
-            ]
-        },
-        {
             "opId": "c7608375-5b45-4bca-87ef-d0c5e970779a",
             "id": "7czc3kcvd",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "dcpnh7o7q"
             },
             "uiAttribs": {
                 "title": "var set",
                 "translate": {
-                    "x": 2101.681450167732,
-                    "y": 204.37163993036899
+                    "x": 2357.037597448148,
+                    "y": -148.6171919424442
                 }
             },
             "portsIn": [
@@ -9432,12 +9112,12 @@
             "opId": "874380ae-4a10-4a53-92d9-4982f4c1f3a2",
             "id": "wwryjqjae",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "dcpnh7o7q"
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 1907.5987161334428,
-                    "y": -59.45716444208011
+                    "x": 2165.6205618622585,
+                    "y": -430.26261802480605
                 }
             },
             "portsOut": [
@@ -9469,12 +9149,12 @@
             "opId": "f44bfe36-c44a-45f3-a2e7-a71399c22733",
             "id": "i99mf2ytp",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "dcpnh7o7q"
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 2101.681450167732,
-                    "y": 100.3129673060904
+                    "x": 2357.037597448148,
+                    "y": -257.44562178388725
                 }
             },
             "portsIn": [
@@ -9527,12 +9207,12 @@
             "opId": "2ce8a4d3-37d3-4cdc-abd1-a560fbe841ee",
             "id": "o06o65uw6",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "dcpnh7o7q"
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 2101.681450167732,
-                    "y": 154.59097076985844
+                    "x": 2357.037597448148,
+                    "y": -204.19391949943315
                 }
             },
             "portsOut": [
@@ -9561,8 +9241,8 @@
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 590.4117463133547,
-                    "y": -2249.0160731773863
+                    "x": 533.8520684902085,
+                    "y": -2209.271434707067
                 }
             },
             "portsOut": [
@@ -9605,8 +9285,8 @@
             "uiAttribs": {
                 "extendTitlePort": "Key",
                 "translate": {
-                    "x": 602.4117463133547,
-                    "y": -2126.6485143462546
+                    "x": 545.8520684902085,
+                    "y": -2144.227873669665
                 }
             },
             "portsIn": [
@@ -9638,105 +9318,15 @@
             ]
         },
         {
-            "opId": "22b731fe-bc97-42fe-a550-92cf0cedb133",
-            "id": "3g32sa0ax",
-            "attribs": {},
-            "uiAttribs": {
-                "height": 200,
-                "width": 400,
-                "resizable": true,
-                "vizLayerMaxZoom": 3500,
-                "translate": {
-                    "x": -189.1333619158156,
-                    "y": -2026.0114070018274
-                }
-            },
-            "portsIn": [
-                {
-                    "name": "Number",
-                    "value": 0
-                }
-            ]
-        },
-        {
-            "opId": "c04a204d-cd52-401f-80c9-02da396ed676",
-            "id": "4tqfu6pxk",
-            "attribs": {},
-            "uiAttribs": {
-                "extendTitlePort": "Key",
-                "translate": {
-                    "x": -109.91912328090405,
-                    "y": -2218.9215794709135
-                }
-            },
-            "portsIn": [
-                {
-                    "name": "Key",
-                    "value": "sceneName"
-                },
-                {
-                    "name": "Output Key if missing",
-                    "value": 0
-                }
-            ],
-            "portsOut": [
-                {
-                    "name": "Result",
-                    "links": [
-                        {
-                            "portIn": "String",
-                            "portOut": "Result",
-                            "objIn": "3g32sa0ax",
-                            "objOut": "4tqfu6pxk"
-                        }
-                    ]
-                },
-                {
-                    "name": "Found",
-                    "value": 0
-                }
-            ]
-        },
-        {
-            "opId": "c04a204d-cd52-401f-80c9-02da396ed676",
-            "id": "rzsd60e91",
-            "attribs": {
-                "area": "c2555vie9"
-            },
-            "uiAttribs": {
-                "extendTitlePort": "Key",
-                "translate": {
-                    "x": 37.44199063098014,
-                    "y": -2105.738048088802
-                }
-            },
-            "portsIn": [
-                {
-                    "name": "Key",
-                    "value": "sceneName"
-                },
-                {
-                    "name": "Output Key if missing",
-                    "value": 0
-                }
-            ],
-            "portsOut": [
-                {
-                    "name": "Found",
-                    "value": 0
-                }
-            ]
-        },
-        {
             "opId": "aa47bb8b-d5d7-4175-b217-ab0157d3365d",
             "id": "lknlcxmyn",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "dcpnh7o7q"
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 1942.6066200625796,
-                    "y": 41.5935088280771
+                    "x": 2197.9627673429964,
+                    "y": -313.6651729516943
                 }
             },
             "portsOut": [
@@ -9744,9 +9334,9 @@
                     "name": "Result",
                     "links": [
                         {
-                            "portIn": "boolean",
+                            "portIn": "Booleans_0",
                             "portOut": "Result",
-                            "objIn": "nw3vs3wyx",
+                            "objIn": "x83vlj6zm",
                             "objOut": "lknlcxmyn"
                         }
                     ]
@@ -9757,12 +9347,12 @@
             "opId": "9549e2ed-a544-4d33-a672-05c7854ccf5d",
             "id": "nw3vs3wyx",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "dcpnh7o7q"
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 1980.3389282390547,
-                    "y": 98.90467238303253
+                    "x": 2185.9627673429964,
+                    "y": -181.81573023410613
                 }
             },
             "portsOut": [
@@ -9783,12 +9373,12 @@
             "opId": "ee0459bd-3dc1-4b32-b6c1-01f98d06eebd",
             "id": "u1s4xxcgm",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "dcpnh7o7q"
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 1942.6066200625796,
-                    "y": -9.550608387772993
+                    "x": 2197.9627673429964,
+                    "y": -375.69087754528874
                 }
             },
             "portsIn": [
@@ -9938,12 +9528,12 @@
             "opId": "217482b8-2ee6-4609-b7ad-4550e6aaa371",
             "id": "97sj4ow7w",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "dcpnh7o7q"
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 2198.8259334240875,
-                    "y": 48.55337196453153
+                    "x": 2461.3938971117846,
+                    "y": -325.56672793666354
                 }
             },
             "portsOut": [
@@ -9957,34 +9547,6 @@
                             "objOut": "97sj4ow7w"
                         }
                     ]
-                }
-            ]
-        },
-        {
-            "opId": "b250d606-f7f8-44d3-b099-c29efff2608a",
-            "id": "o3wxh7pi8",
-            "attribs": {},
-            "uiAttribs": {
-                "mathTitle": true,
-                "translate": {
-                    "x": 2021.4822732159612,
-                    "y": -100
-                }
-            },
-            "portsIn": [
-                {
-                    "name": "number1",
-                    "value": 0
-                },
-                {
-                    "name": "number2",
-                    "value": 0
-                }
-            ],
-            "portsOut": [
-                {
-                    "name": "result",
-                    "value": 0
                 }
             ]
         },
@@ -10020,12 +9582,12 @@
                 "comment_title": "Speech to text",
                 "title": "Speech to text",
                 "translate": {
-                    "x": 1128,
-                    "y": -2380
+                    "x": -229.9409995121755,
+                    "y": -1072.105966071811
                 },
                 "area": {
-                    "w": 683.5282849192492,
-                    "h": 410.2136883600331,
+                    "w": 349.99065696989214,
+                    "h": 460.58064064574114,
                     "id": "uxxfjt76n"
                 }
             },
@@ -10045,8 +9607,8 @@
             "uiAttribs": {
                 "title": "var get",
                 "translate": {
-                    "x": 1297.801138016672,
-                    "y": -2284.6082837137096
+                    "x": -154.66147206826304,
+                    "y": -972.5043618862844
                 }
             },
             "portsIn": [
@@ -10062,13 +9624,7 @@
                         {
                             "portIn": "Object",
                             "portOut": "Value",
-                            "objIn": "0q9mndsgh",
-                            "objOut": "mp8j6bn4k"
-                        },
-                        {
-                            "portIn": "Object",
-                            "portOut": "Value",
-                            "objIn": "920wc7r6w",
+                            "objIn": "o518zamm8",
                             "objOut": "mp8j6bn4k"
                         }
                     ]
@@ -10076,19 +9632,1650 @@
             ]
         },
         {
-            "opId": "d09bc53e-9f52-4872-94c7-4ef777512222",
-            "id": "0q9mndsgh",
+            "opId": "20ff324a-e4a5-45f9-a456-8550478197c6",
+            "id": "a5k9xcxyr",
+            "attribs": {
+                "area": "mjq0g2aoj"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 2778.9405313117336,
+                    "y": -1292.2582955291841
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Body",
+                    "value": ""
+                }
+            ]
+        },
+        {
+            "opId": "321419d9-69c7-4310-a327-93d310bc2b8e",
+            "id": "v5282bbfm",
+            "attribs": {
+                "area": "mjq0g2aoj"
+            },
+            "uiAttribs": {
+                "title": "var get",
+                "translate": {
+                    "x": 2795.0088819671755,
+                    "y": -1460.7428362623396
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Variable",
+                    "value": "HttpFileServer_ResponseData"
+                }
+            ]
+        },
+        {
+            "opId": "574513c7-472b-433c-bf99-d906d3c737cd",
+            "id": "920wc7r6w",
             "attribs": {
                 "area": "uxxfjt76n"
             },
             "uiAttribs": {
-                "height": 570.0816364738794,
-                "width": 535.7978849604938,
+                "translate": {
+                    "x": -142.66147206826304,
+                    "y": -851.4092146651399
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Path",
+                    "value": "results.0"
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "Output",
+                    "links": [
+                        {
+                            "portIn": "Object",
+                            "portOut": "Output",
+                            "objIn": "ca27tahzn",
+                            "objOut": "920wc7r6w"
+                        }
+                    ]
+                },
+                {
+                    "name": "Found",
+                    "value": 0
+                }
+            ]
+        },
+        {
+            "opId": "1ed8f375-c3d7-4662-88c7-1afbc3dc6129",
+            "id": "ca27tahzn",
+            "attribs": {
+                "area": "uxxfjt76n"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": -142.66147206826304,
+                    "y": -794.826535017997
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Key",
+                    "value": "type"
+                },
+                {
+                    "name": "Value",
+                    "value": "stt_result"
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "Result Object",
+                    "links": [
+                        {
+                            "portIn": "Value",
+                            "portOut": "Result Object",
+                            "objIn": "trcoszuof",
+                            "objOut": "ca27tahzn"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "opId": "67969ea9-7d2b-48e5-8bb0-a2e4f6c4888d",
+            "id": "o518zamm8",
+            "attribs": {
+                "area": "uxxfjt76n"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": -154.66147206826304,
+                    "y": -906.0460394469271
+                }
+            },
+            "portsOut": [
+                {
+                    "name": "Changed",
+                    "links": [
+                        {
+                            "portIn": "Trigger",
+                            "portOut": "Changed",
+                            "objIn": "3hivsmh3g",
+                            "objOut": "o518zamm8"
+                        }
+                    ]
+                },
+                {
+                    "name": "Result",
+                    "links": [
+                        {
+                            "portIn": "Object",
+                            "portOut": "Result",
+                            "objIn": "920wc7r6w",
+                            "objOut": "o518zamm8"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "opId": "ce1eaf2b-943b-4dc0-ab5e-ee11b63c9ed0",
+            "id": "3hivsmh3g",
+            "attribs": {
+                "area": "uxxfjt76n"
+            },
+            "uiAttribs": {
+                "title": ">varWsTrigger",
+                "translate": {
+                    "x": -154.66147206826304,
+                    "y": -673.7303945843892
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Named Trigger",
+                    "value": "varWsTrigger"
+                }
+            ]
+        },
+        {
+            "opId": "c7608375-5b45-4bca-87ef-d0c5e970779a",
+            "id": "trcoszuof",
+            "attribs": {
+                "area": "uxxfjt76n"
+            },
+            "uiAttribs": {
+                "title": "var set",
+                "translate": {
+                    "x": -142.66147206826304,
+                    "y": -721.9295452408833
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Variable",
+                    "value": "varWsDataObject"
+                }
+            ]
+        },
+        {
+            "opId": "0b9fa81d-3523-4d83-bd1f-b4cd3cc1b773",
+            "id": "x83vlj6zm",
+            "attribs": {
+                "area": "dcpnh7o7q"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 2197.9627673429964,
+                    "y": -240.09510789969528
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Booleans",
+                    "multiPortNum": 3,
+                    "multiPortManual": true
+                },
+                {
+                    "name": "Booleans_2",
+                    "value": 0,
+                    "title": "add port"
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "Result",
+                    "links": [
+                        {
+                            "portIn": "boolean",
+                            "portOut": "Result",
+                            "objIn": "nw3vs3wyx",
+                            "objOut": "x83vlj6zm"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "opId": "4dd3cc55-eebc-4187-9d4e-2e053a956fab",
+            "id": "uyndsq1sh",
+            "attribs": {
+                "area": "dcpnh7o7q"
+            },
+            "uiAttribs": {
+                "mathTitle": true,
+                "translate": {
+                    "x": 2132.48091360097,
+                    "y": -307.09750125209257
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "number2",
+                    "value": 1
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "result",
+                    "links": [
+                        {
+                            "portIn": "Booleans_1",
+                            "portOut": "result",
+                            "objIn": "x83vlj6zm",
+                            "objOut": "uyndsq1sh"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "opId": "38f79614-b0de-4960-8da5-2827e7f43415",
+            "id": "4c5ks2b8c",
+            "attribs": {
+                "area": "udrt988iv"
+            },
+            "uiAttribs": {
+                "hasArea": true,
+                "comment_title": "Load Key Labels",
+                "title": "Load Key Labels",
+                "translate": {
+                    "x": 3295,
+                    "y": -426.84242001582345
+                },
+                "area": {
+                    "w": 411.8244007605772,
+                    "h": 305.53650872959486,
+                    "id": "udrt988iv"
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Title",
+                    "value": "Load Key Labels"
+                }
+            ]
+        },
+        {
+            "opId": "5199b608-e895-420f-9391-da8e10370b2e",
+            "id": "bjhr6mpdv",
+            "attribs": {
+                "area": "kdx7bjqcz"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 3355.650983217073,
+                    "y": 152.3416440317844
+                }
+            },
+            "portsOut": [
+                {
+                    "name": "Result",
+                    "links": [
+                        {
+                            "portIn": "String in",
+                            "portOut": "Result",
+                            "objIn": "jkvn2e7xi",
+                            "objOut": "bjhr6mpdv"
+                        }
+                    ]
+                },
+                {
+                    "name": "Found",
+                    "value": 1
+                }
+            ]
+        },
+        {
+            "opId": "38f79614-b0de-4960-8da5-2827e7f43415",
+            "id": "y1ty9q4k3",
+            "attribs": {
+                "area": "kdx7bjqcz"
+            },
+            "uiAttribs": {
+                "hasArea": true,
+                "comment_title": "Get Pressed Key",
+                "title": "Get Pressed Key",
+                "translate": {
+                    "x": 3314.774900869772,
+                    "y": 29.42906853502233
+                },
+                "area": {
+                    "w": 389.1836205744712,
+                    "h": 190.06206356325058,
+                    "id": "kdx7bjqcz"
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Title",
+                    "value": "Get Pressed Key"
+                }
+            ]
+        },
+        {
+            "opId": "38f79614-b0de-4960-8da5-2827e7f43415",
+            "id": "84r69skm4",
+            "attribs": {
+                "area": "fcqwdk05j"
+            },
+            "uiAttribs": {
+                "hasArea": true,
+                "comment_title": "Switch Modes",
+                "title": "Switch Modes",
+                "translate": {
+                    "x": 712.3289857380406,
+                    "y": -932.083716846714
+                },
+                "area": {
+                    "w": 530.6511336110059,
+                    "h": 496.24333769988334,
+                    "id": "fcqwdk05j"
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Title",
+                    "value": "Switch Modes"
+                }
+            ]
+        },
+        {
+            "opId": "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
+            "id": "ir3iry8gw",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 2244.6032642112623,
+                    "y": -2959.7026454757665
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "IP",
+                    "value": "localhost"
+                },
+                {
+                    "name": "Auto Start",
+                    "value": 0
+                },
+                {
+                    "name": "Connection Name",
+                    "value": "Default"
+                },
+                {
+                    "name": "Sub General",
+                    "value": 1
+                },
+                {
+                    "name": "Sub Config",
+                    "value": 1
+                },
+                {
+                    "name": "Sub Scenes",
+                    "value": 1
+                },
+                {
+                    "name": "Sub Inputs",
+                    "value": 1
+                },
+                {
+                    "name": "Sub Transitions",
+                    "value": 1
+                },
+                {
+                    "name": "Sub Filters",
+                    "value": 1
+                },
+                {
+                    "name": "Sub Outputs",
+                    "value": 1
+                },
+                {
+                    "name": "Sub SceneItems",
+                    "value": 1
+                },
+                {
+                    "name": "Sub MediaInputs",
+                    "value": 1
+                },
+                {
+                    "name": "Sub Vendors",
+                    "value": 1
+                },
+                {
+                    "name": "Sub UI",
+                    "value": 1
+                },
+                {
+                    "name": "Sub Volume Meters",
+                    "value": 0
+                },
+                {
+                    "name": "Sub Input Active",
+                    "value": 0
+                },
+                {
+                    "name": "Sub Input Show",
+                    "value": 0
+                },
+                {
+                    "name": "Sub Item Transform",
+                    "value": 0
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "Connected",
+                    "value": 1
+                },
+                {
+                    "name": "obsConnection",
+                    "links": [
+                        {
+                            "portIn": "obsConnection",
+                            "portOut": "obsConnection",
+                            "objIn": "igcm2o8q6",
+                            "objOut": "ir3iry8gw"
+                        },
+                        {
+                            "portIn": "obsConnection",
+                            "portOut": "obsConnection",
+                            "objIn": "kizskoc7g",
+                            "objOut": "ir3iry8gw"
+                        }
+                    ]
+                },
+                {
+                    "name": "Error",
+                    "value": ""
+                }
+            ]
+        },
+        {
+            "opId": "e7f8a9b0-c1d2-4e3f-a4b5-c6d7e8f9a0b1",
+            "id": "igcm2o8q6",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 2157.7838561612207,
+                    "y": -2900.904783573216
+                }
+            },
+            "portsOut": [
+                {
+                    "name": "Event Type",
+                    "value": "SceneTransitionEnded"
+                },
+                {
+                    "name": "Event Data",
+                    "links": [
+                        {
+                            "portIn": "Number 0",
+                            "portOut": "Event Data",
+                            "objIn": "4f3xvou04",
+                            "objOut": "igcm2o8q6"
+                        }
+                    ]
+                },
+                {
+                    "name": "Received",
+                    "links": [
+                        {
+                            "portIn": "Execute",
+                            "portOut": "Received",
+                            "objIn": "hxb2fb4cy",
+                            "objOut": "igcm2o8q6"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "opId": "2b3c4d5e-6f7a-8b9c-0d1e-2f3a4b5c6d7e",
+            "id": "kizskoc7g",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 2608.445828448833,
+                    "y": -2901.2438372876873
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Request Rate (Hz)",
+                    "value": 0
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "Success",
+                    "value": 0
+                },
+                {
+                    "name": "Result",
+                    "links": [
+                        {
+                            "portIn": "Number 0",
+                            "portOut": "Result",
+                            "objIn": "0j3ww9bud",
+                            "objOut": "kizskoc7g"
+                        }
+                    ]
+                },
+                {
+                    "name": "Request Type Output",
+                    "value": "SetCurrentProgramSceneResponse"
+                },
+                {
+                    "name": "On Result",
+                    "links": [
+                        {
+                            "portIn": "Execute",
+                            "portOut": "On Result",
+                            "objIn": "gb6al2hio",
+                            "objOut": "kizskoc7g"
+                        }
+                    ]
+                },
+                {
+                    "name": "Error",
+                    "value": "Your request must contain at least one of the following fields: `sceneName` with optional `canvasUuid` or `sceneUuid`."
+                }
+            ]
+        },
+        {
+            "opId": "38f79614-b0de-4960-8da5-2827e7f43415",
+            "id": "6jkfyrms5",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "hasArea": true,
+                "comment_title": "OBS API",
+                "title": "OBS API",
+                "translate": {
+                    "x": 1102,
+                    "y": -3290.5087250842807
+                },
+                "area": {
+                    "w": 2413.466642370267,
+                    "h": 1257.0871426389485,
+                    "id": "fskseukgi"
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Title",
+                    "value": "OBS API"
+                }
+            ]
+        },
+        {
+            "opId": "2ce8a4d3-37d3-4cdc-abd1-a560fbe841ee",
+            "id": "44tmvnwnf",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 2632.445828448833,
+                    "y": -3017.802303834023
+                }
+            },
+            "portsOut": [
+                {
+                    "name": "Result",
+                    "links": [
+                        {
+                            "portIn": "Request Data",
+                            "portOut": "Result",
+                            "objIn": "kizskoc7g",
+                            "objOut": "44tmvnwnf"
+                        }
+                    ]
+                },
+                {
+                    "name": "Valid",
+                    "value": 0
+                }
+            ]
+        },
+        {
+            "opId": "21630924-39e4-4df5-9965-b9136510d156",
+            "id": "wg1vrcrx0",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 2620.445828448833,
+                    "y": -3064.5278886870274
+                }
+            },
+            "portsOut": [
+                {
+                    "name": "Next",
+                    "links": [
+                        {
+                            "portIn": "Send Request",
+                            "portOut": "Next",
+                            "objIn": "kizskoc7g",
+                            "objOut": "wg1vrcrx0"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "opId": "3ad08cfc-bce6-4175-9746-fef2817a3b12",
+            "id": "7jdmk1mvi",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "title": "var get",
+                "translate": {
+                    "x": 2620.445828448833,
+                    "y": -3191.049413497762
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Variable",
+                    "value": "VarObsRequest"
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "Value",
+                    "links": [
+                        {
+                            "portIn": "String",
+                            "portOut": "Value",
+                            "objIn": "ts04l0yj1",
+                            "objOut": "7jdmk1mvi"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "opId": "874380ae-4a10-4a53-92d9-4982f4c1f3a2",
+            "id": "ts04l0yj1",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 2620.445828448833,
+                    "y": -3128.6433880561017
+                }
+            },
+            "portsOut": [
+                {
+                    "name": "Changed",
+                    "links": [
+                        {
+                            "portIn": "Trigger",
+                            "portOut": "Changed",
+                            "objIn": "wg1vrcrx0",
+                            "objOut": "ts04l0yj1"
+                        }
+                    ]
+                },
+                {
+                    "name": "Result",
+                    "links": [
+                        {
+                            "portIn": "JSON String",
+                            "portOut": "Result",
+                            "objIn": "44tmvnwnf",
+                            "objOut": "ts04l0yj1"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "opId": "38f79614-b0de-4960-8da5-2827e7f43415",
+            "id": "hrhosvksf",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "hasArea": true,
+                "comment_title": "Request",
+                "title": "Request",
+                "translate": {
+                    "x": 2597,
+                    "y": -3267.1352717307313
+                },
+                "area": {
+                    "w": 208.91220259230158,
+                    "h": 299.20165739965205,
+                    "id": "gfciylujs"
+                },
+                "color": "#FFFFFF"
+            },
+            "portsIn": [
+                {
+                    "name": "Title",
+                    "value": "Request"
+                }
+            ]
+        },
+        {
+            "opId": "c7608375-5b45-4bca-87ef-d0c5e970779a",
+            "id": "3kwxsr3rj",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "title": "var set",
+                "translate": {
+                    "x": 2898,
+                    "y": -3178.0945948519507
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Variable",
+                    "value": "CurrentProgramSceneChanged"
+                }
+            ]
+        },
+        {
+            "opId": "38f79614-b0de-4960-8da5-2827e7f43415",
+            "id": "auenut18s",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "hasArea": true,
+                "comment_title": "OBS Variables",
+                "title": "OBS Variables",
+                "translate": {
+                    "x": 2888,
+                    "y": -3263.302523669567
+                },
+                "area": {
+                    "w": 428.5658568134521,
+                    "h": 321.61377328848585,
+                    "id": "7kkaksj52"
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Title",
+                    "value": "OBS Variables"
+                }
+            ]
+        },
+        {
+            "opId": "c7608375-5b45-4bca-87ef-d0c5e970779a",
+            "id": "02r2zqbqe",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "title": "var set",
+                "translate": {
+                    "x": 2898,
+                    "y": -3117.7567644993405
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Variable",
+                    "value": "SetCurrentProgramScene"
+                }
+            ]
+        },
+        {
+            "opId": "c7608375-5b45-4bca-87ef-d0c5e970779a",
+            "id": "rezr7liw0",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "title": "var set",
+                "translate": {
+                    "x": 2898,
+                    "y": -3061.253282494592
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Variable",
+                    "value": "GetSceneList"
+                }
+            ]
+        },
+        {
+            "opId": "c7608375-5b45-4bca-87ef-d0c5e970779a",
+            "id": "gt1azumlr",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "title": "var set",
+                "translate": {
+                    "x": 2898,
+                    "y": -3008.604723192175
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Variable",
+                    "value": "GetSceneItemList"
+                }
+            ]
+        },
+        {
+            "opId": "c04a204d-cd52-401f-80c9-02da396ed676",
+            "id": "ucfepdj4i",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "extendTitlePort": "Key",
+                "translate": {
+                    "x": 2169.7838561612207,
+                    "y": -2705.3593944825066
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Key",
+                    "value": "eventType"
+                },
+                {
+                    "name": "Output Key if missing",
+                    "value": 0
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "Result",
+                    "links": [
+                        {
+                            "portIn": "Key",
+                            "portOut": "Result",
+                            "objIn": "kp67phaqy",
+                            "objOut": "ucfepdj4i"
+                        }
+                    ]
+                },
+                {
+                    "name": "Found",
+                    "value": 0
+                }
+            ]
+        },
+        {
+            "opId": "76c7d6a7-64c9-4a95-bc92-c68213601d28",
+            "id": "4f3xvou04",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 2169.7838561612207,
+                    "y": -2762.9206925519597
+                }
+            },
+            "portsOut": [
+                {
+                    "name": "Output 0",
+                    "links": [
+                        {
+                            "portIn": "data",
+                            "portOut": "Output 0",
+                            "objIn": "ucfepdj4i",
+                            "objOut": "4f3xvou04"
+                        }
+                    ]
+                },
+                {
+                    "name": "Output 1",
+                    "links": [
+                        {
+                            "portIn": "Object Value",
+                            "portOut": "Output 1",
+                            "objIn": "kp67phaqy",
+                            "objOut": "4f3xvou04"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "opId": "38f79614-b0de-4960-8da5-2827e7f43415",
+            "id": "6529pr2v5",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "hasArea": true,
+                "comment_title": "Route Event",
+                "title": "Route Event",
+                "translate": {
+                    "x": 2147,
+                    "y": -2848.6743740810684
+                },
+                "area": {
+                    "w": 411.16647590226137,
+                    "h": 311.69885896375047,
+                    "id": "m24aa9o8u"
+                },
+                "color": "#FFFFFF"
+            },
+            "portsIn": [
+                {
+                    "name": "Title",
+                    "value": "Route Event"
+                }
+            ]
+        },
+        {
+            "opId": "84283526-5687-4bdc-92aa-22c81972a3a7",
+            "id": "kp67phaqy",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 2193.7838561612207,
+                    "y": -2646.3769044735177
+                }
+            },
+            "portsOut": [
+                {
+                    "name": "Result Object",
+                    "links": [
+                        {
+                            "portIn": "Variables",
+                            "portOut": "Result Object",
+                            "objIn": "hxb2fb4cy",
+                            "objOut": "kp67phaqy"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "opId": "d8f88a5a-b919-4386-b634-c066f9b02868",
+            "id": "hxb2fb4cy",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 2181.7838561612207,
+                    "y": -2588.8468635189643
+                }
+            }
+        },
+        {
+            "opId": "c04a204d-cd52-401f-80c9-02da396ed676",
+            "id": "l0n5ycjkz",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "extendTitlePort": "Key",
+                "translate": {
+                    "x": 2620.445828448833,
+                    "y": -2708.142790302855
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Key",
+                    "value": "requestType"
+                },
+                {
+                    "name": "Output Key if missing",
+                    "value": 0
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "Result",
+                    "links": [
+                        {
+                            "portIn": "Key",
+                            "portOut": "Result",
+                            "objIn": "gr5d1mg3q",
+                            "objOut": "l0n5ycjkz"
+                        }
+                    ]
+                },
+                {
+                    "name": "Found",
+                    "value": 1
+                }
+            ]
+        },
+        {
+            "opId": "76c7d6a7-64c9-4a95-bc92-c68213601d28",
+            "id": "0j3ww9bud",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 2620.445828448833,
+                    "y": -2766.9071306537185
+                }
+            },
+            "portsOut": [
+                {
+                    "name": "Output 0",
+                    "links": [
+                        {
+                            "portIn": "data",
+                            "portOut": "Output 0",
+                            "objIn": "l0n5ycjkz",
+                            "objOut": "0j3ww9bud"
+                        }
+                    ]
+                },
+                {
+                    "name": "Output 1",
+                    "links": [
+                        {
+                            "portIn": "Object Value",
+                            "portOut": "Output 1",
+                            "objIn": "gr5d1mg3q",
+                            "objOut": "0j3ww9bud"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "opId": "38f79614-b0de-4960-8da5-2827e7f43415",
+            "id": "ny5pvidgp",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "hasArea": true,
+                "comment_title": "Route Response",
+                "title": "Route Response",
+                "translate": {
+                    "x": 2597,
+                    "y": -2850.94971914651
+                },
+                "area": {
+                    "w": 411.16647590226137,
+                    "h": 311.69885896375047,
+                    "id": "m24aa9o8u"
+                },
+                "color": "#FFFFFF"
+            },
+            "portsIn": [
+                {
+                    "name": "Title",
+                    "value": "Route Response"
+                }
+            ]
+        },
+        {
+            "opId": "84283526-5687-4bdc-92aa-22c81972a3a7",
+            "id": "gr5d1mg3q",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 2632.0038743695777,
+                    "y": -2645.8430666233444
+                }
+            },
+            "portsOut": [
+                {
+                    "name": "Result Object",
+                    "links": [
+                        {
+                            "portIn": "Variables",
+                            "portOut": "Result Object",
+                            "objIn": "gb6al2hio",
+                            "objOut": "gr5d1mg3q"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "opId": "d8f88a5a-b919-4386-b634-c066f9b02868",
+            "id": "gb6al2hio",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 2620.0038743695777,
+                    "y": -2591.122208584406
+                }
+            }
+        },
+        {
+            "opId": "57b03878-c707-48ee-ad8e-9b85ff901dc0",
+            "id": "grbm3q89p",
+            "attribs": {
+                "area": "m8d6ure77"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 2042.3615592702017,
+                    "y": 68.48742645898551
+                },
+                "comment": "OBS Scenes"
+            },
+            "portsIn": [
+                {
+                    "name": "MIDI Channel index",
+                    "value": 0
+                },
+                {
+                    "name": "MIDI Channel",
+                    "value": 2
+                },
+                {
+                    "name": "CC Index",
+                    "value": 4
+                },
+                {
+                    "name": "Speed",
+                    "value": 1
+                },
+                {
+                    "name": "Normalize index",
+                    "value": 1
+                },
+                {
+                    "name": "Normalize",
+                    "value": "0 to 1"
+                },
+                {
+                    "name": "Trigger On index",
+                    "value": 1
+                },
+                {
+                    "name": "Trigger On",
+                    "value": "Down"
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "CC Value Out",
+                    "value": 1
+                },
+                {
+                    "name": "Trigger Out",
+                    "links": [
+                        {
+                            "portIn": "trigger",
+                            "portOut": "Trigger Out",
+                            "objIn": "8rwxekja3",
+                            "objOut": "grbm3q89p"
+                        }
+                    ]
+                },
+                {
+                    "name": "CC Index Out",
+                    "value": 4
+                }
+            ]
+        },
+        {
+            "opId": "0b4d9229-8024-4a30-9cc0-f6653942c2e4",
+            "id": "1jlv7thp9",
+            "attribs": {
+                "area": "m8d6ure77"
+            },
+            "uiAttribs": {
+                "title": "var set",
+                "translate": {
+                    "x": 2078.3615592702017,
+                    "y": 287.6750880621044
+                },
+                "comment": "get scenes"
+            },
+            "portsIn": [
+                {
+                    "name": "Variable",
+                    "value": "VarObsRequest"
+                }
+            ]
+        },
+        {
+            "opId": "217482b8-2ee6-4609-b7ad-4550e6aaa371",
+            "id": "mjsxvhlu4",
+            "attribs": {
+                "area": "m8d6ure77"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 2066.3615592702017,
+                    "y": 223.91378352955667
+                },
+                "comment": "Request: Get Scene List"
+            },
+            "portsOut": [
+                {
+                    "name": "Next",
+                    "links": [
+                        {
+                            "portIn": "2",
+                            "portOut": "Next",
+                            "objIn": "bqerlwk7t",
+                            "objOut": "mjsxvhlu4"
+                        }
+                    ]
+                },
+                {
+                    "name": "Result",
+                    "links": [
+                        {
+                            "portIn": "Value",
+                            "portOut": "Result",
+                            "objIn": "1jlv7thp9",
+                            "objOut": "mjsxvhlu4"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "opId": "609a645e-5e24-4a5e-a379-804c5b64f5d5",
+            "id": "7xd5qakaj",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 1145.4571371198851,
+                    "y": -2865.194594874265
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Path",
+                    "value": "responseData.scenes.0.sceneName"
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "Output",
+                    "links": [
+                        {
+                            "portIn": "Array 2",
+                            "portOut": "Output",
+                            "objIn": "ka4m4qrbf",
+                            "objOut": "7xd5qakaj"
+                        }
+                    ]
+                },
+                {
+                    "name": "Found",
+                    "value": true
+                }
+            ]
+        },
+        {
+            "opId": "321419d9-69c7-4310-a327-93d310bc2b8e",
+            "id": "s6ds4km9e",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "title": "var get",
+                "translate": {
+                    "x": 1145.4571371198851,
+                    "y": -3099.6367581065183
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Variable",
+                    "value": "GetSceneList"
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "Value",
+                    "links": [
+                        {
+                            "portIn": "Number 0",
+                            "portOut": "Value",
+                            "objIn": "oariymp78",
+                            "objOut": "s6ds4km9e"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "opId": "38f79614-b0de-4960-8da5-2827e7f43415",
+            "id": "0q5do7uct",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "hasArea": true,
+                "comment_title": "OBS Scenes",
+                "title": "OBS Scenes",
+                "translate": {
+                    "x": 1128,
+                    "y": -3199.1245068810695
+                },
+                "area": {
+                    "w": 356.8702505906508,
+                    "h": 401.084356857069,
+                    "id": "x2dj007wk"
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Title",
+                    "value": "OBS Scenes"
+                }
+            ]
+        },
+        {
+            "opId": "38f79614-b0de-4960-8da5-2827e7f43415",
+            "id": "vb8z6k3qi",
+            "attribs": {
+                "area": "dcpnh7o7q"
+            },
+            "uiAttribs": {
+                "hasArea": true,
+                "comment_title": "Change Camo Scenes",
+                "title": "Change Camo Scenes",
+                "translate": {
+                    "x": 2063.779359275388,
+                    "y": -518.9649930769174
+                },
+                "area": {
+                    "w": 564.8752419002021,
+                    "h": 417.31496712225976,
+                    "id": "dcpnh7o7q"
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Title",
+                    "value": "Change Camo Scenes"
+                }
+            ]
+        },
+        {
+            "opId": "ce1eaf2b-943b-4dc0-ab5e-ee11b63c9ed0",
+            "id": "4bditsgru",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "title": ">Refresh Stream Deck Trigger Out",
+                "translate": {
+                    "x": 1197.5945689156606,
+                    "y": -2921.195437809179
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Named Trigger",
+                    "value": "Refresh Stream Deck Trigger Out"
+                }
+            ]
+        },
+        {
+            "opId": "4313d9bb-96b6-43bc-9190-6068cfb2593c",
+            "id": "8rwxekja3",
+            "attribs": {
+                "area": "m8d6ure77"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 2066.3615592702017,
+                    "y": 129.85322364372814
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Default",
+                    "value": 0
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "Next",
+                    "links": [
+                        {
+                            "portIn": "Trigger",
+                            "portOut": "Next",
+                            "objIn": "mjsxvhlu4",
+                            "objOut": "8rwxekja3"
+                        }
+                    ]
+                },
+                {
+                    "name": "result",
+                    "links": [
+                        {
+                            "portIn": "Boolean",
+                            "portOut": "result",
+                            "objIn": "6khmeb6dh",
+                            "objOut": "8rwxekja3"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "opId": "f44bfe36-c44a-45f3-a2e7-a71399c22733",
+            "id": "jmir178yc",
+            "attribs": {
+                "area": "m8d6ure77"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 2314.0430340111025,
+                    "y": 181.58107072843552
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Strings",
+                    "multiPortNum": 5,
+                    "multiPortManual": true
+                },
+                {
+                    "name": "Seperator index",
+                    "value": 0
+                },
+                {
+                    "name": "Seperator",
+                    "value": "None"
+                },
+                {
+                    "name": "Strings_0",
+                    "value": " { \"requestType\": \"GetSceneList\" ,"
+                },
+                {
+                    "name": "Strings_1",
+                    "value": "\"bool\":\""
+                },
+                {
+                    "name": "Strings_3",
+                    "value": "\"}"
+                },
+                {
+                    "name": "Strings_4",
+                    "value": "",
+                    "title": "add port"
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "String",
+                    "links": [
+                        {
+                            "portIn": "String",
+                            "portOut": "String",
+                            "objIn": "mjsxvhlu4",
+                            "objOut": "jmir178yc"
+                        }
+                    ]
+                },
+                {
+                    "name": "Num Strings",
+                    "value": 4
+                }
+            ]
+        },
+        {
+            "opId": "22a734aa-8b08-4db7-929b-393d4704e1d6",
+            "id": "6khmeb6dh",
+            "attribs": {
+                "area": "m8d6ure77"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 2244.3912066166067,
+                    "y": 134.86028036580876
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "False",
+                    "value": "false"
+                },
+                {
+                    "name": "True",
+                    "value": "true"
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "String",
+                    "links": [
+                        {
+                            "portIn": "Strings_2",
+                            "portOut": "String",
+                            "objIn": "jmir178yc",
+                            "objOut": "6khmeb6dh"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "opId": "67969ea9-7d2b-48e5-8bb0-a2e4f6c4888d",
+            "id": "4fyfa8qp9",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 1197.5945689156606,
+                    "y": -2980.9986422425904
+                }
+            },
+            "portsOut": [
+                {
+                    "name": "Changed",
+                    "links": [
+                        {
+                            "portIn": "Trigger",
+                            "portOut": "Changed",
+                            "objIn": "4bditsgru",
+                            "objOut": "4fyfa8qp9"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "opId": "76c7d6a7-64c9-4a95-bc92-c68213601d28",
+            "id": "oariymp78",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 1145.4571371198851,
+                    "y": -3041.426252048139
+                }
+            },
+            "portsOut": [
+                {
+                    "name": "Output 0",
+                    "links": [
+                        {
+                            "portIn": "Object",
+                            "portOut": "Output 0",
+                            "objIn": "7xd5qakaj",
+                            "objOut": "oariymp78"
+                        }
+                    ]
+                },
+                {
+                    "name": "Output 1",
+                    "links": [
+                        {
+                            "portIn": "Object",
+                            "portOut": "Output 1",
+                            "objIn": "4fyfa8qp9",
+                            "objOut": "oariymp78"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "opId": "d09bc53e-9f52-4872-94c7-4ef777512222",
+            "id": "u6l67518i",
+            "attribs": {},
+            "uiAttribs": {
+                "height": 620.7997585073435,
+                "width": 296.97942986842395,
                 "resizable": true,
                 "vizLayerMaxZoom": 3500,
                 "translate": {
-                    "x": 1574.5320373607606,
-                    "y": -2196.157272740263
+                    "x": 2076.148517719368,
+                    "y": -1677.8821543990803
                 }
             },
             "portsIn": [
@@ -10123,54 +11310,751 @@
             ]
         },
         {
-            "opId": "20ff324a-e4a5-45f9-a456-8550478197c6",
-            "id": "a5k9xcxyr",
-            "attribs": {},
+            "opId": "bc110e48-812d-489d-b1b3-b09c644c6982",
+            "id": "qjpsm3par",
+            "attribs": {
+                "area": "fskseukgi"
+            },
             "uiAttribs": {
                 "translate": {
-                    "x": 2778.9405313117336,
-                    "y": -1292.2582955291841
+                    "x": 1151.4651645568633,
+                    "y": -2440.2174113090355
+                },
+                "comment": "Request: SetCurrentProgramScene"
+            },
+            "portsIn": [
+                {
+                    "name": "string 0",
+                    "value": "{   \"requestType\": \"SetCurrentProgramScene\",   \"sceneName\": \""
+                },
+                {
+                    "name": "string 2",
+                    "value": "\"}"
+                },
+                {
+                    "name": "string 3",
+                    "value": ""
+                },
+                {
+                    "name": "string 4",
+                    "value": ""
+                },
+                {
+                    "name": "string 5",
+                    "value": ""
+                },
+                {
+                    "name": "string 6",
+                    "value": ""
+                },
+                {
+                    "name": "string 7",
+                    "value": ""
+                },
+                {
+                    "name": "add spaces",
+                    "value": 0
+                },
+                {
+                    "name": "new lines",
+                    "value": 0
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "concat string",
+                    "links": [
+                        {
+                            "portIn": "Value",
+                            "portOut": "concat string",
+                            "objIn": "l0q6o52rr",
+                            "objOut": "qjpsm3par"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "opId": "0b4d9229-8024-4a30-9cc0-f6653942c2e4",
+            "id": "l0q6o52rr",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "title": "var set",
+                "translate": {
+                    "x": 1151.4651645568633,
+                    "y": -2383.999648708256
                 }
             },
             "portsIn": [
                 {
-                    "name": "Body",
+                    "name": "Variable",
+                    "value": "VarObsRequest"
+                }
+            ]
+        },
+        {
+            "opId": "38f79614-b0de-4960-8da5-2827e7f43415",
+            "id": "iixlolrtk",
+            "attribs": {
+                "area": "m8d6ure77"
+            },
+            "uiAttribs": {
+                "hasArea": true,
+                "comment_title": "Trigger Mode",
+                "title": "Trigger Mode",
+                "translate": {
+                    "x": 1449,
+                    "y": -0.9728789825167397
+                },
+                "area": {
+                    "w": 1326.7534757429848,
+                    "h": 453.05063093699783,
+                    "id": "m8d6ure77"
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Title",
+                    "value": "Trigger Mode"
+                }
+            ]
+        },
+        {
+            "opId": "57b03878-c707-48ee-ad8e-9b85ff901dc0",
+            "id": "cd7pn8z03",
+            "attribs": {
+                "area": "m8d6ure77"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 2389.3402369481464,
+                    "y": 66.86215774133981
+                },
+                "comment": "OBS Sources"
+            },
+            "portsIn": [
+                {
+                    "name": "MIDI Channel index",
+                    "value": 0
+                },
+                {
+                    "name": "MIDI Channel",
+                    "value": 2
+                },
+                {
+                    "name": "CC Index",
+                    "value": 5
+                },
+                {
+                    "name": "Speed",
+                    "value": 1
+                },
+                {
+                    "name": "Normalize index",
+                    "value": 1
+                },
+                {
+                    "name": "Normalize",
+                    "value": "0 to 1"
+                },
+                {
+                    "name": "Trigger On index",
+                    "value": 1
+                },
+                {
+                    "name": "Trigger On",
+                    "value": "Down"
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "CC Value Out",
+                    "value": 0
+                },
+                {
+                    "name": "Trigger Out",
+                    "links": [
+                        {
+                            "portIn": "trigger",
+                            "portOut": "Trigger Out",
+                            "objIn": "t6ndj7bh9",
+                            "objOut": "cd7pn8z03"
+                        }
+                    ]
+                },
+                {
+                    "name": "CC Index Out",
+                    "value": 5
+                }
+            ]
+        },
+        {
+            "opId": "0b4d9229-8024-4a30-9cc0-f6653942c2e4",
+            "id": "wf9nes8ew",
+            "attribs": {
+                "area": "m8d6ure77"
+            },
+            "uiAttribs": {
+                "title": "var set",
+                "translate": {
+                    "x": 2425.3402369481464,
+                    "y": 329.9807825563506
+                },
+                "comment": "get sources"
+            },
+            "portsIn": [
+                {
+                    "name": "Variable",
+                    "value": "VarObsRequest"
+                }
+            ]
+        },
+        {
+            "opId": "217482b8-2ee6-4609-b7ad-4550e6aaa371",
+            "id": "df5yj2fl2",
+            "attribs": {
+                "area": "m8d6ure77"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 2413.3402369481464,
+                    "y": 262.5931313269873
+                },
+                "comment": "Request: Get Scene List"
+            },
+            "portsOut": [
+                {
+                    "name": "Next",
+                    "links": [
+                        {
+                            "portIn": "3",
+                            "portOut": "Next",
+                            "objIn": "bqerlwk7t",
+                            "objOut": "df5yj2fl2"
+                        }
+                    ]
+                },
+                {
+                    "name": "Result",
+                    "links": [
+                        {
+                            "portIn": "Value",
+                            "portOut": "Result",
+                            "objIn": "wf9nes8ew",
+                            "objOut": "df5yj2fl2"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "opId": "4313d9bb-96b6-43bc-9190-6068cfb2593c",
+            "id": "t6ndj7bh9",
+            "attribs": {
+                "area": "m8d6ure77"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 2413.3402369481464,
+                    "y": 117.27372723952831
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Default",
+                    "value": 0
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "Next",
+                    "links": [
+                        {
+                            "portIn": "Trigger",
+                            "portOut": "Next",
+                            "objIn": "df5yj2fl2",
+                            "objOut": "t6ndj7bh9"
+                        }
+                    ]
+                },
+                {
+                    "name": "result",
+                    "links": [
+                        {
+                            "portIn": "Boolean",
+                            "portOut": "result",
+                            "objIn": "w88lz28e9",
+                            "objOut": "t6ndj7bh9"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "opId": "f44bfe36-c44a-45f3-a2e7-a71399c22733",
+            "id": "kigh1gjbi",
+            "attribs": {
+                "area": "m8d6ure77"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 2519.4855067454996,
+                    "y": 212.59532722418348
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Strings",
+                    "multiPortNum": 6,
+                    "multiPortManual": true
+                },
+                {
+                    "name": "Seperator index",
+                    "value": 0
+                },
+                {
+                    "name": "Seperator",
+                    "value": "None"
+                },
+                {
+                    "name": "Strings_0",
+                    "value": "{   \"requestType\": \"GetSceneItemList\",   \"sceneName\": \""
+                },
+                {
+                    "name": "Strings_2",
+                    "value": "\",\"bool\":\""
+                },
+                {
+                    "name": "Strings_4",
+                    "value": "\"}"
+                },
+                {
+                    "name": "Strings_5",
+                    "value": "",
+                    "title": "add port"
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "String",
+                    "links": [
+                        {
+                            "portIn": "String",
+                            "portOut": "String",
+                            "objIn": "df5yj2fl2",
+                            "objOut": "kigh1gjbi"
+                        }
+                    ]
+                },
+                {
+                    "name": "Num Strings",
+                    "value": 5
+                }
+            ]
+        },
+        {
+            "opId": "22a734aa-8b08-4db7-929b-393d4704e1d6",
+            "id": "w88lz28e9",
+            "attribs": {
+                "area": "m8d6ure77"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 2567.4855067454996,
+                    "y": 152.7310350768331
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "False",
+                    "value": "false"
+                },
+                {
+                    "name": "True",
+                    "value": "true"
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "String",
+                    "links": [
+                        {
+                            "portIn": "Strings_3",
+                            "portOut": "String",
+                            "objIn": "kigh1gjbi",
+                            "objOut": "w88lz28e9"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "opId": "ee0459bd-3dc1-4b32-b6c1-01f98d06eebd",
+            "id": "aeuk8ulf3",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 1163.4651645568633,
+                    "y": -2537.282744523692
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "String 1",
+                    "value": ""
+                },
+                {
+                    "name": "String 2",
+                    "value": ""
+                },
+                {
+                    "name": "String 3",
+                    "value": ""
+                },
+                {
+                    "name": "String 4",
+                    "value": ""
+                },
+                {
+                    "name": "String 5",
+                    "value": ""
+                },
+                {
+                    "name": "String 6",
+                    "value": ""
+                },
+                {
+                    "name": "String 7",
+                    "value": ""
+                },
+                {
+                    "name": "String 8",
+                    "value": ""
+                },
+                {
+                    "name": "String 9",
+                    "value": ""
+                },
+                {
+                    "name": "String 10",
+                    "value": ""
+                },
+                {
+                    "name": "String 11",
+                    "value": ""
+                },
+                {
+                    "name": "String 12",
+                    "value": ""
+                },
+                {
+                    "name": "String 13",
+                    "value": ""
+                },
+                {
+                    "name": "String 14",
+                    "value": ""
+                },
+                {
+                    "name": "String 15",
+                    "value": ""
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "Output 0",
+                    "links": [
+                        {
+                            "portIn": "string 1",
+                            "portOut": "Output 0",
+                            "objIn": "qjpsm3par",
+                            "objOut": "aeuk8ulf3"
+                        }
+                    ]
+                },
+                {
+                    "name": "Output 1",
+                    "links": [
+                        {
+                            "portIn": "Value",
+                            "portOut": "Output 1",
+                            "objIn": "resmomt5w",
+                            "objOut": "aeuk8ulf3"
+                        }
+                    ]
+                },
+                {
+                    "name": "Output 2",
+                    "value": ""
+                },
+                {
+                    "name": "Output 3",
+                    "value": ""
+                },
+                {
+                    "name": "Output 4",
+                    "value": ""
+                },
+                {
+                    "name": "Output 5",
+                    "value": ""
+                },
+                {
+                    "name": "Output 6",
+                    "value": ""
+                },
+                {
+                    "name": "Output 7",
+                    "value": ""
+                },
+                {
+                    "name": "Output 8",
+                    "value": ""
+                },
+                {
+                    "name": "Output 9",
+                    "value": ""
+                },
+                {
+                    "name": "Output 10",
+                    "value": ""
+                },
+                {
+                    "name": "Output 11",
+                    "value": ""
+                },
+                {
+                    "name": "Output 12",
+                    "value": ""
+                },
+                {
+                    "name": "Output 13",
+                    "value": ""
+                },
+                {
+                    "name": "Output 14",
+                    "value": ""
+                },
+                {
+                    "name": "Output 15",
                     "value": ""
                 }
             ]
         },
         {
-            "opId": "321419d9-69c7-4310-a327-93d310bc2b8e",
-            "id": "v5282bbfm",
-            "attribs": {},
+            "opId": "0b4d9229-8024-4a30-9cc0-f6653942c2e4",
+            "id": "resmomt5w",
+            "attribs": {
+                "area": "fskseukgi"
+            },
             "uiAttribs": {
+                "title": "var set",
                 "translate": {
-                    "x": 2795.0088819671755,
-                    "y": -1460.7428362623396
-                },
-                "title": "var get"
+                    "x": 1297.3032562286578,
+                    "y": -2471.2988378388764
+                }
             },
             "portsIn": [
                 {
                     "name": "Variable",
-                    "value": "HttpFileServer_ResponseData"
+                    "value": "varLastObsScene"
                 }
             ]
         },
         {
-            "opId": "574513c7-472b-433c-bf99-d906d3c737cd",
-            "id": "920wc7r6w",
+            "opId": "3ad08cfc-bce6-4175-9746-fef2817a3b12",
+            "id": "y94ahf770",
             "attribs": {},
             "uiAttribs": {
+                "title": "var get",
                 "translate": {
-                    "x": 1297.801138016672,
-                    "y": -2189.5445317935782
+                    "x": 2694.0339641570285,
+                    "y": 157.35044482095938
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Variable",
+                    "value": "varLastObsScene"
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "Value",
+                    "links": [
+                        {
+                            "portIn": "Strings_1",
+                            "portOut": "Value",
+                            "objIn": "kigh1gjbi",
+                            "objOut": "y94ahf770"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "opId": "321419d9-69c7-4310-a327-93d310bc2b8e",
+            "id": "8uaahfvxf",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "title": "var get",
+                "translate": {
+                    "x": 1617.732268564905,
+                    "y": -3179.583590601537
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Variable",
+                    "value": "GetSceneItemList"
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "Value",
+                    "links": [
+                        {
+                            "portIn": "Number 0",
+                            "portOut": "Value",
+                            "objIn": "emoebhdym",
+                            "objOut": "8uaahfvxf"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "opId": "38f79614-b0de-4960-8da5-2827e7f43415",
+            "id": "uzpv6wmsx",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "hasArea": true,
+                "comment_title": "OBS Sources",
+                "title": "OBS Sources",
+                "translate": {
+                    "x": 1582.5807003588961,
+                    "y": -3272.5766531788004
+                },
+                "area": {
+                    "w": 524.2105232948261,
+                    "h": 604.950421210252,
+                    "id": "x2dj007wk"
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Title",
+                    "value": "OBS Sources"
+                }
+            ]
+        },
+        {
+            "opId": "ce1eaf2b-943b-4dc0-ab5e-ee11b63c9ed0",
+            "id": "fbk5gdgsu",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "title": ">Refresh Stream Deck Trigger Out",
+                "translate": {
+                    "x": 1629.732268564905,
+                    "y": -2993.742903110939
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Named Trigger",
+                    "value": "Refresh Stream Deck Trigger Out"
+                }
+            ]
+        },
+        {
+            "opId": "67969ea9-7d2b-48e5-8bb0-a2e4f6c4888d",
+            "id": "pbbjgsjwf",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 1629.732268564905,
+                    "y": -3046.689290959223
+                }
+            },
+            "portsOut": [
+                {
+                    "name": "Changed",
+                    "links": [
+                        {
+                            "portIn": "Trigger",
+                            "portOut": "Changed",
+                            "objIn": "fbk5gdgsu",
+                            "objOut": "pbbjgsjwf"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "opId": "76c7d6a7-64c9-4a95-bc92-c68213601d28",
+            "id": "emoebhdym",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 1617.732268564905,
+                    "y": -3120.4534538814737
+                }
+            },
+            "portsOut": [
+                {
+                    "name": "Output 0",
+                    "links": [
+                        {
+                            "portIn": "Object",
+                            "portOut": "Output 0",
+                            "objIn": "6e4alibrm",
+                            "objOut": "emoebhdym"
+                        }
+                    ]
+                },
+                {
+                    "name": "Output 1",
+                    "links": [
+                        {
+                            "portIn": "Object",
+                            "portOut": "Output 1",
+                            "objIn": "pbbjgsjwf",
+                            "objOut": "emoebhdym"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "opId": "a9354531-a42d-4216-ad8c-364df989a9a1",
+            "id": "6e4alibrm",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 1617.732268564905,
+                    "y": -2943.8606101254145
                 }
             },
             "portsIn": [
                 {
                     "name": "Path",
-                    "value": "results.0"
+                    "value": "responseData.sceneItems"
                 }
             ],
             "portsOut": [
@@ -10178,10 +12062,10 @@
                     "name": "Output",
                     "links": [
                         {
-                            "portIn": "Object",
+                            "portIn": "Array",
                             "portOut": "Output",
-                            "objIn": "ca27tahzn",
-                            "objOut": "920wc7r6w"
+                            "objIn": "a3fm7vmvy",
+                            "objOut": "6e4alibrm"
                         }
                     ]
                 },
@@ -10192,23 +12076,411 @@
             ]
         },
         {
-            "opId": "1ed8f375-c3d7-4662-88c7-1afbc3dc6129",
-            "id": "ca27tahzn",
+            "opId": "494f0778-189a-4501-ae2e-b36e129e543e",
+            "id": "a3fm7vmvy",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 1617.732268564905,
+                    "y": -2887.0220140646766
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Filter Key",
+                    "value": "sceneItemEnabled"
+                },
+                {
+                    "name": "Method index",
+                    "value": 0
+                },
+                {
+                    "name": "Method",
+                    "value": "equals"
+                },
+                {
+                    "name": "Filter Value",
+                    "value": "1"
+                },
+                {
+                    "name": "Invert Filter",
+                    "value": 0
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "arrayOut",
+                    "links": [
+                        {
+                            "portIn": "Array",
+                            "portOut": "arrayOut",
+                            "objIn": "eur8fl6n9",
+                            "objOut": "a3fm7vmvy"
+                        },
+                        {
+                            "portIn": "Value",
+                            "portOut": "arrayOut",
+                            "objIn": "1lxt6sw5a",
+                            "objOut": "a3fm7vmvy"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "opId": "f4aa5756-c681-47ac-a997-b4f91760db96",
+            "id": "eur8fl6n9",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 1617.732268564905,
+                    "y": -2772.331497914692
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Path",
+                    "value": "2.sourceName"
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "Output",
+                    "links": [
+                        {
+                            "portIn": "Array 3",
+                            "portOut": "Output",
+                            "objIn": "ka4m4qrbf",
+                            "objOut": "eur8fl6n9"
+                        }
+                    ]
+                },
+                {
+                    "name": "Found",
+                    "value": 1
+                }
+            ]
+        },
+        {
+            "opId": "8088290f-45d4-4312-b4ca-184d34ca4667",
+            "id": "1lxt6sw5a",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "title": "var set",
+                "translate": {
+                    "x": 1690.2635722770194,
+                    "y": -2827.68033307478
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Variable",
+                    "value": "varSourceItemsList"
+                }
+            ]
+        },
+        {
+            "opId": "afa79294-aa9c-43bc-a49a-cade000a1de5",
+            "id": "ltubl3rc9",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "title": "var get",
+                "translate": {
+                    "x": 1772.2005129984248,
+                    "y": -2463.1830145422487
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Variable",
+                    "value": "varSourceItemsList"
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "Value",
+                    "links": [
+                        {
+                            "portIn": "Array",
+                            "portOut": "Value",
+                            "objIn": "hc8ilrw6c",
+                            "objOut": "ltubl3rc9"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "opId": "494f0778-189a-4501-ae2e-b36e129e543e",
+            "id": "hc8ilrw6c",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 1772.2005129984248,
+                    "y": -2392.954692684151
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Filter Key",
+                    "value": "sourceName"
+                },
+                {
+                    "name": "Method index",
+                    "value": 0
+                },
+                {
+                    "name": "Method",
+                    "value": "equals"
+                },
+                {
+                    "name": "Invert Filter",
+                    "value": 0
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "arrayOut",
+                    "links": [
+                        {
+                            "portIn": "array",
+                            "portOut": "arrayOut",
+                            "objIn": "2384xx7kw",
+                            "objOut": "hc8ilrw6c"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "opId": "38f79614-b0de-4960-8da5-2827e7f43415",
+            "id": "lifd6veuh",
+            "attribs": {
+                "area": "fskseukgi"
+            },
+            "uiAttribs": {
+                "hasArea": true,
+                "comment_title": "OBS Selected Scene ",
+                "title": "OBS Selected Scene ",
+                "translate": {
+                    "x": 1128,
+                    "y": -2627.689742984289
+                },
+                "area": {
+                    "w": 475.81383779287444,
+                    "h": 331.2660045554744,
+                    "id": "u38fauxeq"
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Title",
+                    "value": "OBS Selected Scene "
+                }
+            ]
+        },
+        {
+            "opId": "44d34542-174c-47c6-b9c6-adde6fc371ac",
+            "id": "2384xx7kw",
             "attribs": {},
             "uiAttribs": {
                 "translate": {
-                    "x": 1297.801138016672,
-                    "y": -2124.51175307501
+                    "x": 1772.2005129984248,
+                    "y": -2333.8223568092494
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "index",
+                    "value": 0
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "value",
+                    "links": [
+                        {
+                            "portIn": "data",
+                            "portOut": "value",
+                            "objIn": "j53jpkbk8",
+                            "objOut": "2384xx7kw"
+                        }
+                    ]
+                },
+                {
+                    "name": "Found",
+                    "value": 1
+                }
+            ]
+        },
+        {
+            "opId": "c04a204d-cd52-401f-80c9-02da396ed676",
+            "id": "j53jpkbk8",
+            "attribs": {},
+            "uiAttribs": {
+                "extendTitlePort": "Key",
+                "translate": {
+                    "x": 1772.2005129984248,
+                    "y": -2268.5315199896986
                 }
             },
             "portsIn": [
                 {
                     "name": "Key",
-                    "value": "type"
+                    "value": "sceneItemId"
                 },
                 {
+                    "name": "Output Key if missing",
+                    "value": 0
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "Found",
+                    "value": 1
+                }
+            ]
+        },
+        {
+            "opId": "f44bfe36-c44a-45f3-a2e7-a71399c22733",
+            "id": "vhwb902nc",
+            "attribs": {
+                "area": "cr1n8j8n6"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 1767.6828354784345,
+                    "y": -2177.2031214196563
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Strings",
+                    "multiPortNum": 10,
+                    "multiPortManual": true
+                },
+                {
+                    "name": "Seperator index",
+                    "value": 0
+                },
+                {
+                    "name": "Seperator",
+                    "value": "None"
+                },
+                {
+                    "name": "Strings_0",
+                    "value": "{\"requestType\": \"SetSceneItemTransform\",\"sceneName\": \""
+                },
+                {
+                    "name": "Strings_2",
+                    "value": "\",\"sceneItemId\": "
+                },
+                {
+                    "name": "Strings_3",
+                    "value": ""
+                },
+                {
+                    "name": "Strings_4",
+                    "value": ",\"sceneItemTransform\": {\"positionX\": "
+                },
+                {
+                    "name": "Strings_5",
+                    "value": ""
+                },
+                {
+                    "name": "Strings_6",
+                    "value": ",\"positionY\":"
+                },
+                {
+                    "name": "Strings_7",
+                    "value": ""
+                },
+                {
+                    "name": "Strings_8",
+                    "value": "}}"
+                },
+                {
+                    "name": "Strings_9",
+                    "value": "",
+                    "title": "add port"
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "String",
+                    "links": [
+                        {
+                            "portIn": "Value",
+                            "portOut": "String",
+                            "objIn": "f0rw5bv1f",
+                            "objOut": "vhwb902nc"
+                        }
+                    ]
+                },
+                {
+                    "name": "Num Strings",
+                    "value": 9
+                }
+            ]
+        },
+        {
+            "opId": "0b4d9229-8024-4a30-9cc0-f6653942c2e4",
+            "id": "f0rw5bv1f",
+            "attribs": {
+                "area": "cr1n8j8n6"
+            },
+            "uiAttribs": {
+                "title": "var set",
+                "translate": {
+                    "x": 1767.6828354784345,
+                    "y": -2121.7328592004424
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Variable",
+                    "value": "VarObsRequest"
+                }
+            ]
+        },
+        {
+            "opId": "3ad08cfc-bce6-4175-9746-fef2817a3b12",
+            "id": "ntg4idrrq",
+            "attribs": {},
+            "uiAttribs": {
+                "title": "var get",
+                "translate": {
+                    "x": 1573.0063248573233,
+                    "y": -2226.5953617712967
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Variable",
+                    "value": "varLastObsScene"
+                }
+            ],
+            "portsOut": [
+                {
                     "name": "Value",
-                    "value": "stt_result"
+                    "links": [
+                        {
+                            "portIn": "Strings_1",
+                            "portOut": "Value",
+                            "objIn": "vhwb902nc",
+                            "objOut": "ntg4idrrq"
+                        }
+                    ]
                 }
             ]
         }
@@ -10242,9 +12514,9 @@
         "bookmarks": [],
         "viewBoxesGl": {
             "0": {
-                "x": 1340.7563354513559,
-                "y": -3603.1736718205225,
-                "z": 446.21458551188925
+                "x": 1161.363221734048,
+                "y": -4452.544390817464,
+                "z": 1383.5394232989825
             },
             "bp2sub_9yl8ogfw8": {
                 "x": 137.01789724371042,
@@ -10271,7 +12543,7 @@
     "summary": {
         "title": "cablesStudio"
     },
-    "opsHash": "7f0e961658da31b89404444d11708b836ef50eb9",
+    "opsHash": "7bbdf7875de23dbeed53b3dda300f98a9c215705",
     "buildInfo": {
         "updateWarning": false,
         "core": {
