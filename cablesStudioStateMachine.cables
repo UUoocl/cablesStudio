@@ -6,14 +6,14 @@
     "userId": "6a5204fba38f50d1a7edfab5",
     "cachedUsername": "",
     "created": 1783760123008,
-    "updated": 1796270917046,
+    "updated": 1796565156794,
     "visibility": "private",
     "ops": [
         {
             "opId": "38f79614-b0de-4960-8da5-2827e7f43415",
             "id": "rpqqb5vt9",
             "attribs": {
-                "area": "ws5j4r0os"
+                "area": "dntdpwegi"
             },
             "uiAttribs": {
                 "hasArea": true,
@@ -40,7 +40,7 @@
             "opId": "2617b407-60a0-4ff6-b4a7-18136cfa7817",
             "id": "tlp71xqbo",
             "attribs": {
-                "area": "ws5j4r0os"
+                "area": "dntdpwegi"
             },
             "uiAttribs": {
                 "translate": {
@@ -97,7 +97,7 @@
             "opId": "2617b407-60a0-4ff6-b4a7-18136cfa7817",
             "id": "8ye22u2py",
             "attribs": {
-                "area": "ws5j4r0os"
+                "area": "dntdpwegi"
             },
             "uiAttribs": {
                 "translate": {
@@ -154,7 +154,7 @@
             "opId": "93492eeb-bf35-4a62-98f7-d85b0b79bfe5",
             "id": "cgyu7l3j5",
             "attribs": {
-                "area": "ws5j4r0os"
+                "area": "dntdpwegi"
             },
             "uiAttribs": {
                 "comment_title": "mapRange",
@@ -178,7 +178,9 @@
         {
             "opId": "38f79614-b0de-4960-8da5-2827e7f43415",
             "id": "c780i67mu",
-            "attribs": {},
+            "attribs": {
+                "area": "dntdpwegi"
+            },
             "uiAttribs": {
                 "hasArea": true,
                 "comment_title": "Clicks",
@@ -410,12 +412,12 @@
             "opId": "7f8a1b2c-3d4e-5f6a-7b8c-9d0e1f2a3b4c",
             "id": "7x4vi10nq",
             "attribs": {
-                "area": "fskseukgi"
+                "area": "hex5mvzwn"
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 2853.948749018397,
-                    "y": -406.7612979132165
+                    "x": 2902.1464989585706,
+                    "y": -398.7283395898542
                 }
             },
             "portsIn": [
@@ -1436,7 +1438,7 @@
                 },
                 {
                     "name": "Found",
-                    "value": 1
+                    "value": 0
                 }
             ]
         },
@@ -1595,7 +1597,7 @@
                 },
                 {
                     "name": "Found",
-                    "value": 1
+                    "value": 0
                 }
             ]
         },
@@ -1632,7 +1634,7 @@
                 },
                 {
                     "name": "Found",
-                    "value": 1
+                    "value": 0
                 }
             ]
         },
@@ -1669,7 +1671,7 @@
                 },
                 {
                     "name": "Found",
-                    "value": 1
+                    "value": 0
                 }
             ]
         },
@@ -1982,59 +1984,59 @@
                 },
                 {
                     "name": "Output 2",
-                    "value": 104
+                    "value": 27
                 },
                 {
                     "name": "Output 3",
-                    "value": 104
+                    "value": 27
                 },
                 {
                     "name": "Output 4",
-                    "value": 104
+                    "value": 27
                 },
                 {
                     "name": "Output 5",
-                    "value": 104
+                    "value": 27
                 },
                 {
                     "name": "Output 6",
-                    "value": 104
+                    "value": 27
                 },
                 {
                     "name": "Output 7",
-                    "value": 104
+                    "value": 27
                 },
                 {
                     "name": "Output 8",
-                    "value": 104
+                    "value": 27
                 },
                 {
                     "name": "Output 9",
-                    "value": 104
+                    "value": 27
                 },
                 {
                     "name": "Output 10",
-                    "value": 104
+                    "value": 27
                 },
                 {
                     "name": "Output 11",
-                    "value": 104
+                    "value": 27
                 },
                 {
                     "name": "Output 12",
-                    "value": 104
+                    "value": 27
                 },
                 {
                     "name": "Output 13",
-                    "value": 104
+                    "value": 27
                 },
                 {
                     "name": "Output 14",
-                    "value": 104
+                    "value": 27
                 },
                 {
                     "name": "Output 15",
-                    "value": 104
+                    "value": 27
                 }
             ]
         },
@@ -2103,7 +2105,7 @@
                 },
                 {
                     "name": "Found",
-                    "value": 1
+                    "value": 0
                 }
             ]
         },
@@ -2320,7 +2322,7 @@
             "opId": "67969ea9-7d2b-48e5-8bb0-a2e4f6c4888d",
             "id": "mt4ho66t9",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "jkipjl9sn"
             },
             "uiAttribs": {
                 "translate": {
@@ -2527,7 +2529,7 @@
             "opId": "c7608375-5b45-4bca-87ef-d0c5e970779a",
             "id": "01foczspx",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "jkipjl9sn"
             },
             "uiAttribs": {
                 "title": "var set",
@@ -2547,7 +2549,7 @@
             "opId": "321419d9-69c7-4310-a327-93d310bc2b8e",
             "id": "0h0ccrhym",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "17tdktoyz"
             },
             "uiAttribs": {
                 "title": "var get",
@@ -2580,7 +2582,7 @@
             "opId": "0816c999-f2db-466b-9777-2814573574c5",
             "id": "1hlx3x6ep",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "17tdktoyz"
             },
             "uiAttribs": {
                 "title": ">varControlSettingTrigger",
@@ -2613,7 +2615,7 @@
             "opId": "ce1eaf2b-943b-4dc0-ab5e-ee11b63c9ed0",
             "id": "h878jprew",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "jkipjl9sn"
             },
             "uiAttribs": {
                 "title": ">varControlSettingTrigger",
@@ -2697,7 +2699,7 @@
             "opId": "38f79614-b0de-4960-8da5-2827e7f43415",
             "id": "b5a3jrdlq",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "jkipjl9sn"
             },
             "uiAttribs": {
                 "hasArea": true,
@@ -2760,11 +2762,11 @@
                 },
                 {
                     "name": "Is Connected",
-                    "value": true
+                    "value": false
                 },
                 {
                     "name": "Status",
-                    "value": "Connected: Stream Deck V2 (Stream Deck)"
+                    "value": "No Stream Deck Connected"
                 },
                 {
                     "name": "Key Event",
@@ -3311,59 +3313,59 @@
                 },
                 {
                     "name": "Output 2",
-                    "value": 14
+                    "value": 0
                 },
                 {
                     "name": "Output 3",
-                    "value": 14
+                    "value": 0
                 },
                 {
                     "name": "Output 4",
-                    "value": 14
+                    "value": 0
                 },
                 {
                     "name": "Output 5",
-                    "value": 14
+                    "value": 0
                 },
                 {
                     "name": "Output 6",
-                    "value": 14
+                    "value": 0
                 },
                 {
                     "name": "Output 7",
-                    "value": 14
+                    "value": 0
                 },
                 {
                     "name": "Output 8",
-                    "value": 14
+                    "value": 0
                 },
                 {
                     "name": "Output 9",
-                    "value": 14
+                    "value": 0
                 },
                 {
                     "name": "Output 10",
-                    "value": 14
+                    "value": 0
                 },
                 {
                     "name": "Output 11",
-                    "value": 14
+                    "value": 0
                 },
                 {
                     "name": "Output 12",
-                    "value": 14
+                    "value": 0
                 },
                 {
                     "name": "Output 13",
-                    "value": 14
+                    "value": 0
                 },
                 {
                     "name": "Output 14",
-                    "value": 14
+                    "value": 0
                 },
                 {
                     "name": "Output 15",
-                    "value": 14
+                    "value": 0
                 }
             ]
         },
@@ -3466,7 +3468,7 @@
                 },
                 {
                     "name": "bs between",
-                    "value": 0
+                    "value": 1
                 }
             ]
         },
@@ -3558,15 +3560,15 @@
                 },
                 {
                     "name": "Output 1",
-                    "value": 15
+                    "value": 0
                 },
                 {
                     "name": "Output 2",
-                    "value": 15
+                    "value": 0
                 },
                 {
                     "name": "Output 3",
-                    "value": 15
+                    "value": 0
                 },
                 {
                     "name": "Output 4",
@@ -3581,47 +3583,47 @@
                 },
                 {
                     "name": "Output 5",
-                    "value": 15
+                    "value": 0
                 },
                 {
                     "name": "Output 6",
-                    "value": 15
+                    "value": 0
                 },
                 {
                     "name": "Output 7",
-                    "value": 15
+                    "value": 0
                 },
                 {
                     "name": "Output 8",
-                    "value": 15
+                    "value": 0
                 },
                 {
                     "name": "Output 9",
-                    "value": 15
+                    "value": 0
                 },
                 {
                     "name": "Output 10",
-                    "value": 15
+                    "value": 0
                 },
                 {
                     "name": "Output 11",
-                    "value": 15
+                    "value": 0
                 },
                 {
                     "name": "Output 12",
-                    "value": 15
+                    "value": 0
                 },
                 {
                     "name": "Output 13",
-                    "value": 15
+                    "value": 0
                 },
                 {
                     "name": "Output 14",
-                    "value": 15
+                    "value": 0
                 },
                 {
                     "name": "Output 15",
-                    "value": 15
+                    "value": 0
                 }
             ]
         },
@@ -3845,7 +3847,7 @@
             "opId": "c0233dfa-ef4c-4451-b86e-3b2aadc8e9a5",
             "id": "irqm4u39e",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "1dgkg2xgh"
             },
             "uiAttribs": {
                 "translate": {
@@ -3904,7 +3906,7 @@
                 },
                 {
                     "name": "Found",
-                    "value": 1
+                    "value": 0
                 }
             ]
         },
@@ -3912,7 +3914,7 @@
             "opId": "874380ae-4a10-4a53-92d9-4982f4c1f3a2",
             "id": "z6vgd8ybi",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "1dgkg2xgh"
             },
             "uiAttribs": {
                 "translate": {
@@ -3949,7 +3951,7 @@
             "opId": "a7335e79-046e-40da-9e9c-db779b0a5e53",
             "id": "xs0vzaw0c",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "1dgkg2xgh"
             },
             "uiAttribs": {
                 "extendTitlePort": "Key",
@@ -3986,7 +3988,7 @@
             "opId": "e3b1fc2d-a813-4d9b-8cb0-595fc95af4e2",
             "id": "wefbg1z35",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "1dgkg2xgh"
             },
             "uiAttribs": {
                 "translate": {
@@ -4007,7 +4009,7 @@
             "portsOut": [
                 {
                     "name": "Index 0 Value",
-                    "value": 0.104
+                    "value": 1
                 },
                 {
                     "name": "Index 1 Value",
@@ -4072,7 +4074,7 @@
             "opId": "b5a24d4c-4b1d-44c7-b6ef-a38cc71b9ad1",
             "id": "ledwnhqkp",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "1dgkg2xgh"
             },
             "uiAttribs": {
                 "extendTitlePort": "Key",
@@ -4109,7 +4111,7 @@
             "opId": "b5a24d4c-4b1d-44c7-b6ef-a38cc71b9ad1",
             "id": "7ke1ilzp6",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "1dgkg2xgh"
             },
             "uiAttribs": {
                 "extendTitlePort": "Key",
@@ -4142,7 +4144,7 @@
             "opId": "b5a24d4c-4b1d-44c7-b6ef-a38cc71b9ad1",
             "id": "epqcgdd3m",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "1dgkg2xgh"
             },
             "uiAttribs": {
                 "extendTitlePort": "Key",
@@ -4175,7 +4177,7 @@
             "opId": "b5a24d4c-4b1d-44c7-b6ef-a38cc71b9ad1",
             "id": "85d1ziys6",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "1dgkg2xgh"
             },
             "uiAttribs": {
                 "extendTitlePort": "Key",
@@ -4212,7 +4214,7 @@
             "opId": "c85b449b-fb4e-40b3-928e-5eea6a5d0ebc",
             "id": "565ld6utw",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "1dgkg2xgh"
             },
             "uiAttribs": {
                 "translate": {
@@ -4255,7 +4257,7 @@
             "opId": "b5a24d4c-4b1d-44c7-b6ef-a38cc71b9ad1",
             "id": "b56qzplny",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "1dgkg2xgh"
             },
             "uiAttribs": {
                 "extendTitlePort": "Key",
@@ -4275,7 +4277,7 @@
             "opId": "f44bfe36-c44a-45f3-a2e7-a71399c22733",
             "id": "02fneqds2",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "1dgkg2xgh"
             },
             "uiAttribs": {
                 "translate": {
@@ -4329,7 +4331,7 @@
             "opId": "2617b407-60a0-4ff6-b4a7-18136cfa7817",
             "id": "v9bu948gm",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "1dgkg2xgh"
             },
             "uiAttribs": {
                 "translate": {
@@ -4385,7 +4387,7 @@
             "opId": "2617b407-60a0-4ff6-b4a7-18136cfa7817",
             "id": "44f8459ds",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "1dgkg2xgh"
             },
             "uiAttribs": {
                 "translate": {
@@ -4644,7 +4646,7 @@
             "portsOut": [
                 {
                     "name": "Found",
-                    "value": 0
+                    "value": 1
                 },
                 {
                     "name": "Index",
@@ -4739,7 +4741,7 @@
             "opId": "38f79614-b0de-4960-8da5-2827e7f43415",
             "id": "m1smtz117",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "1dgkg2xgh"
             },
             "uiAttribs": {
                 "hasArea": true,
@@ -5642,7 +5644,7 @@
             "opId": "b4179e4c-7a2c-4f3b-9e8a-6d12f0c5e891",
             "id": "k28eenlrx",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "17tdktoyz"
             },
             "uiAttribs": {
                 "translate": {
@@ -5687,7 +5689,7 @@
             "opId": "38f79614-b0de-4960-8da5-2827e7f43415",
             "id": "dq619qvkl",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "17tdktoyz"
             },
             "uiAttribs": {
                 "hasArea": true,
@@ -5714,7 +5716,7 @@
             "opId": "b5249226-6095-4828-8a1c-080654e192fa",
             "id": "2nnr30iaf",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "y2g5otvmo"
             },
             "uiAttribs": {
                 "title": "var set",
@@ -5794,7 +5796,7 @@
             "opId": "fbb89f72-f2e3-4d34-ad01-7d884a1bcdc0",
             "id": "xrd28qqw8",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "y2g5otvmo"
             },
             "uiAttribs": {
                 "translate": {
@@ -5892,7 +5894,7 @@
             "opId": "2b60d12d-2884-4ad0-bda4-0caeb6882f5c",
             "id": "0kjpyjykz",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "y2g5otvmo"
             },
             "uiAttribs": {
                 "widthOnlyGrow": true,
@@ -5912,7 +5914,7 @@
             "opId": "4313d9bb-96b6-43bc-9190-6068cfb2593c",
             "id": "b6yvji3br",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "y2g5otvmo"
             },
             "uiAttribs": {
                 "translate": {
@@ -5944,7 +5946,7 @@
             "opId": "38f79614-b0de-4960-8da5-2827e7f43415",
             "id": "opw2kv9iq",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "y2g5otvmo"
             },
             "uiAttribs": {
                 "hasArea": true,
@@ -7657,7 +7659,7 @@
                 },
                 {
                     "name": "Duration MS",
-                    "value": 25
+                    "value": 5
                 }
             ]
         },
@@ -8155,7 +8157,7 @@
                 },
                 {
                     "name": "Length",
-                    "value": 4
+                    "value": 0
                 }
             ]
         },
@@ -8307,7 +8309,7 @@
                 },
                 {
                     "name": "Stdout",
-                    "value": "{\"items\":[\"OBS_Full_Screen (2)\",\"OBS_Stage\",\"OBS_Full_Screen (1)\",\"OBS_Full_Screen\"],\"shortcut\":\"GetCamoObsScenes\"}"
+                    "value": ""
                 },
                 {
                     "name": "Stderr",
@@ -8435,7 +8437,7 @@
                 },
                 {
                     "name": "Found",
-                    "value": 1
+                    "value": 0
                 }
             ]
         },
@@ -9691,7 +9693,7 @@
                 },
                 {
                     "name": "Found",
-                    "value": 1
+                    "value": 0
                 }
             ]
         },
@@ -9753,12 +9755,12 @@
             "opId": "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
             "id": "ir3iry8gw",
             "attribs": {
-                "area": "fskseukgi"
+                "area": "hex5mvzwn"
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 2853.948749018397,
-                    "y": -343.7830300682855
+                    "x": 2902.1464989585706,
+                    "y": -335.7500717449232
                 }
             },
             "portsIn": [
@@ -9861,18 +9863,18 @@
             "opId": "e7f8a9b0-c1d2-4e3f-a4b5-c6d7e8f9a0b1",
             "id": "igcm2o8q6",
             "attribs": {
-                "area": "fskseukgi"
+                "area": "hex5mvzwn"
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 2855.3720455157363,
-                    "y": -70.84502237077163
+                    "x": 2953.7757849769237,
+                    "y": -36.967355588644295
                 }
             },
             "portsOut": [
                 {
                     "name": "Event Type",
-                    "value": "SceneItemSelected"
+                    "value": "SceneTransitionEnded"
                 },
                 {
                     "name": "Event Data",
@@ -9902,12 +9904,12 @@
             "opId": "2b3c4d5e-6f7a-8b9c-0d1e-2f3a4b5c6d7e",
             "id": "kizskoc7g",
             "attribs": {
-                "area": "fskseukgi"
+                "area": "hex5mvzwn"
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 3312.2722381080853,
-                    "y": -71.18407608524308
+                    "x": 3379.2038247187797,
+                    "y": -67.6371780049541
                 }
             },
             "portsIn": [
@@ -9968,8 +9970,8 @@
                     "y": -1006.6430863560834
                 },
                 "area": {
-                    "w": 2589.171445861658,
-                    "h": 2414.886637734941,
+                    "w": 2551.649181711882,
+                    "h": 2273.1474714443502,
                     "id": "fskseukgi"
                 }
             },
@@ -9984,12 +9986,12 @@
             "opId": "2ce8a4d3-37d3-4cdc-abd1-a560fbe841ee",
             "id": "44tmvnwnf",
             "attribs": {
-                "area": "gfciylujs"
+                "area": "hex5mvzwn"
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 3498.579572856224,
-                    "y": -143.35226331971575
+                    "x": 3403.2038247187797,
+                    "y": -168.5097113295459
                 }
             },
             "portsOut": [
@@ -10014,12 +10016,12 @@
             "opId": "21630924-39e4-4df5-9965-b9136510d156",
             "id": "wg1vrcrx0",
             "attribs": {
-                "area": "gfciylujs"
+                "area": "hex5mvzwn"
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 3486.579572856224,
-                    "y": -190.6192272919047
+                    "x": 3391.2038247187797,
+                    "y": -215.77667530173485
                 }
             },
             "portsOut": [
@@ -10040,13 +10042,13 @@
             "opId": "3ad08cfc-bce6-4175-9746-fef2817a3b12",
             "id": "7jdmk1mvi",
             "attribs": {
-                "area": "gfciylujs"
+                "area": "hex5mvzwn"
             },
             "uiAttribs": {
                 "title": "var get",
                 "translate": {
-                    "x": 3486.579572856224,
-                    "y": -316.599372983455
+                    "x": 3391.2038247187797,
+                    "y": -341.75682099328515
                 }
             },
             "portsIn": [
@@ -10073,12 +10075,12 @@
             "opId": "874380ae-4a10-4a53-92d9-4982f4c1f3a2",
             "id": "ts04l0yj1",
             "attribs": {
-                "area": "gfciylujs"
+                "area": "hex5mvzwn"
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 3486.579572856224,
-                    "y": -254.1933475417946
+                    "x": 3391.2038247187797,
+                    "y": -279.35079555162474
                 }
             },
             "portsOut": [
@@ -10110,19 +10112,19 @@
             "opId": "38f79614-b0de-4960-8da5-2827e7f43415",
             "id": "hrhosvksf",
             "attribs": {
-                "area": "gfciylujs"
+                "area": "hex5mvzwn"
             },
             "uiAttribs": {
                 "hasArea": true,
                 "comment_title": "Request",
                 "title": "Request",
                 "translate": {
-                    "x": 3481.193412186287,
-                    "y": -392.68523121642426
+                    "x": 3380.2422531891257,
+                    "y": -417.8426792262544
                 },
                 "area": {
-                    "w": 208.91220259230158,
-                    "h": 299.20165739965205,
+                    "w": 264.98491920815104,
+                    "h": 386.24016992613326,
                     "id": "gfciylujs"
                 },
                 "color": "#FFFFFF"
@@ -10244,12 +10246,14 @@
         {
             "opId": "c04a204d-cd52-401f-80c9-02da396ed676",
             "id": "ucfepdj4i",
-            "attribs": {},
+            "attribs": {
+                "area": "hex5mvzwn"
+            },
             "uiAttribs": {
                 "extendTitlePort": "Key",
                 "translate": {
-                    "x": 2867.3720455157363,
-                    "y": 204.24630922067766
+                    "x": 2955.244156125281,
+                    "y": 92.06550061705994
                 }
             },
             "portsIn": [
@@ -10283,11 +10287,13 @@
         {
             "opId": "76c7d6a7-64c9-4a95-bc92-c68213601d28",
             "id": "4f3xvou04",
-            "attribs": {},
+            "attribs": {
+                "area": "hex5mvzwn"
+            },
             "uiAttribs": {
                 "translate": {
-                    "x": 2867.3720455157363,
-                    "y": 146.68501115122447
+                    "x": 2955.244156125281,
+                    "y": 34.50420254760675
                 }
             },
             "portsOut": [
@@ -10318,18 +10324,20 @@
         {
             "opId": "38f79614-b0de-4960-8da5-2827e7f43415",
             "id": "6529pr2v5",
-            "attribs": {},
+            "attribs": {
+                "area": "hex5mvzwn"
+            },
             "uiAttribs": {
                 "hasArea": true,
                 "comment_title": "Route Event",
                 "title": "Route Event",
                 "translate": {
-                    "x": 2844.4871647365776,
-                    "y": 60.93132962211578
+                    "x": 2879,
+                    "y": -186.00730907040844
                 },
                 "area": {
-                    "w": 411.16647590226137,
-                    "h": 311.69885896375047,
+                    "w": 419.7275409134445,
+                    "h": 472.4560934941144,
                     "id": "m24aa9o8u"
                 },
                 "color": "#FFFFFF"
@@ -10344,11 +10352,13 @@
         {
             "opId": "84283526-5687-4bdc-92aa-22c81972a3a7",
             "id": "kp67phaqy",
-            "attribs": {},
+            "attribs": {
+                "area": "hex5mvzwn"
+            },
             "uiAttribs": {
                 "translate": {
-                    "x": 2891.3720455157363,
-                    "y": 263.2287992296665
+                    "x": 2979.244156125281,
+                    "y": 151.04799062604877
                 }
             },
             "portsOut": [
@@ -10368,11 +10378,13 @@
         {
             "opId": "d8f88a5a-b919-4386-b634-c066f9b02868",
             "id": "hxb2fb4cy",
-            "attribs": {},
+            "attribs": {
+                "area": "hex5mvzwn"
+            },
             "uiAttribs": {
                 "translate": {
-                    "x": 2879.3720455157363,
-                    "y": 320.75884018421993
+                    "x": 2967.244156125281,
+                    "y": 208.57803158060224
                 }
             }
         },
@@ -10380,13 +10392,13 @@
             "opId": "c04a204d-cd52-401f-80c9-02da396ed676",
             "id": "l0n5ycjkz",
             "attribs": {
-                "area": "m24aa9o8u"
+                "area": "hex5mvzwn"
             },
             "uiAttribs": {
                 "extendTitlePort": "Key",
                 "translate": {
-                    "x": 3434.814231261881,
-                    "y": 164.03551601312034
+                    "x": 3391.2038247187797,
+                    "y": 150.0853977054055
                 }
             },
             "portsIn": [
@@ -10421,12 +10433,12 @@
             "opId": "76c7d6a7-64c9-4a95-bc92-c68213601d28",
             "id": "0j3ww9bud",
             "attribs": {
-                "area": "m24aa9o8u"
+                "area": "hex5mvzwn"
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 3434.814231261881,
-                    "y": 105.27117566225667
+                    "x": 3391.2038247187797,
+                    "y": 91.32105735454185
                 }
             },
             "portsOut": [
@@ -10458,15 +10470,15 @@
             "opId": "38f79614-b0de-4960-8da5-2827e7f43415",
             "id": "ny5pvidgp",
             "attribs": {
-                "area": "m24aa9o8u"
+                "area": "hex5mvzwn"
             },
             "uiAttribs": {
                 "hasArea": true,
                 "comment_title": "Route Response",
                 "title": "Route Response",
                 "translate": {
-                    "x": 3425.8824444716747,
-                    "y": 21.22858716946535
+                    "x": 3379,
+                    "y": 7.278468861750532
                 },
                 "area": {
                     "w": 411.16647590226137,
@@ -10486,12 +10498,12 @@
             "opId": "84283526-5687-4bdc-92aa-22c81972a3a7",
             "id": "gr5d1mg3q",
             "attribs": {
-                "area": "m24aa9o8u"
+                "area": "hex5mvzwn"
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 3422.814231261881,
-                    "y": 224.69105443826683
+                    "x": 3379.2038247187797,
+                    "y": 210.74093613055203
                 }
             },
             "portsOut": [
@@ -10512,12 +10524,12 @@
             "opId": "d8f88a5a-b919-4386-b634-c066f9b02868",
             "id": "gb6al2hio",
             "attribs": {
-                "area": "m24aa9o8u"
+                "area": "hex5mvzwn"
             },
             "uiAttribs": {
                 "translate": {
-                    "x": 3462.199164985317,
-                    "y": 289.2770240033886
+                    "x": 3415.2038247187797,
+                    "y": 275.32690569567376
                 }
             }
         },
@@ -11837,7 +11849,7 @@
                     "x": 434.8715289407373,
                     "y": -945.0646555803288
                 },
-                "comment": " "
+                "comment": ""
             },
             "portsIn": [
                 {
@@ -12413,7 +12425,7 @@
             "opId": "8088290f-45d4-4312-b4ca-184d34ca4667",
             "id": "tw993omga",
             "attribs": {
-                "area": "9f09yv43w"
+                "area": "17tdktoyz"
             },
             "uiAttribs": {
                 "title": "var set",
@@ -13212,8 +13224,8 @@
                     "y": 466.0484499921839
                 },
                 "area": {
-                    "w": 549.8788676022696,
-                    "h": 533.7619603663117,
+                    "w": 508.451466997858,
+                    "h": 328.17056509987594,
                     "id": "istfk245y"
                 }
             },
@@ -13225,62 +13237,16 @@
             ]
         },
         {
-            "opId": "8f4a2c1e-9b7d-4e3a-a5f6-1c2d3e4f5a6b",
-            "id": "x3uaicm78",
-            "attribs": {
-                "area": "9tngtkaor"
-            },
-            "uiAttribs": {
-                "translate": {
-                    "x": 2613.485306723098,
-                    "y": 639.9345014067978
-                },
-                "comment": "Get Monitors"
-            },
-            "portsIn": [
-                {
-                    "name": "Category",
-                    "value": "ui"
-                },
-                {
-                    "name": "Request Type",
-                    "value": "GetMonitorList"
-                }
-            ],
-            "portsOut": [
-                {
-                    "name": "Success",
-                    "value": 1
-                },
-                {
-                    "name": "Error",
-                    "value": ""
-                },
-                {
-                    "name": "monitors",
-                    "title": "monitors",
-                    "links": [
-                        {
-                            "portIn": "Monitors",
-                            "portOut": "monitors",
-                            "objIn": "u6042pj78",
-                            "objOut": "x3uaicm78"
-                        }
-                    ]
-                }
-            ]
-        },
-        {
             "opId": "c7608375-5b45-4bca-87ef-d0c5e970779a",
             "id": "kzst0ibrd",
             "attribs": {
-                "area": "fskseukgi"
+                "area": "hex5mvzwn"
             },
             "uiAttribs": {
                 "title": "var set",
                 "translate": {
-                    "x": 2865.948749018397,
-                    "y": -280.98163241382304
+                    "x": 2914.1464989585706,
+                    "y": -272.94867409046077
                 }
             },
             "portsIn": [
@@ -13294,13 +13260,13 @@
             "opId": "321419d9-69c7-4310-a327-93d310bc2b8e",
             "id": "pygix6tv6",
             "attribs": {
-                "area": "fskseukgi"
+                "area": "hex5mvzwn"
             },
             "uiAttribs": {
                 "title": "var get",
                 "translate": {
-                    "x": 2855.3720455157363,
-                    "y": -129.75443621123765
+                    "x": 2953.7757849769237,
+                    "y": -95.87676942911031
                 }
             },
             "portsIn": [
@@ -13327,13 +13293,13 @@
             "opId": "321419d9-69c7-4310-a327-93d310bc2b8e",
             "id": "7vfead1ez",
             "attribs": {
-                "area": "fskseukgi"
+                "area": "hex5mvzwn"
             },
             "uiAttribs": {
                 "title": "var get",
                 "translate": {
-                    "x": 3254.1152332976058,
-                    "y": -130.31874875151675
+                    "x": 3434.5090840015905,
+                    "y": -126.77185067122778
                 }
             },
             "portsIn": [
@@ -13382,13 +13348,13 @@
                         {
                             "portIn": "obsConnection",
                             "portOut": "Value",
-                            "objIn": "x3uaicm78",
+                            "objIn": "k6191g0ik",
                             "objOut": "usg1i6bv3"
                         },
                         {
                             "portIn": "obsConnection",
                             "portOut": "Value",
-                            "objIn": "k6191g0ik",
+                            "objIn": "gbrt4tr08",
                             "objOut": "usg1i6bv3"
                         }
                     ]
@@ -13423,62 +13389,6 @@
             ]
         },
         {
-            "opId": "8f4a2c1e-9b7d-4e3a-a5f6-1c2d3e4f5a6b",
-            "id": "eobtqkc2q",
-            "attribs": {
-                "area": "9tngtkaor"
-            },
-            "uiAttribs": {
-                "translate": {
-                    "x": 2898.6317572623366,
-                    "y": 637.8360121330915
-                },
-                "comment": "Get Sources"
-            },
-            "portsIn": [
-                {
-                    "name": "Category",
-                    "value": "scene items"
-                },
-                {
-                    "name": "Request Type",
-                    "value": "GetSceneItemList"
-                },
-                {
-                    "name": "sceneName",
-                    "value": "share",
-                    "title": "sceneName (opt)"
-                },
-                {
-                    "name": "sceneUuid",
-                    "value": "",
-                    "title": "sceneUuid (opt)"
-                }
-            ],
-            "portsOut": [
-                {
-                    "name": "Success",
-                    "value": 1
-                },
-                {
-                    "name": "Error",
-                    "value": ""
-                },
-                {
-                    "name": "sceneItems",
-                    "title": "sceneItems",
-                    "links": [
-                        {
-                            "portIn": "OBS Sources",
-                            "portOut": "sceneItems",
-                            "objIn": "u6042pj78",
-                            "objOut": "eobtqkc2q"
-                        }
-                    ]
-                }
-            ]
-        },
-        {
             "opId": "321419d9-69c7-4310-a327-93d310bc2b8e",
             "id": "8xwlzrldv",
             "attribs": {
@@ -13504,7 +13414,7 @@
                         {
                             "portIn": "obsConnection",
                             "portOut": "Value",
-                            "objIn": "eobtqkc2q",
+                            "objIn": "ecola7o8i",
                             "objOut": "8xwlzrldv"
                         }
                     ]
@@ -13802,7 +13712,7 @@
                 },
                 {
                     "name": "Found",
-                    "value": 1
+                    "value": 0
                 }
             ]
         },
@@ -13839,7 +13749,7 @@
                 },
                 {
                     "name": "Found",
-                    "value": 1
+                    "value": 0
                 }
             ]
         },
@@ -13887,14 +13797,14 @@
             "opId": "421f5b52-c0fa-47c4-8b7a-012b9e1c864a",
             "id": "ov3hioibx",
             "attribs": {
-                "area": "ws5j4r0os"
+                "area": "dntdpwegi"
             },
             "uiAttribs": {
+                "title": "var get",
                 "translate": {
                     "x": -3701,
                     "y": -876.9113297229653
-                },
-                "title": "var get"
+                }
             },
             "portsIn": [
                 {
@@ -13905,7 +13815,7 @@
             "portsOut": [
                 {
                     "name": "Value",
-                    "value": 7280
+                    "value": 0
                 }
             ]
         },
@@ -13913,14 +13823,14 @@
             "opId": "421f5b52-c0fa-47c4-8b7a-012b9e1c864a",
             "id": "acgt6ht17",
             "attribs": {
-                "area": "ws5j4r0os"
+                "area": "dntdpwegi"
             },
             "uiAttribs": {
+                "title": "var get",
                 "translate": {
                     "x": -3687.5420755610553,
                     "y": -920
-                },
-                "title": "var get"
+                }
             },
             "portsIn": [
                 {
@@ -13931,7 +13841,7 @@
             "portsOut": [
                 {
                     "name": "Value",
-                    "value": 1440
+                    "value": 0
                 }
             ]
         },
@@ -13950,7 +13860,7 @@
             "portsIn": [
                 {
                     "name": "Store Data",
-                    "value": "{\"monitors\":{\"0\":{\"sourceName\":\"macOS Screen Capture 5\",\"resolutionFactor\":1},\"1\":{\"sourceName\":\"macOS Screen Capture 4\",\"resolutionFactor\":1}},\"overlays\":[{\"sourceName\":\"Browser 4\",\"anchor\":\"View Window\"}]}"
+                    "value": "{\"monitors\":{\"0\":{\"sourceName\":\"macOS Screen Capture 5\",\"resolutionFactor\":1},\"1\":{\"sourceName\":\"\",\"resolutionFactor\":1},\"2\":{\"sourceName\":\"macOS Screen Capture 4\",\"resolutionFactor\":1}},\"overlays\":[{\"sourceName\":\"Browser 4\",\"anchor\":\"View Window\"}]}"
                 },
                 {
                     "name": "Scene Name",
@@ -13974,11 +13884,11 @@
                 },
                 {
                     "name": "Deadzone Margin",
-                    "value": 0.2
+                    "value": 0.15
                 },
                 {
                     "name": "Smoothing",
-                    "value": 0.15
+                    "value": 1.85
                 },
                 {
                     "name": "Easing",
@@ -13986,7 +13896,7 @@
                 },
                 {
                     "name": "Clamp to Monitor",
-                    "value": 1
+                    "value": 0
                 }
             ],
             "portsOut": [
@@ -14014,7 +13924,7 @@
                 },
                 {
                     "name": "Active Monitor Index",
-                    "value": 1
+                    "value": 0
                 },
                 {
                     "name": "View Mouse X",
@@ -14054,7 +13964,9 @@
         {
             "opId": "b5249226-6095-4828-8a1c-080654e192fa",
             "id": "1o9x75ehi",
-            "attribs": {},
+            "attribs": {
+                "area": "9tngtkaor"
+            },
             "uiAttribs": {
                 "title": "var set",
                 "translate": {
@@ -14072,7 +13984,9 @@
         {
             "opId": "421f5b52-c0fa-47c4-8b7a-012b9e1c864a",
             "id": "j40wyae8y",
-            "attribs": {},
+            "attribs": {
+                "area": "dntdpwegi"
+            },
             "uiAttribs": {
                 "title": "var get",
                 "translate": {
@@ -14103,7 +14017,9 @@
         {
             "opId": "b5249226-6095-4828-8a1c-080654e192fa",
             "id": "ymdn5jmjj",
-            "attribs": {},
+            "attribs": {
+                "area": "9tngtkaor"
+            },
             "uiAttribs": {
                 "title": "var set",
                 "translate": {
@@ -14121,7 +14037,9 @@
         {
             "opId": "421f5b52-c0fa-47c4-8b7a-012b9e1c864a",
             "id": "5idorjtcf",
-            "attribs": {},
+            "attribs": {
+                "area": "dntdpwegi"
+            },
             "uiAttribs": {
                 "title": "var get",
                 "translate": {
@@ -14146,6 +14064,416 @@
                             "objOut": "5idorjtcf"
                         }
                     ]
+                }
+            ]
+        },
+        {
+            "opId": "2ce8a4d3-37d3-4cdc-abd1-a560fbe841ee",
+            "id": "61jfmnb0l",
+            "attribs": {
+                "area": "hex5mvzwn"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 3772.5318493397936,
+                    "y": -154.61876001038002
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "JSON String",
+                    "value": "{}"
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "Result",
+                    "links": [
+                        {
+                            "portIn": "requestData",
+                            "portOut": "Result",
+                            "objIn": "soc9dls9n",
+                            "objOut": "61jfmnb0l"
+                        }
+                    ]
+                },
+                {
+                    "name": "Valid",
+                    "value": 1
+                }
+            ]
+        },
+        {
+            "opId": "321419d9-69c7-4310-a327-93d310bc2b8e",
+            "id": "7ofjylbiv",
+            "attribs": {
+                "area": "hex5mvzwn"
+            },
+            "uiAttribs": {
+                "title": "var get",
+                "translate": {
+                    "x": 3724.5318493397936,
+                    "y": -212.99299303883498
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Variable",
+                    "value": "varObsConnection"
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "Value",
+                    "links": [
+                        {
+                            "portIn": "obsConnection",
+                            "portOut": "Value",
+                            "objIn": "soc9dls9n",
+                            "objOut": "7ofjylbiv"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "opId": "321419d9-69c7-4310-a327-93d310bc2b8e",
+            "id": "wl4thf9md",
+            "attribs": {
+                "area": "hex5mvzwn"
+            },
+            "uiAttribs": {
+                "title": "var get",
+                "translate": {
+                    "x": 3788.3562903126285,
+                    "y": -426.6835517026272
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Variable",
+                    "value": "varObsConnection"
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "Value",
+                    "links": [
+                        {
+                            "portIn": "OBS Connection",
+                            "portOut": "Value",
+                            "objIn": "wdh0ydcuh",
+                            "objOut": "wl4thf9md"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "opId": "38f79614-b0de-4960-8da5-2827e7f43415",
+            "id": "mqnuueeuy",
+            "attribs": {
+                "area": "hex5mvzwn"
+            },
+            "uiAttribs": {
+                "hasArea": true,
+                "comment_title": "OBS WS Server Client",
+                "title": "OBS WS Server Client",
+                "translate": {
+                    "x": 2853.391856165874,
+                    "y": -518.1565520359705
+                },
+                "area": {
+                    "w": 1184.1153638035685,
+                    "h": 886.102843414476,
+                    "id": "hex5mvzwn"
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Title",
+                    "value": "OBS WS Server Client"
+                }
+            ]
+        },
+        {
+            "opId": "8f4a2c1e-9b7d-4e3a-a5f6-1c2d3e4f5a6b",
+            "id": "gbrt4tr08",
+            "attribs": {
+                "area": "9tngtkaor"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 2613.485306723098,
+                    "y": 639.9345014067978
+                },
+                "comment": "Get Monitors"
+            },
+            "portsIn": [
+                {
+                    "name": "Category",
+                    "value": "ui"
+                },
+                {
+                    "name": "Request Type",
+                    "value": "GetMonitorList"
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "Success",
+                    "value": 0
+                },
+                {
+                    "name": "Error",
+                    "value": ""
+                },
+                {
+                    "name": "monitors",
+                    "title": "monitors",
+                    "links": [
+                        {
+                            "portIn": "Monitors",
+                            "portOut": "monitors",
+                            "objIn": "u6042pj78",
+                            "objOut": "gbrt4tr08"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "opId": "8f4a2c1e-9b7d-4e3a-a5f6-1c2d3e4f5a6b",
+            "id": "ecola7o8i",
+            "attribs": {
+                "area": "9tngtkaor"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 2898.6317572623366,
+                    "y": 637.8360121330915
+                },
+                "comment": "Get Sources"
+            },
+            "portsIn": [
+                {
+                    "name": "Category",
+                    "value": "scene items"
+                },
+                {
+                    "name": "Request Type",
+                    "value": "GetSceneItemList"
+                },
+                {
+                    "name": "sceneName",
+                    "value": "share",
+                    "title": "sceneName (opt)"
+                },
+                {
+                    "name": "sceneUuid",
+                    "value": "",
+                    "title": "sceneUuid (opt)"
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "Success",
+                    "value": 0
+                },
+                {
+                    "name": "Error",
+                    "value": ""
+                },
+                {
+                    "name": "sceneItems",
+                    "title": "sceneItems",
+                    "links": [
+                        {
+                            "portIn": "OBS Sources",
+                            "portOut": "sceneItems",
+                            "objIn": "u6042pj78",
+                            "objOut": "ecola7o8i"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "opId": "8f4a2c1e-9b7d-4e3a-a5f6-1c2d3e4f5a6b",
+            "id": "soc9dls9n",
+            "attribs": {
+                "area": "hex5mvzwn"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 3724.5318493397936,
+                    "y": -94.76971081334455
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Category",
+                    "value": "general"
+                },
+                {
+                    "name": "Request Type",
+                    "value": "CallVendorRequest"
+                },
+                {
+                    "name": "vendorName",
+                    "value": "",
+                    "title": "vendorName *"
+                },
+                {
+                    "name": "requestType",
+                    "value": "",
+                    "title": "requestType *"
+                },
+                {
+                    "name": "requestData",
+                    "title": "requestData (opt)"
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "Success",
+                    "value": 0
+                },
+                {
+                    "name": "Error",
+                    "value": ""
+                },
+                {
+                    "name": "out_vendorName",
+                    "value": "",
+                    "title": "vendorName"
+                },
+                {
+                    "name": "out_requestType",
+                    "value": "",
+                    "title": "requestType"
+                },
+                {
+                    "name": "responseData",
+                    "title": "responseData"
+                }
+            ]
+        },
+        {
+            "opId": "e4c8a2d1-7b3f-4e9a-9c5d-2f1a8b6e4d01",
+            "id": "ipulomepf",
+            "attribs": {
+                "area": "hex5mvzwn"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 3750.1575114060233,
+                    "y": -281.99441536236327
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Shapes File Path",
+                    "value": "/Users/jonwood/Github_local_dev/cablesStudio/slides_studio/slide-studio-app/gsap/shapes.js"
+                },
+                {
+                    "name": "Shape Name",
+                    "value": ""
+                },
+                {
+                    "name": "SVG / Path Data",
+                    "value": ""
+                },
+                {
+                    "name": "Overwrite Existing",
+                    "value": 1
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "Status",
+                    "value": "Loaded 6 shapes from /Users/jonwood/Github_local_dev/cablesStudio/slides_studio/slide-studio-app/gsap/shapes.js"
+                },
+                {
+                    "name": "Error",
+                    "value": ""
+                }
+            ]
+        },
+        {
+            "opId": "a9e4c1b8-6d2f-4e7a-9b3c-1f5d8a2e6c03",
+            "id": "wdh0ydcuh",
+            "attribs": {
+                "area": "hex5mvzwn"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 3732.6521288399485,
+                    "y": -362.9287682178265
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Store Data",
+                    "value": "{\"39,0,0\":{\"scene\":\"Scene Full Screen\"},\"0,0,0\":{\"scene\":\"Scene Full Screen\"},\"1,0,0\":{\"scene\":\"Scene Over the Shoulder\"},\"2,0,0\":{\"scene\":\"Scene Over the Shoulder round\"},\"2,1,0\":{\"scene\":\"Scene Camera_lower_left\"}}"
+                },
+                {
+                    "name": "Deck URL",
+                    "value": "http://127.0.0.1:8080/slides_studio/slides_demo_deck/index.html"
+                },
+                {
+                    "name": "Target H",
+                    "value": 0
+                },
+                {
+                    "name": "Target V",
+                    "value": 0
+                },
+                {
+                    "name": "Target F",
+                    "value": 0
+                },
+                {
+                    "name": "Auto Switch OBS Scene",
+                    "value": 1
+                },
+                {
+                    "name": "Map Current Slide Scene",
+                    "value": ""
+                },
+                {
+                    "name": "Mappings File Path",
+                    "value": ""
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "Index H",
+                    "value": 0
+                },
+                {
+                    "name": "Index V",
+                    "value": 0
+                },
+                {
+                    "name": "Index F",
+                    "value": 0
+                },
+                {
+                    "name": "Current Scene",
+                    "value": ""
+                },
+                {
+                    "name": "Slide Notes",
+                    "value": ""
+                },
+                {
+                    "name": "OBS Connected",
+                    "value": 1
+                },
+                {
+                    "name": "Status",
+                    "value": "ready"
                 }
             ]
         }
@@ -14179,9 +14507,9 @@
         "bookmarks": [],
         "viewBoxesGl": {
             "0": {
-                "x": -4340.622827358804,
-                "y": -1097.7676643419823,
-                "z": 2158.8426227227337
+                "x": 3212.9545788602763,
+                "y": -165.07046417331594,
+                "z": 1400.2969884674017
             },
             "bp2sub_9yl8ogfw8": {
                 "x": 137.01789724371042,
@@ -14208,7 +14536,7 @@
     "summary": {
         "title": "cablesStudioStateMachine"
     },
-    "opsHash": "733348b23a18ce58675c25e11fc54aa9d6858d46",
+    "opsHash": "76e4909fbe080881ea1b4a3d8163fe451c7bbcea",
     "buildInfo": {
         "updateWarning": false,
         "core": {

@@ -43,7 +43,7 @@
             if (!shape || shape === "none" || shape.trim() === "") {
                 container.className = "none";
                 container.style.clipPath = "";
-                container.style.backgroundColor = "rgb(255, 255, 255)";
+                container.style.backgroundColor = black;//"rgb(255, 255, 255)";
             } else if (shape.includes("(") || shape.includes(",")) {
                 container.className = "";
                 if (!shape.startsWith("path(") && !shape.startsWith("polygon(") && !shape.startsWith("circle(")) {

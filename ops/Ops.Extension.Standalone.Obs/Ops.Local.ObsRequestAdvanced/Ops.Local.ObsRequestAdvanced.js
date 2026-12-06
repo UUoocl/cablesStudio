@@ -80,21 +80,37 @@ function clearDynamicPorts(list) {
     list.length = 0;
 }
 
-function createInputPortForField(field) {
+function getUniquePortName(baseName, fallbackPrefix, usedNames) {
+    let candidate = baseName;
+    if (!usedNames.has(candidate) && (typeof op.getPort !== "function" || !op.getPort(candidate))) {
+        usedNames.add(candidate);
+        return candidate;
+    }
+    candidate = `${fallbackPrefix}_${baseName}`;
+    let counter = 2;
+    while (usedNames.has(candidate) || (typeof op.getPort === "function" && op.getPort(candidate))) {
+        candidate = `${fallbackPrefix}_${baseName}_${counter++}`;
+    }
+    usedNames.add(candidate);
+    return candidate;
+}
+
+function createInputPortForField(field, usedNames) {
+    const portName = getUniquePortName(field.name, "in", usedNames);
     let port = null;
     switch (field.type) {
     case "Boolean":
-        port = op.inBool(field.name, false);
+        port = op.inBool(portName, false);
         break;
     case "Number":
-        port = isIntField(field.name) ? op.inInt(field.name, 0) : op.inFloat(field.name, 0);
+        port = isIntField(field.name) ? op.inInt(portName, 0) : op.inFloat(portName, 0);
         break;
     case "Object":
     case "Any":
-        port = op.inObject(field.name, null);
+        port = op.inObject(portName, null);
         break;
     default:
-        port = op.inString(field.name, "");
+        port = op.inString(portName, "");
         break;
     }
 
@@ -104,7 +120,7 @@ function createInputPortForField(field) {
         tooltip: field.desc || ""
     });
 
-    const savedVal = getSavedPortValue(field.name);
+    const savedVal = getSavedPortValue(portName) ?? getSavedPortValue(field.name);
     if (savedVal !== undefined) {
         port.set(savedVal);
     }
@@ -112,25 +128,26 @@ function createInputPortForField(field) {
     return port;
 }
 
-function createOutputPortForField(field) {
+function createOutputPortForField(field, usedNames) {
+    const portName = getUniquePortName(field.name, "out", usedNames);
     let port = null;
     switch (field.type) {
     case "Boolean":
-        port = op.outBoolNum(field.name, false);
+        port = op.outBoolNum(portName, false);
         break;
     case "Number":
-        port = op.outNumber(field.name, 0);
+        port = op.outNumber(portName, 0);
         break;
     case "Array<String>":
     case "Array<Object>":
-        port = op.outArray(field.name, []);
+        port = op.outArray(portName, []);
         break;
     case "Object":
     case "Any":
-        port = op.outObject(field.name, null);
+        port = op.outObject(portName, null);
         break;
     default:
-        port = op.outString(field.name, "");
+        port = op.outString(portName, "");
         break;
     }
 
@@ -152,17 +169,28 @@ function rebuildPorts(requestType) {
     clearDynamicPorts(dynamicInPorts);
     clearDynamicPorts(dynamicOutPorts);
 
+    const usedNames = new Set([
+        "obsConnection",
+        "Category",
+        "Request Type",
+        "Send Request",
+        "Success",
+        "Raw Result",
+        "On Result",
+        "Error"
+    ]);
+
     const reqFields = reqDef.requestFields || [];
     for (let i = 0; i < reqFields.length; i++) {
         const field = reqFields[i];
-        const port = createInputPortForField(field);
+        const port = createInputPortForField(field, usedNames);
         dynamicInPorts.push({ field, port });
     }
 
     const respFields = reqDef.responseFields || [];
     for (let i = 0; i < respFields.length; i++) {
         const field = respFields[i];
-        const port = createOutputPortForField(field);
+        const port = createOutputPortForField(field, usedNames);
         dynamicOutPorts.push({ field, port });
     }
 

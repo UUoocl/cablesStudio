@@ -1,0 +1,70 @@
+{
+    "id": "e4c8a2d1-7b3f-4e9a-9c5d-2f1a8b6e4d01",
+    "created": 1796508800000,
+    "license": "MIT",
+    "authorName": "jonwood",
+    "changelog": [
+        {
+            "message": "op created",
+            "type": "new op",
+            "author": "jonwood",
+            "date": 1796508800000
+        }
+    ],
+    "layout": {
+        "portsIn": [
+            {
+                "type": 5,
+                "name": "Shapes File Path"
+            },
+            {
+                "type": 5,
+                "name": "Shape Name"
+            },
+            {
+                "type": 5,
+                "name": "SVG / Path Data",
+                "subType": "stringEditor"
+            },
+            {
+                "type": 0,
+                "name": "Overwrite Existing",
+                "subType": "boolean"
+            },
+            {
+                "type": 1,
+                "name": "Add Shape"
+            },
+            {
+                "type": 1,
+                "name": "Reload"
+            }
+        ],
+        "portsOut": [
+            {
+                "type": 2,
+                "name": "Shapes"
+            },
+            {
+                "type": 3,
+                "name": "Shape Names"
+            },
+            {
+                "type": 1,
+                "name": "On Saved"
+            },
+            {
+                "type": 5,
+                "name": "Status"
+            },
+            {
+                "type": 5,
+                "name": "Error"
+            }
+        ]
+    },
+    "summary": "Add or update SVG camera mask shapes in /gsap/shapes.js",
+    "docs": {
+        "ports": []
+    }
+}

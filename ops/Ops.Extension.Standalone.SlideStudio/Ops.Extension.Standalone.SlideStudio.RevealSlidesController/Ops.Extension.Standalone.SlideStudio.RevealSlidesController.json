@@ -1,0 +1,151 @@
+{
+    "id": "a9e4c1b8-6d2f-4e7a-9b3c-1f5d8a2e6c03",
+    "created": 1796514900000,
+    "license": "MIT",
+    "authorName": "jonwood",
+    "changelog": [
+        {
+            "message": "op created",
+            "type": "new op",
+            "author": "jonwood",
+            "date": 1796514900000
+        }
+    ],
+    "layout": {
+        "portsIn": [
+            {
+                "type": 5,
+                "name": "Deck URL",
+                "group": "Deck & Inspector"
+            },
+            {
+                "type": 1,
+                "name": "Get Slides",
+                "group": "Slide Navigation"
+            },
+            {
+                "type": 1,
+                "name": "Next Slide",
+                "group": "Slide Navigation"
+            },
+            {
+                "type": 1,
+                "name": "Prev Slide",
+                "group": "Slide Navigation"
+            },
+            {
+                "type": 1,
+                "name": "Toggle Overview",
+                "group": "Slide Navigation"
+            },
+            {
+                "type": 0,
+                "name": "Target H",
+                "group": "Slide Navigation",
+                "subType": "integer"
+            },
+            {
+                "type": 0,
+                "name": "Target V",
+                "group": "Slide Navigation",
+                "subType": "integer"
+            },
+            {
+                "type": 0,
+                "name": "Target F",
+                "group": "Slide Navigation",
+                "subType": "integer"
+            },
+            {
+                "type": 1,
+                "name": "Go To Slide",
+                "group": "Slide Navigation"
+            },
+            {
+                "type": 2,
+                "name": "OBS Connection",
+                "group": "OBS & Mapping"
+            },
+            {
+                "type": 0,
+                "name": "Auto Switch OBS Scene",
+                "group": "OBS & Mapping",
+                "subType": "boolean"
+            },
+            {
+                "type": 5,
+                "name": "Map Current Slide Scene",
+                "group": "OBS & Mapping"
+            },
+            {
+                "type": 1,
+                "name": "Set Slide Scene",
+                "group": "OBS & Mapping"
+            },
+            {
+                "type": 5,
+                "name": "Mappings File Path",
+                "group": "OBS & Mapping"
+            },
+            {
+                "type": 2,
+                "name": "External Slide-Scene Map",
+                "group": "OBS & Mapping"
+            }
+        ],
+        "portsOut": [
+            {
+                "type": 0,
+                "name": "Index H",
+                "subType": "number"
+            },
+            {
+                "type": 0,
+                "name": "Index V",
+                "subType": "number"
+            },
+            {
+                "type": 0,
+                "name": "Index F",
+                "subType": "number"
+            },
+            {
+                "type": 5,
+                "name": "Current Scene"
+            },
+            {
+                "type": 5,
+                "name": "Slide Notes"
+            },
+            {
+                "type": 3,
+                "name": "Slides"
+            },
+            {
+                "type": 2,
+                "name": "Slide-Scene Map"
+            },
+            {
+                "type": 0,
+                "name": "OBS Connected",
+                "subType": "boolean"
+            },
+            {
+                "type": 1,
+                "name": "On Slide Changed"
+            },
+            {
+                "type": 1,
+                "name": "On Scene Mapped"
+            },
+            {
+                "type": 5,
+                "name": "Status"
+            }
+        ]
+    },
+    "summary": "Headless Reveal.js slide controller for slides_studio_slide_view.html with a built-in Cables inspector tab to map slides to OBS scenes.",
+    "docs": {
+        "ports": []
+    }
+}

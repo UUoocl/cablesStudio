@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camera Shape Mask (GSAP MorphSVG)</title>
+    <style>
+        html,
+        body {
+            background-color: #000000;
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        #stage {
+            display: block;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        #camera-mask-path {
+            transform-box: fill-box;
+            transform-origin: center center;
+        }
+    </style>
+    <script src="../lib/gsap.min.js"></script>
+    <script src="../lib/MorphSVGPlugin.min.js"></script>
+</head>
+
+<body>
+    <svg id="stage" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <path id="camera-mask-path" d="M0,0 H1920 V1080 H0 Z" fill="#000000" />
+    </svg>
+
+    <script type="module" src="../lib/slides-studio-connection.js"></script>
+    <script type="module">
+        import { CAMERA_SHAPES } from '../gsap/shapes.js';
+
+        if (window.gsap && window.MorphSVGPlugin) {
+            window.gsap.registerPlugin(window.MorphSVGPlugin);
+        }
+
+        const VIEW_WIDTH = 1920;
+        const VIEW_HEIGHT = 1080;
+        const maskPath = document.getElementById('camera-mask-path');
+        const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        let shapesRegistry = { ...CAMERA_SHAPES };
+        let pulseTween = null;
+        let morphTween = null;
+
+        async function reloadShapesRegistry() {
+            try {
+                const mod = await import(`../gsap/shapes.js?t=${Date.now()}`);
+                if (mod && mod.CAMERA_SHAPES) {
+                    shapesRegistry = { ...mod.CAMERA_SHAPES };
+                }
+            } catch (err) {
+                console.warn('[CameraShapeGSAP] Failed to reload shapes.js:', err);
+            }
+        }
+
+        function extractPathData(rawShape) {
+            if (!rawShape || typeof rawShape !== 'string') return null;
+            const trimmed = rawShape.trim();
+
+            if (trimmed.startsWith('path(')) {
+                const match = trimmed.match(/^path\(\s*["']?([\s\S]*?)["']?\s*\)$/);
+                return match ? match[1].trim() : null;
+            }
+
+            if (trimmed.startsWith('polygon(')) {
+                const inner = trimmed.slice(8, -1).trim();
+                const points = inner.split(',').map((pair) => {
+                    const [rawX = '0', rawY = '0'] = pair.trim().split(/\s+/);
+                    const x = rawX.endsWith('%') ? (parseFloat(rawX) / 100) * VIEW_WIDTH : parseFloat(rawX);
+                    const y = rawY.endsWith('%') ? (parseFloat(rawY) / 100) * VIEW_HEIGHT : parseFloat(rawY);
+                    return `${Number.isFinite(x) ? x : 0},${Number.isFinite(y) ? y : 0}`;
+                });
+                return points.length ? `M${points[0]} L${points.slice(1).join(' L')} Z` : null;
+            }
+
+            if (/^[Mm]\s*-?\d/.test(trimmed)) {
+                return trimmed;
+            }
+
+            return null;
+        }
+
+        function stopPulse() {
+            if (pulseTween) {
+                pulseTween.kill();
+                pulseTween = null;
+            }
+            if (window.gsap) {
+                window.gsap.set(maskPath, { scale: 1 });
+            }
+        }
+
+        function startPulse() {
+            stopPulse();
+            if (reducedMotionQuery.matches || !window.gsap) return;
+            pulseTween = window.gsap.to(maskPath, {
+                scale: 0.9,
+                duration: 2.6,
+                ease: 'sine.inOut',
+                repeat: -1,
+                yoyo: true,
+                transformOrigin: '50% 50%'
+            });
+        }
+
+        function applyStyle(style, isNone) {
+            maskPath.style.filter = '';
+            maskPath.style.opacity = '';
+            maskPath.setAttribute('fill', isNone ? '#000000' : '#ffffff');
+
+            if (style && typeof style === 'object') {
+                const { backgroundColor, fill, ...rest } = style;
+                Object.assign(maskPath.style, rest);
+                const targetFill = fill || backgroundColor;
+                if (targetFill) {
+                    maskPath.setAttribute('fill', targetFill);
+                    maskPath.style.fill = targetFill;
+                } else {
+                    maskPath.style.fill = '';
+                }
+            } else {
+                maskPath.style.fill = '';
+            }
+        }
+
+        function applyShape(config) {
+            if (config && typeof config === 'object' && config.type === 'reloadShapes') {
+                reloadShapesRegistry();
+                return;
+            }
+
+            const rawName = typeof config === 'string' ? config : (config && config.path ? config.path : 'none');
+            const normalizedName = (rawName || 'none').trim();
+            const isNone = !normalizedName || normalizedName === 'none';
+            const isPulsating = normalizedName.startsWith('pulsating-');
+            const lookupName = isPulsating ? normalizedName.slice('pulsating-'.length) : normalizedName;
+
+            const style = config && typeof config === 'object' ? config.style : null;
+            const duration = reducedMotionQuery.matches
+                ? 0
+                : (config && typeof config === 'object' && typeof config.duration === 'number' ? config.duration : 0.6);
+            const ease = (config && typeof config === 'object' && config.ease) || 'power2.inOut';
+            const morphOptions = (config && typeof config === 'object' && typeof config.morphSVG === 'object')
+                ? config.morphSVG
+                : {};
+
+            let targetPath = shapesRegistry[lookupName] || shapesRegistry[normalizedName];
+            if (!targetPath) {
+                targetPath = extractPathData(normalizedName);
+            }
+            if (!targetPath) {
+                targetPath = shapesRegistry.none;
+            }
+
+            applyStyle(style, isNone);
+
+            if (morphTween) {
+                morphTween.kill();
+                morphTween = null;
+            }
+
+            if (window.gsap && window.MorphSVGPlugin) {
+                morphTween = window.gsap.to(maskPath, {
+                    duration,
+                    ease,
+                    morphSVG: {
+                        shape: targetPath,
+                        shapeIndex: 'auto',
+                        ...morphOptions
+                    }
+                });
+            } else {
+                maskPath.setAttribute('d', targetPath);
+            }
+
+            if (isPulsating && !isNone) {
+                startPulse();
+            } else {
+                stopPulse();
+            }
+        }
+
+        window.applyShape = applyShape;
+        window.reloadShapesRegistry = reloadShapesRegistry;
+
+        const bc = new BroadcastChannel('cameraShapes_channel');
+        bc.onmessage = (event) => {
+            applyShape(event.data);
+        };
+
+        // Also listen for direct OBS Browser Source events (slidesCommand -> CHOREOGRAPHY_UPDATE)
+        window.addEventListener('slidesCommand', (event) => {
+            try {
+                const detail = event && event.detail;
+                if (!detail) return;
+                const { channel, eventName, msgParam } = detail;
+                if (channel === 'custom_slidesCommands' && eventName === 'CHOREOGRAPHY_UPDATE') {
+                    const cameraComponent = msgParam && msgParam.config && msgParam.config.cameraComponent;
+                    if (cameraComponent) {
+                        applyShape(cameraComponent);
+                    }
+                }
+            } catch (err) {
+                console.warn('[CameraShapeGSAP] Failed to process slidesCommand:', err);
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            while (!window.ssSocket) {
+                await new Promise((r) => setTimeout(r, 100));
+            }
+
+            (async () => {
+                for await (const _event of window.ssSocket.listener('connect')) {
+                    console.log('[CameraShapeGSAP] Socket connected.');
+                }
+            })();
+        });
+    </script>
+</body>
+
+</html>
