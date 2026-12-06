@@ -22,8 +22,12 @@ Click **Show Editor** in the op inspector to open the mapping & live stage previ
 - **Zoom Scale**: Zoom multiplier (`>= 0.05`; values `< 1.0` zoom out to fit multiple monitors in the OBS canvas).
 - **Follow Mode**: `Deadzone`, `Center`, or `Edge Push`.
 - **Deadzone Margin**: Normalized inner margin (`0.0–0.45`) before panning begins.
-- **Smoothing**: Smoothing amount (`0` = instant, `0.01–0.99` = smooth).
+- **Deadzone Behavior**: `Follow Edge` (keeps cursor at deadzone boundary) or `Recenter` (glides back to center on the cursor when exiting deadzone).
+- **Smoothing**: Smoothing amount (`0` = instant, `0.01–0.99` = smooth) when `Lerp Mode` is `Off (Update Trigger)`.
 - **Easing**: Motion easing curve (`Exponential`, `Ease Out Quad`, `Ease Out Cubic`, `Ease In Out Quad`, `Ease In Out Cubic`, `Ease Out Expo`).
+- **Lerp Mode**: `Timer Animation` (smooth internal frame-paced timer), `OBS Batch Sleep` (single `Batch Request` with `Sleep` steps executed serially by OBS), or `Off (Update Trigger)`.
+- **Animation Duration (ms)**: Duration of each lerp transition (`Timer Animation` and `OBS Batch Sleep`).
+- **Animation FPS**: Frame rate (`10–120`) for generating intermediate lerp steps.
 - **Clamp to Monitor**: Keeps the mapped monitor layout covering the OBS stage without black borders.
 - **Update**: Trigger to evaluate transforms and emit changed requests.
 

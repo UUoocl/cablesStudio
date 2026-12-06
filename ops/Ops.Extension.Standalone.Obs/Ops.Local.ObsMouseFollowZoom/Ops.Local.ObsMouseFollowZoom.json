@@ -53,6 +53,16 @@
             },
             {
                 "type": 0,
+                "name": "Animation Duration (ms)",
+                "subType": "integer"
+            },
+            {
+                "type": 0,
+                "name": "Animation FPS",
+                "subType": "integer"
+            },
+            {
+                "type": 0,
                 "name": "Clamp to Monitor",
                 "subType": "boolean"
             },
