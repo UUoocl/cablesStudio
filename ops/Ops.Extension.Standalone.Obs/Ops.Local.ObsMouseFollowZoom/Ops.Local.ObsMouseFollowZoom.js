@@ -44,6 +44,7 @@ const
     inAnimDuration = op.inInt("Animation Duration (ms)", 250),
     inAnimFps = op.inInt("Animation FPS", 60),
     inClamp = op.inBool("Clamp to Monitor", true),
+    inDebugLog = op.inBool("Debug Log", false),
     inUpdate = op.inTrigger("Update"),
 
     outBatchRequest = op.outObject("Batch Request", null),
@@ -81,11 +82,13 @@ const tweenState = {
     targetX: 0,
     targetY: 0,
     targetZoom: 1.0,
-    progress: 1.0
+    progress: 1.0,
+    startTime: 0
 };
 
 const monitorCurrentState = {}; // monitorIndex -> { x, y, scale }
 const lastSentTransforms = {}; // sceneItemId -> { positionX, positionY, scaleX, scaleY }
+const lastTransformDeltas = {}; // sceneItemId -> { dx, dy, time }
 
 let editorContainerId = null;
 let editorState = null;
@@ -94,6 +97,15 @@ let lastPreviewSnapshot = null;
 
 let animTimer = null;
 let animContext = null;
+let lastBatchSleepEmitTime = 0;
+let prevRawMouseX = null;
+let prevRawMouseY = null;
+
+function debugLog(tag, data) {
+    if (!inDebugLog.get()) return;
+    const ts = new Date().toISOString().slice(11, 23);
+    op.log(`[ObsMouseFollowZoom ${ts}] ${tag}: ${JSON.stringify(data)}`);
+}
 
 function stopAnimationTimer() {
     if (animTimer !== null) {
@@ -288,8 +300,29 @@ function updateTransforms() {
     if (monitors.length === 0 || sources.length === 0) return;
 
     const store = parseStoreData();
-    const mouseX = inMouseX.get() || 0;
-    const mouseY = inMouseY.get() || 0;
+    const rawMouseX = inMouseX.get();
+    const rawMouseY = inMouseY.get();
+    if (inDebugLog.get()) {
+        const invalidX = typeof rawMouseX !== "number" || Number.isNaN(rawMouseX);
+        const invalidY = typeof rawMouseY !== "number" || Number.isNaN(rawMouseY);
+        const zeroJump =
+            (rawMouseX === 0 && rawMouseY === 0) &&
+            prevRawMouseX !== null &&
+            (Math.abs(prevRawMouseX) > 20 || Math.abs(prevRawMouseY) > 20);
+        if (invalidX || invalidY || zeroJump) {
+            debugLog("INPUT_ANOMALY", {
+                rawMouseX,
+                rawMouseY,
+                prevRawMouseX,
+                prevRawMouseY,
+                rawZoom: inZoomScale.get()
+            });
+        }
+        prevRawMouseX = rawMouseX;
+        prevRawMouseY = rawMouseY;
+    }
+    const mouseX = rawMouseX || 0;
+    const mouseY = rawMouseY || 0;
     outActiveMonitor.set(findActiveMonitorIndex(monitors, mouseX, mouseY));
 
     // Build list of mapped monitors
@@ -364,36 +397,39 @@ function updateTransforms() {
     const targetViewX = mouseX - stageCenterX;
     const targetViewY = mouseY - stageCenterY;
 
-    let desiredViewX = viewX;
-    let desiredViewY = viewY;
+    const refX = tweenState.progress < 1.0 ? tweenState.targetX : viewX;
+    const refY = tweenState.progress < 1.0 ? tweenState.targetY : viewY;
+
+    let desiredViewX = refX;
+    let desiredViewY = refY;
 
     if (mode === "Center") {
         desiredViewX = targetViewX;
         desiredViewY = targetViewY;
     } else if (mode === "Edge Push") {
-        if (Math.abs(targetViewX - viewX) > bbHalfX) {
-            desiredViewX = targetViewX - Math.sign(targetViewX - viewX) * bbHalfX;
+        if (Math.abs(targetViewX - refX) > bbHalfX) {
+            desiredViewX = targetViewX - Math.sign(targetViewX - refX) * bbHalfX;
         }
-        if (Math.abs(targetViewY - viewY) > bbHalfY) {
-            desiredViewY = targetViewY - Math.sign(targetViewY - viewY) * bbHalfY;
+        if (Math.abs(targetViewY - refY) > bbHalfY) {
+            desiredViewY = targetViewY - Math.sign(targetViewY - refY) * bbHalfY;
         }
     } else {
         // Deadzone (default)
         const followX = (layoutW * evalZoom) > canvasW;
         const followY = (layoutH * evalZoom) > canvasH;
 
-        if (followX && Math.abs(targetViewX - viewX) > bbHalfX) {
+        if (followX && Math.abs(targetViewX - refX) > bbHalfX) {
             desiredViewX = deadzoneBehavior === "Recenter"
                 ? targetViewX
-                : targetViewX - Math.sign(targetViewX - viewX) * bbHalfX;
+                : targetViewX - Math.sign(targetViewX - refX) * bbHalfX;
         } else if (!followX) {
             desiredViewX = (layoutMinX + layoutMaxX) / 2 - stageCenterX;
         }
 
-        if (followY && Math.abs(targetViewY - viewY) > bbHalfY) {
+        if (followY && Math.abs(targetViewY - refY) > bbHalfY) {
             desiredViewY = deadzoneBehavior === "Recenter"
                 ? targetViewY
-                : targetViewY - Math.sign(targetViewY - viewY) * bbHalfY;
+                : targetViewY - Math.sign(targetViewY - refY) * bbHalfY;
         } else if (!followY) {
             desiredViewY = (layoutMinY + layoutMaxY) / 2 - stageCenterY;
         }
@@ -464,6 +500,21 @@ function updateTransforms() {
         animContext = frameCtx;
 
         if (targetChanged) {
+            if (inDebugLog.get() && (tweenState.progress < 1.0 || animTimer !== null)) {
+                debugLog("TWEEN_RESET_TIMER", {
+                    mode,
+                    easing,
+                    progress: Number(tweenState.progress.toFixed(3)),
+                    viewX: Math.round(viewX),
+                    viewY: Math.round(viewY),
+                    prevTargetX: Math.round(tweenState.targetX),
+                    prevTargetY: Math.round(tweenState.targetY),
+                    desiredViewX: Math.round(desiredViewX),
+                    desiredViewY: Math.round(desiredViewY),
+                    mouseX: Math.round(mouseX),
+                    mouseY: Math.round(mouseY)
+                });
+            }
             tweenState.startX = viewX;
             tweenState.startY = viewY;
             tweenState.startZoom = zoomLevel;
@@ -471,7 +522,7 @@ function updateTransforms() {
             tweenState.targetY = desiredViewY;
             tweenState.targetZoom = targetZoom;
             tweenState.progress = 0.0;
-            animContext.startTime = Date.now();
+            tweenState.startTime = Date.now();
 
             if (animTimer === null) {
                 const intervalMs = Math.max(8, Math.round(1000 / animFps));
@@ -534,6 +585,16 @@ function updateTransforms() {
         tweenState.progress = 1.0;
 
         if (combinedRequests.length > 0) {
+            const now = Date.now();
+            if (inDebugLog.get() && lastBatchSleepEmitTime > 0 && (now - lastBatchSleepEmitTime) < animDurationMs) {
+                debugLog("BATCH_SLEEP_OVERLAP", {
+                    elapsedMs: now - lastBatchSleepEmitTime,
+                    animDurationMs,
+                    steps,
+                    requestCount: combinedRequests.length
+                });
+            }
+            lastBatchSleepEmitTime = now;
             outBatchRequest.set({ requests: combinedRequests });
             outTrigger.trigger();
         }
@@ -558,6 +619,19 @@ function updateTransforms() {
             Math.abs(targetZoom - tweenState.targetZoom) > 0.001;
 
         if (targetChanged) {
+            if (inDebugLog.get() && tweenState.progress < 1.0) {
+                debugLog("TWEEN_RESET_OFF", {
+                    mode,
+                    easing,
+                    progress: Number(tweenState.progress.toFixed(3)),
+                    viewX: Math.round(viewX),
+                    viewY: Math.round(viewY),
+                    prevTargetX: Math.round(tweenState.targetX),
+                    prevTargetY: Math.round(tweenState.targetY),
+                    desiredViewX: Math.round(desiredViewX),
+                    desiredViewY: Math.round(desiredViewY)
+                });
+            }
             tweenState.startX = viewX;
             tweenState.startY = viewY;
             tweenState.startZoom = zoomLevel;
@@ -583,7 +657,7 @@ function stepTimerAnimation() {
         return;
     }
 
-    const elapsed = Date.now() - (animContext.startTime || Date.now());
+    const elapsed = Date.now() - (tweenState.startTime || Date.now());
     const duration = Math.max(1, animContext.animDurationMs || 250);
     tweenState.progress = Math.min(1.0, elapsed / duration);
     const eased = applyEasing(animContext.easing, tweenState.progress);
@@ -641,6 +715,47 @@ function buildFrameForState(vx, vy, z, ctx) {
         });
 
         if (hasTransformChanged(source.sceneItemId, tf)) {
+            const prevSent = lastSentTransforms[source.sceneItemId];
+            if (inDebugLog.get() && prevSent) {
+                const dx = tf.positionX - prevSent.positionX;
+                const dy = tf.positionY - prevSent.positionY;
+                const ds = Math.max(Math.abs(tf.scaleX - prevSent.scaleX), Math.abs(tf.scaleY - prevSent.scaleY));
+                const now = Date.now();
+                const prevDelta = lastTransformDeltas[source.sceneItemId];
+                const revX = prevDelta && (now - prevDelta.time) < 120 && Math.abs(dx) > 2 && Math.abs(prevDelta.dx) > 2 && Math.sign(dx) !== Math.sign(prevDelta.dx);
+                const revY = prevDelta && (now - prevDelta.time) < 120 && Math.abs(dy) > 2 && Math.abs(prevDelta.dy) > 2 && Math.sign(dy) !== Math.sign(prevDelta.dy);
+                if (revX || revY) {
+                    debugLog("TRANSFORM_REVERSAL", {
+                        sourceName: source.sourceName,
+                        dtMs: now - prevDelta.time,
+                        prevDx: Math.round(prevDelta.dx * 10) / 10,
+                        dx: Math.round(dx * 10) / 10,
+                        prevDy: Math.round(prevDelta.dy * 10) / 10,
+                        dy: Math.round(dy * 10) / 10,
+                        prevPos: [Math.round(prevSent.positionX), Math.round(prevSent.positionY)],
+                        nextPos: [Math.round(tf.positionX), Math.round(tf.positionY)],
+                        vx: Math.round(vx),
+                        vy: Math.round(vy),
+                        z: Math.round(z * 1000) / 1000
+                    });
+                }
+                if (Math.abs(dx) > 120 || Math.abs(dy) > 120 || ds > 0.1) {
+                    debugLog("TRANSFORM_JUMP", {
+                        sourceName: source.sourceName,
+                        dx: Math.round(dx * 10) / 10,
+                        dy: Math.round(dy * 10) / 10,
+                        ds: Math.round(ds * 1000) / 1000,
+                        prevPos: [Math.round(prevSent.positionX), Math.round(prevSent.positionY)],
+                        nextPos: [Math.round(tf.positionX), Math.round(tf.positionY)],
+                        vx: Math.round(vx),
+                        vy: Math.round(vy),
+                        z: Math.round(z * 1000) / 1000,
+                        mode,
+                        lerpMode: inLerpMode.get()
+                    });
+                }
+                lastTransformDeltas[source.sceneItemId] = { dx, dy, time: now };
+            }
             lastSentTransforms[source.sceneItemId] = {
                 positionX: tf.positionX,
                 positionY: tf.positionY,

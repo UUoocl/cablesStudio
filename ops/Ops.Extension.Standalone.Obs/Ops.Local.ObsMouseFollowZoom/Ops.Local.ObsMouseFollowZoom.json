@@ -67,6 +67,11 @@
                 "subType": "boolean"
             },
             {
+                "type": 0,
+                "name": "Debug Log",
+                "subType": "boolean"
+            },
+            {
                 "type": 1,
                 "name": "Update"
             }

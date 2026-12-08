@@ -13,6 +13,7 @@ const
 let pendingTransactions = [];
 let sendTimeout = null;
 let lastSendTime = 0;
+let isSending = false;
 
 inRequest.onTriggered = () => {
     const obs = inObs.get();
@@ -160,7 +161,7 @@ inRequest.onTriggered = () => {
 };
 
 function scheduleSend() {
-    if (sendTimeout) return;
+    if (sendTimeout || isSending) return;
     
     const rate = inRate.get();
     if (rate <= 0) {
@@ -177,82 +178,87 @@ function scheduleSend() {
 
 async function sendBatch() {
     sendTimeout = null;
-    if (pendingTransactions.length === 0) return;
-    
-    const obs = inObs.get();
-    if (!obs) {
-        const transactionsToFail = pendingTransactions.slice();
-        pendingTransactions = [];
-        for (const tx of transactionsToFail) {
-            failTransaction(tx, "Not connected to OBS");
-        }
-        lastSendTime = Date.now();
-        return;
-    }
-    
-    const currentTransactions = pendingTransactions.slice();
-    pendingTransactions = [];
-    
-    // If there is only 1 transaction, and it is a single request, run it directly via call() for maximum performance.
-    if (currentTransactions.length === 1 && !currentTransactions[0].isBatch) {
-        const tx = currentTransactions[0];
-        const req = tx.requests[0];
-        try {
-            const responseData = await obs.call(req.requestType, req.requestData);
-            successTransaction(tx, responseData);
-        } catch (e) {
-            failTransaction(tx, e.message || "Unknown error");
-        }
-        lastSendTime = Date.now();
-        return;
-    }
-    
-    // If there are multiple transactions or it is a batch request, compile into a single array for callBatch()
-    let flatRequests = [];
-    let txMapping = []; // maps flatRequests index back to transaction index
-    
-    currentTransactions.forEach((tx, txIndex) => {
-        tx.requests.forEach((req) => {
-            flatRequests.push({
-                requestType: req.requestType,
-                requestData: req.requestData
-            });
-            txMapping.push(txIndex);
-        });
-    });
-    
+    if (isSending || pendingTransactions.length === 0) return;
+    isSending = true;
+
     try {
-        const responses = await obs.callBatch(flatRequests);
-        
-        // Group response results back to their transactions
-        const txResults = currentTransactions.map(() => []);
-        responses.forEach((resp, index) => {
-            const txIndex = txMapping[index];
-            txResults[txIndex].push(resp);
-        });
-        
-        // Resolve each transaction
-        currentTransactions.forEach((tx, txIndex) => {
-            const results = txResults[txIndex];
-            if (tx.isBatch) {
-                successTransaction(tx, results);
-            } else {
-                const batchItem = results[0];
-                if (batchItem && batchItem.requestStatus && batchItem.requestStatus.result) {
-                    successTransaction(tx, batchItem.responseData);
-                } else {
-                    failTransaction(tx, (batchItem && batchItem.requestStatus && batchItem.requestStatus.comment) || "Batch item execution failed");
-                }
+        const obs = inObs.get();
+        if (!obs) {
+            const transactionsToFail = pendingTransactions.slice();
+            pendingTransactions = [];
+            for (const tx of transactionsToFail) {
+                failTransaction(tx, "Not connected to OBS");
             }
+            return;
+        }
+
+        const currentTransactions = pendingTransactions.slice();
+        pendingTransactions = [];
+
+        // If there is only 1 transaction, and it is a single request, run it directly via call() for maximum performance.
+        if (currentTransactions.length === 1 && !currentTransactions[0].isBatch) {
+            const tx = currentTransactions[0];
+            const req = tx.requests[0];
+            try {
+                const responseData = await obs.call(req.requestType, req.requestData);
+                successTransaction(tx, responseData);
+            } catch (e) {
+                failTransaction(tx, e.message || "Unknown error");
+            }
+            return;
+        }
+
+        // If there are multiple transactions or it is a batch request, compile into a single array for callBatch()
+        let flatRequests = [];
+        let txMapping = []; // maps flatRequests index back to transaction index
+
+        currentTransactions.forEach((tx, txIndex) => {
+            tx.requests.forEach((req) => {
+                flatRequests.push({
+                    requestType: req.requestType,
+                    requestData: req.requestData
+                });
+                txMapping.push(txIndex);
+            });
         });
-    } catch (e) {
-        op.logError("[ObsRequest] Bundled Batch Request Error: ", e);
-        currentTransactions.forEach((tx) => {
-            failTransaction(tx, e.message || "Unknown error");
-        });
+
+        try {
+            const responses = await obs.callBatch(flatRequests);
+
+            // Group response results back to their transactions
+            const txResults = currentTransactions.map(() => []);
+            responses.forEach((resp, index) => {
+                const txIndex = txMapping[index];
+                txResults[txIndex].push(resp);
+            });
+
+            // Resolve each transaction
+            currentTransactions.forEach((tx, txIndex) => {
+                const results = txResults[txIndex];
+                if (tx.isBatch) {
+                    successTransaction(tx, results);
+                } else {
+                    const batchItem = results[0];
+                    if (batchItem && batchItem.requestStatus && batchItem.requestStatus.result) {
+                        successTransaction(tx, batchItem.responseData);
+                    } else {
+                        failTransaction(tx, (batchItem && batchItem.requestStatus && batchItem.requestStatus.comment) || "Batch item execution failed");
+                    }
+                }
+            });
+        } catch (e) {
+            op.logError("[ObsRequest] Bundled Batch Request Error: ", e);
+            currentTransactions.forEach((tx) => {
+                failTransaction(tx, e.message || "Unknown error");
+            });
+        }
+    } finally {
+        isSending = false;
+        lastSendTime = Date.now();
+        if (pendingTransactions.length > 0) {
+            scheduleSend();
+        }
     }
-    
-    lastSendTime = Date.now();
 }
 
 function successTransaction(tx, responseData) {
