@@ -68,6 +68,28 @@
             },
             {
                 "type": 0,
+                "name": "Vendor Mouse Request",
+                "subType": "boolean"
+            },
+            {
+                "type": 0,
+                "name": "Normalize Vendor Mouse",
+                "subType": "boolean"
+            },
+            {
+                "type": 5,
+                "name": "Vendor Name"
+            },
+            {
+                "type": 5,
+                "name": "Vendor Request Type"
+            },
+            {
+                "type": 5,
+                "name": "Vendor Event Name"
+            },
+            {
+                "type": 0,
                 "name": "Debug Log",
                 "subType": "boolean"
             },

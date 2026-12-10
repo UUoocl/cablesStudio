@@ -6,7 +6,7 @@
     "userId": "6a5204fba38f50d1a7edfab5",
     "cachedUsername": "",
     "created": 1783760123008,
-    "updated": 1796565156794,
+    "updated": 1796868669445,
     "visibility": "private",
     "ops": [
         {
@@ -88,6 +88,12 @@
                             "portOut": "result",
                             "objIn": "u0lclr813",
                             "objOut": "tlp71xqbo"
+                        },
+                        {
+                            "portIn": "Number",
+                            "portOut": "result",
+                            "objIn": "ef1h36qrh",
+                            "objOut": "tlp71xqbo"
                         }
                     ]
                 }
@@ -144,6 +150,12 @@
                             "portIn": "Number",
                             "portOut": "result",
                             "objIn": "85dri5jqb",
+                            "objOut": "8ye22u2py"
+                        },
+                        {
+                            "portIn": "Number",
+                            "portOut": "result",
+                            "objIn": "48vdbnks6",
                             "objOut": "8ye22u2py"
                         }
                     ]
@@ -431,7 +443,7 @@
                 },
                 {
                     "name": "Collection",
-                    "value": "CablesStudio"
+                    "value": "slide-studio-V2"
                 },
                 {
                     "name": "Debug Port",
@@ -1156,7 +1168,7 @@
                 },
                 {
                     "name": "WS Active Clients",
-                    "value": 4
+                    "value": 3
                 },
                 {
                     "name": "Error",
@@ -1438,7 +1450,7 @@
                 },
                 {
                     "name": "Found",
-                    "value": 0
+                    "value": 1
                 }
             ]
         },
@@ -1549,7 +1561,7 @@
                 },
                 {
                     "name": "Found",
-                    "value": 1
+                    "value": 0
                 }
             ]
         },
@@ -1597,7 +1609,7 @@
                 },
                 {
                     "name": "Found",
-                    "value": 0
+                    "value": 1
                 }
             ]
         },
@@ -1714,7 +1726,7 @@
                 },
                 {
                     "name": "Found",
-                    "value": 1
+                    "value": 0
                 }
             ]
         },
@@ -1984,59 +1996,59 @@
                 },
                 {
                     "name": "Output 2",
-                    "value": 27
+                    "value": 0
                 },
                 {
                     "name": "Output 3",
-                    "value": 27
+                    "value": 0
                 },
                 {
                     "name": "Output 4",
-                    "value": 27
+                    "value": 0
                 },
                 {
                     "name": "Output 5",
-                    "value": 27
+                    "value": 0
                 },
                 {
                     "name": "Output 6",
-                    "value": 27
+                    "value": 0
                 },
                 {
                     "name": "Output 7",
-                    "value": 27
+                    "value": 0
                 },
                 {
                     "name": "Output 8",
-                    "value": 27
+                    "value": 0
                 },
                 {
                     "name": "Output 9",
-                    "value": 27
+                    "value": 0
                 },
                 {
                     "name": "Output 10",
-                    "value": 27
+                    "value": 0
                 },
                 {
                     "name": "Output 11",
-                    "value": 27
+                    "value": 0
                 },
                 {
                     "name": "Output 12",
-                    "value": 27
+                    "value": 0
                 },
                 {
                     "name": "Output 13",
-                    "value": 27
+                    "value": 0
                 },
                 {
                     "name": "Output 14",
-                    "value": 27
+                    "value": 0
                 },
                 {
                     "name": "Output 15",
-                    "value": 27
+                    "value": 0
                 }
             ]
         },
@@ -2105,7 +2117,7 @@
                 },
                 {
                     "name": "Found",
-                    "value": 0
+                    "value": 1
                 }
             ]
         },
@@ -3906,7 +3918,7 @@
                 },
                 {
                     "name": "Found",
-                    "value": 0
+                    "value": 1
                 }
             ]
         },
@@ -3980,7 +3992,7 @@
                 },
                 {
                     "name": "Found",
-                    "value": 1
+                    "value": 0
                 }
             ]
         },
@@ -4009,7 +4021,7 @@
             "portsOut": [
                 {
                     "name": "Index 0 Value",
-                    "value": 1
+                    "value": 0
                 },
                 {
                     "name": "Index 1 Value",
@@ -4627,7 +4639,7 @@
                 },
                 {
                     "name": "Found",
-                    "value": 0
+                    "value": 1
                 }
             ]
         },
@@ -5248,7 +5260,7 @@
                 },
                 {
                     "name": "Found",
-                    "value": 0
+                    "value": 1
                 }
             ]
         },
@@ -7659,7 +7671,7 @@
                 },
                 {
                     "name": "Duration MS",
-                    "value": 5
+                    "value": 112
                 }
             ]
         },
@@ -9693,7 +9705,7 @@
                 },
                 {
                     "name": "Found",
-                    "value": 0
+                    "value": 1
                 }
             ]
         },
@@ -9874,7 +9886,7 @@
             "portsOut": [
                 {
                     "name": "Event Type",
-                    "value": "SceneTransitionEnded"
+                    "value": "SceneItemListReindexed"
                 },
                 {
                     "name": "Event Data",
@@ -11849,7 +11861,7 @@
                     "x": 434.8715289407373,
                     "y": -945.0646555803288
                 },
-                "comment": ""
+                "comment": " "
             },
             "portsIn": [
                 {
@@ -13332,7 +13344,7 @@
                 "title": "var get",
                 "translate": {
                     "x": 2613.485306723098,
-                    "y": 565.899289001635
+                    "y": 535.8003727600491
                 }
             },
             "portsIn": [
@@ -13398,7 +13410,7 @@
                 "title": "var get",
                 "translate": {
                     "x": 2898.6317572623366,
-                    "y": 563.8007997279282
+                    "y": 533.7018834863422
                 }
             },
             "portsIn": [
@@ -13467,7 +13479,7 @@
                         {
                             "portIn": "Mouse X",
                             "portOut": "Value",
-                            "objIn": "u6042pj78",
+                            "objIn": "nw8ca184u",
                             "objOut": "i8i1yr78p"
                         }
                     ]
@@ -13520,7 +13532,7 @@
                         {
                             "portIn": "Mouse Y",
                             "portOut": "Value",
-                            "objIn": "u6042pj78",
+                            "objIn": "nw8ca184u",
                             "objOut": "enqgej56p"
                         }
                     ]
@@ -13589,8 +13601,8 @@
             "uiAttribs": {
                 "title": ">varMouseMoveTrigger",
                 "translate": {
-                    "x": 2781.485306723098,
-                    "y": 709.5101009115274
+                    "x": 2805.485306723098,
+                    "y": 663.7829012368102
                 }
             },
             "portsIn": [
@@ -13604,9 +13616,9 @@
                     "name": "Triggered",
                     "links": [
                         {
-                            "portIn": "Update",
+                            "portIn": "In Trigger",
                             "portOut": "Triggered",
-                            "objIn": "u6042pj78",
+                            "objIn": "gbunj8gth",
                             "objOut": "hg1n9k9al"
                         }
                     ]
@@ -13620,13 +13632,13 @@
                 "area": "9tngtkaor"
             },
             "uiAttribs": {
-                "height": 200,
-                "width": 400,
+                "height": 676.2303575733525,
+                "width": 712.4886021562238,
                 "resizable": true,
                 "vizLayerMaxZoom": 3500,
                 "translate": {
-                    "x": 2764.122333048258,
-                    "y": 828.334835975045
+                    "x": 2745.583354496143,
+                    "y": 829.2171019661622
                 }
             },
             "portsIn": [
@@ -13689,7 +13701,7 @@
                 "extendTitlePort": "Key",
                 "translate": {
                     "x": 2764.122333048258,
-                    "y": 1073.0408869556024
+                    "y": 1009.5274924049663
                 }
             },
             "portsIn": [
@@ -13726,7 +13738,7 @@
                 "extendTitlePort": "Key",
                 "translate": {
                     "x": 3041.117594723315,
-                    "y": 1070.1565655036575
+                    "y": 1009.2043972204149
                 }
             },
             "portsIn": [
@@ -13763,7 +13775,7 @@
                 "title": "var set",
                 "translate": {
                     "x": 2764.122333048258,
-                    "y": 1158.9852991258429
+                    "y": 1067.2984156338803
                 }
             },
             "portsIn": [
@@ -13783,7 +13795,7 @@
                 "title": "var set",
                 "translate": {
                     "x": 3041.117594723315,
-                    "y": 1159.4863554127576
+                    "y": 1066.7749814138376
                 }
             },
             "portsIn": [
@@ -13842,122 +13854,6 @@
                 {
                     "name": "Value",
                     "value": 0
-                }
-            ]
-        },
-        {
-            "opId": "c3d4e5f6-7a8b-9c0d-1e2f-3a4b5c6d7e8f",
-            "id": "u6042pj78",
-            "attribs": {
-                "area": "9tngtkaor"
-            },
-            "uiAttribs": {
-                "translate": {
-                    "x": 2637.485306723098,
-                    "y": 769.3094276049487
-                }
-            },
-            "portsIn": [
-                {
-                    "name": "Store Data",
-                    "value": "{\"monitors\":{\"0\":{\"sourceName\":\"macOS Screen Capture 5\",\"resolutionFactor\":1},\"1\":{\"sourceName\":\"\",\"resolutionFactor\":1},\"2\":{\"sourceName\":\"macOS Screen Capture 4\",\"resolutionFactor\":1}},\"overlays\":[{\"sourceName\":\"Browser 4\",\"anchor\":\"View Window\"}]}"
-                },
-                {
-                    "name": "Scene Name",
-                    "value": "share"
-                },
-                {
-                    "name": "Canvas Width",
-                    "value": 1920
-                },
-                {
-                    "name": "Canvas Height",
-                    "value": 1080
-                },
-                {
-                    "name": "Zoom Scale",
-                    "value": 1
-                },
-                {
-                    "name": "Follow Mode",
-                    "value": "Deadzone"
-                },
-                {
-                    "name": "Deadzone Margin",
-                    "value": 0.15
-                },
-                {
-                    "name": "Smoothing",
-                    "value": 1.85
-                },
-                {
-                    "name": "Easing",
-                    "value": "Ease In Out Quad"
-                },
-                {
-                    "name": "Clamp to Monitor",
-                    "value": 0
-                }
-            ],
-            "portsOut": [
-                {
-                    "name": "Batch Request",
-                    "links": [
-                        {
-                            "portIn": "Request Data",
-                            "portOut": "Batch Request",
-                            "objIn": "k6191g0ik",
-                            "objOut": "u6042pj78"
-                        }
-                    ]
-                },
-                {
-                    "name": "Perimeter Bounds",
-                    "links": [
-                        {
-                            "portIn": "Object",
-                            "portOut": "Perimeter Bounds",
-                            "objIn": "lsstlzu81",
-                            "objOut": "u6042pj78"
-                        }
-                    ]
-                },
-                {
-                    "name": "Active Monitor Index",
-                    "value": 0
-                },
-                {
-                    "name": "View Mouse X",
-                    "links": [
-                        {
-                            "portIn": "Value",
-                            "portOut": "View Mouse X",
-                            "objIn": "1o9x75ehi",
-                            "objOut": "u6042pj78"
-                        }
-                    ]
-                },
-                {
-                    "name": "View Mouse Y",
-                    "links": [
-                        {
-                            "portIn": "Value",
-                            "portOut": "View Mouse Y",
-                            "objIn": "ymdn5jmjj",
-                            "objOut": "u6042pj78"
-                        }
-                    ]
-                },
-                {
-                    "name": "On Transform",
-                    "links": [
-                        {
-                            "portIn": "Send Request",
-                            "portOut": "On Transform",
-                            "objIn": "k6191g0ik",
-                            "objOut": "u6042pj78"
-                        }
-                    ]
                 }
             ]
         },
@@ -14205,7 +14101,7 @@
             "uiAttribs": {
                 "translate": {
                     "x": 2613.485306723098,
-                    "y": 639.9345014067978
+                    "y": 609.8355851652119
                 },
                 "comment": "Get Monitors"
             },
@@ -14222,7 +14118,7 @@
             "portsOut": [
                 {
                     "name": "Success",
-                    "value": 0
+                    "value": 1
                 },
                 {
                     "name": "Error",
@@ -14235,7 +14131,7 @@
                         {
                             "portIn": "Monitors",
                             "portOut": "monitors",
-                            "objIn": "u6042pj78",
+                            "objIn": "nw8ca184u",
                             "objOut": "gbrt4tr08"
                         }
                     ]
@@ -14251,7 +14147,7 @@
             "uiAttribs": {
                 "translate": {
                     "x": 2898.6317572623366,
-                    "y": 637.8360121330915
+                    "y": 607.7370958915055
                 },
                 "comment": "Get Sources"
             },
@@ -14266,7 +14162,7 @@
                 },
                 {
                     "name": "sceneName",
-                    "value": "share",
+                    "value": "Desktop",
                     "title": "sceneName (opt)"
                 },
                 {
@@ -14278,7 +14174,7 @@
             "portsOut": [
                 {
                     "name": "Success",
-                    "value": 0
+                    "value": 1
                 },
                 {
                     "name": "Error",
@@ -14291,7 +14187,7 @@
                         {
                             "portIn": "OBS Sources",
                             "portOut": "sceneItems",
-                            "objIn": "u6042pj78",
+                            "objIn": "nw8ca184u",
                             "objOut": "ecola7o8i"
                         }
                     ]
@@ -14473,7 +14369,397 @@
                 },
                 {
                     "name": "Status",
-                    "value": "ready"
+                    "value": "Index failed: Failed to fetch"
+                }
+            ]
+        },
+        {
+            "opId": "47641d85-9f81-4287-8aa2-35753b0727e0",
+            "id": "gbunj8gth",
+            "attribs": {
+                "area": "9tngtkaor"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 2805.485306723098,
+                    "y": 714.2079496271738
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Milliseconds",
+                    "value": 100
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "Out Trigger",
+                    "links": [
+                        {
+                            "portIn": "Update",
+                            "portOut": "Out Trigger",
+                            "objIn": "nw8ca184u",
+                            "objOut": "gbunj8gth"
+                        }
+                    ]
+                },
+                {
+                    "name": "Progress",
+                    "value": 1
+                }
+            ]
+        },
+        {
+            "opId": "57b03878-c707-48ee-ad8e-9b85ff901dc0",
+            "id": "gsuw8u1xe",
+            "attribs": {
+                "area": "9tngtkaor"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 2395.394090608525,
+                    "y": 602.7779879310152
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "MIDI Channel index",
+                    "value": 0
+                },
+                {
+                    "name": "MIDI Channel",
+                    "value": 1
+                },
+                {
+                    "name": "CC Index",
+                    "value": 61
+                },
+                {
+                    "name": "Speed",
+                    "value": 1
+                },
+                {
+                    "name": "Normalize index",
+                    "value": 1
+                },
+                {
+                    "name": "Normalize",
+                    "value": "0 to 1"
+                },
+                {
+                    "name": "Trigger On index",
+                    "value": 1
+                },
+                {
+                    "name": "Trigger On",
+                    "value": "Down"
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "CC Value Out",
+                    "links": [
+                        {
+                            "portIn": "value",
+                            "portOut": "CC Value Out",
+                            "objIn": "5tu6ceixm",
+                            "objOut": "gsuw8u1xe"
+                        }
+                    ]
+                },
+                {
+                    "name": "Trigger Out",
+                    "links": [
+                        {
+                            "portIn": "Update",
+                            "portOut": "Trigger Out",
+                            "objIn": "nw8ca184u",
+                            "objOut": "gsuw8u1xe"
+                        }
+                    ]
+                },
+                {
+                    "name": "CC Index Out",
+                    "value": 61
+                }
+            ]
+        },
+        {
+            "opId": "484b3a00-41b7-4e3f-8a99-a1b32a764eff",
+            "id": "7nv9u82h6",
+            "attribs": {
+                "area": "9tngtkaor"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 2371.394090608525,
+                    "y": 559.535710436661
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Device index",
+                    "value": 0
+                },
+                {
+                    "name": "Device",
+                    "value": "WORLDE   "
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "CC",
+                    "links": [
+                        {
+                            "portIn": "MIDI Event In",
+                            "portOut": "CC",
+                            "objIn": "gsuw8u1xe",
+                            "objOut": "7nv9u82h6"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "opId": "2617b407-60a0-4ff6-b4a7-18136cfa7817",
+            "id": "5tu6ceixm",
+            "attribs": {
+                "area": "9tngtkaor"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 2695.9303537582246,
+                    "y": 671.2816206648492
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "old min",
+                    "value": 0
+                },
+                {
+                    "name": "old max",
+                    "value": 1
+                },
+                {
+                    "name": "new min",
+                    "value": 0.9
+                },
+                {
+                    "name": "new max",
+                    "value": 7
+                },
+                {
+                    "name": "Easing index",
+                    "value": 0
+                },
+                {
+                    "name": "Easing",
+                    "value": "Linear"
+                },
+                {
+                    "name": "Clamp",
+                    "value": 1
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "result",
+                    "links": [
+                        {
+                            "portIn": "Zoom Scale",
+                            "portOut": "result",
+                            "objIn": "nw8ca184u",
+                            "objOut": "5tu6ceixm"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "opId": "2b60d12d-2884-4ad0-bda4-0caeb6882f5c",
+            "id": "48vdbnks6",
+            "attribs": {},
+            "uiAttribs": {
+                "widthOnlyGrow": true,
+                "translate": {
+                    "x": -3507.1701135124413,
+                    "y": -508.32057580326585
+                }
+            },
+            "portsOut": [
+                {
+                    "name": "Result",
+                    "value": 0.5540776446065659
+                }
+            ]
+        },
+        {
+            "opId": "2b60d12d-2884-4ad0-bda4-0caeb6882f5c",
+            "id": "ef1h36qrh",
+            "attribs": {},
+            "uiAttribs": {
+                "widthOnlyGrow": true,
+                "translate": {
+                    "x": -3504,
+                    "y": -620
+                }
+            },
+            "portsOut": [
+                {
+                    "name": "Result",
+                    "value": 0.48499999999999993
+                }
+            ]
+        },
+        {
+            "opId": "c3d4e5f6-7a8b-9c0d-1e2f-3a4b5c6d7e8f",
+            "id": "nw8ca184u",
+            "attribs": {
+                "area": "9tngtkaor"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": 2637.485306723098,
+                    "y": 769.3094276049487
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Store Data",
+                    "value": "{\"monitors\":{\"0\":{\"sourceName\":\"macOS Screen Capture\",\"resolutionFactor\":1},\"1\":{\"sourceName\":\"\",\"resolutionFactor\":1},\"2\":{\"sourceName\":\"macOS Screen Capture 4\",\"resolutionFactor\":1}},\"overlays\":[{\"sourceName\":\"Browser 4\",\"anchor\":\"View Window\"},{\"sourceName\":\"Browser\",\"anchor\":\"View Window\"}]}"
+                },
+                {
+                    "name": "Scene Name",
+                    "value": "Desktop"
+                },
+                {
+                    "name": "Canvas Width",
+                    "value": 1920
+                },
+                {
+                    "name": "Canvas Height",
+                    "value": 1080
+                },
+                {
+                    "name": "Follow Mode",
+                    "value": "Deadzone"
+                },
+                {
+                    "name": "Deadzone Margin",
+                    "value": 0.33
+                },
+                {
+                    "name": "Deadzone Aspect",
+                    "value": "Vertical (9:16)"
+                },
+                {
+                    "name": "Deadzone Behavior",
+                    "value": "Follow Edge"
+                },
+                {
+                    "name": "Smoothing",
+                    "value": 0.15
+                },
+                {
+                    "name": "Easing",
+                    "value": "Ease In Out Quad"
+                },
+                {
+                    "name": "Lerp Mode",
+                    "value": "Timer Animation"
+                },
+                {
+                    "name": "Animation Duration (ms)",
+                    "value": 250
+                },
+                {
+                    "name": "Animation FPS",
+                    "value": 60
+                },
+                {
+                    "name": "Clamp to Monitor",
+                    "value": 0
+                },
+                {
+                    "name": "Vendor Mouse Request",
+                    "value": 1
+                },
+                {
+                    "name": "Normalize Vendor Mouse",
+                    "value": 1
+                },
+                {
+                    "name": "Vendor Name",
+                    "value": "obs-browser"
+                },
+                {
+                    "name": "Vendor Request Type",
+                    "value": "emit_event"
+                },
+                {
+                    "name": "Vendor Event Name",
+                    "value": "mousePosition"
+                },
+                {
+                    "name": "Debug Log",
+                    "value": 0
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "Batch Request",
+                    "links": [
+                        {
+                            "portIn": "Request Data",
+                            "portOut": "Batch Request",
+                            "objIn": "k6191g0ik",
+                            "objOut": "nw8ca184u"
+                        },
+                        {
+                            "portIn": "Object",
+                            "portOut": "Batch Request",
+                            "objIn": "lsstlzu81",
+                            "objOut": "nw8ca184u"
+                        }
+                    ]
+                },
+                {
+                    "name": "Active Monitor Index",
+                    "value": 1
+                },
+                {
+                    "name": "View Mouse X",
+                    "links": [
+                        {
+                            "portIn": "Value",
+                            "portOut": "View Mouse X",
+                            "objIn": "1o9x75ehi",
+                            "objOut": "nw8ca184u"
+                        }
+                    ]
+                },
+                {
+                    "name": "View Mouse Y",
+                    "links": [
+                        {
+                            "portIn": "Value",
+                            "portOut": "View Mouse Y",
+                            "objIn": "ymdn5jmjj",
+                            "objOut": "nw8ca184u"
+                        }
+                    ]
+                },
+                {
+                    "name": "On Transform",
+                    "links": [
+                        {
+                            "portIn": "Send Request",
+                            "portOut": "On Transform",
+                            "objIn": "k6191g0ik",
+                            "objOut": "nw8ca184u"
+                        }
+                    ]
                 }
             ]
         }
@@ -14507,9 +14793,9 @@
         "bookmarks": [],
         "viewBoxesGl": {
             "0": {
-                "x": 3212.9545788602763,
-                "y": -165.07046417331594,
-                "z": 1400.2969884674017
+                "x": 2158.0717404903985,
+                "y": 1511.7972906715436,
+                "z": 6643.508922863612
             },
             "bp2sub_9yl8ogfw8": {
                 "x": 137.01789724371042,
@@ -14536,7 +14822,7 @@
     "summary": {
         "title": "cablesStudioStateMachine"
     },
-    "opsHash": "76e4909fbe080881ea1b4a3d8163fe451c7bbcea",
+    "opsHash": "12767652082434c48b4c0f55031f45447fe6ef17",
     "buildInfo": {
         "updateWarning": false,
         "core": {

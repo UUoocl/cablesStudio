@@ -1,5 +1,11 @@
 const FOLLOW_MODES = ["Deadzone", "Center", "Edge Push"];
 const DEADZONE_BEHAVIORS = ["Follow Edge", "Recenter"];
+const DEADZONE_ASPECTS = ["Canvas", "Vertical (9:16)", "Vertical (4:5)", "Square (1:1)"];
+const DEADZONE_ASPECT_RATIOS = {
+    "Vertical (9:16)": 9 / 16,
+    "Vertical (4:5)": 4 / 5,
+    "Square (1:1)": 1
+};
 const LERP_MODES = ["Off (Update Trigger)", "Timer Animation", "OBS Batch Sleep"];
 const EASING_MODES = [
     "Exponential",
@@ -37,6 +43,7 @@ const
     inZoomScale = op.inFloat("Zoom Scale", 1.0),
     inFollowMode = op.inDropDown("Follow Mode", FOLLOW_MODES, "Deadzone", true),
     inDeadzone = op.inFloat("Deadzone Margin", 0.2),
+    inDeadzoneAspect = op.inDropDown("Deadzone Aspect", DEADZONE_ASPECTS, "Canvas", true),
     inDeadzoneBehavior = op.inDropDown("Deadzone Behavior", DEADZONE_BEHAVIORS, "Follow Edge", true),
     inSmoothing = op.inFloat("Smoothing", 0.15),
     inEasing = op.inDropDown("Easing", EASING_MODES, "Exponential", true),
@@ -44,6 +51,11 @@ const
     inAnimDuration = op.inInt("Animation Duration (ms)", 250),
     inAnimFps = op.inInt("Animation FPS", 60),
     inClamp = op.inBool("Clamp to Monitor", true),
+    inVendorMouseEnabled = op.inBool("Vendor Mouse Request", false),
+    inVendorMouseNormalized = op.inBool("Normalize Vendor Mouse", false),
+    inVendorName = op.inString("Vendor Name", "obs-browser"),
+    inVendorRequestType = op.inString("Vendor Request Type", "emit_event"),
+    inVendorEventName = op.inString("Vendor Event Name", "mousePosition"),
     inDebugLog = op.inBool("Debug Log", false),
     inUpdate = op.inTrigger("Update"),
 
@@ -60,6 +72,11 @@ inShow.setUiAttribs({ "hidePort": true });
 inStoreData.setUiAttribs({ "hidePort": true, "greyout": true });
 inFollowMode.set("Deadzone");
 inFollowMode.defaultValue = "Deadzone";
+inDeadzoneAspect.set("Canvas");
+inDeadzoneAspect.defaultValue = "Canvas";
+inDeadzoneAspect.setUiAttribs({
+    tooltip: "Constrains the deadzone box aspect ratio (e.g. Vertical 9:16 for portrait recording output on a landscape canvas)."
+});
 inDeadzoneBehavior.set("Follow Edge");
 inDeadzoneBehavior.defaultValue = "Follow Edge";
 inEasing.set("Exponential");
@@ -89,6 +106,7 @@ const tweenState = {
 const monitorCurrentState = {}; // monitorIndex -> { x, y, scale }
 const lastSentTransforms = {}; // sceneItemId -> { positionX, positionY, scaleX, scaleY }
 const lastTransformDeltas = {}; // sceneItemId -> { dx, dy, time }
+let lastSentVendorMouse = null; // { x, y, normalized, vendorName, requestType, eventName }
 
 let editorContainerId = null;
 let editorState = null;
@@ -112,6 +130,27 @@ function stopAnimationTimer() {
         clearInterval(animTimer);
         animTimer = null;
     }
+}
+
+function computeDeadzoneBox(canvasW, canvasH, marginFrac, aspectMode) {
+    const maxW = canvasW * (1 - marginFrac * 2);
+    const maxH = canvasH * (1 - marginFrac * 2);
+    const targetAspect = DEADZONE_ASPECT_RATIOS[aspectMode];
+    let width = maxW;
+    let height = maxH;
+    if (targetAspect && maxW > 0 && maxH > 0) {
+        if (maxW / maxH > targetAspect) {
+            width = maxH * targetAspect;
+        } else {
+            height = maxW / targetAspect;
+        }
+    }
+    return {
+        x: (canvasW - width) / 2,
+        y: (canvasH - height) / 2,
+        width,
+        height
+    };
 }
 
 function clamp(val, min, max) {
@@ -385,14 +424,16 @@ function updateTransforms() {
     }
 
     const mode = inFollowMode.get() || "Deadzone";
+    const deadzoneAspect = inDeadzoneAspect.get() || "Canvas";
     const deadzoneBehavior = inDeadzoneBehavior.get() || "Follow Edge";
     const lerpMode = inLerpMode.get() || "Timer Animation";
     const animDurationMs = Math.max(0, inAnimDuration.get() || 0);
     const animFps = clamp(inAnimFps.get() || 60, 10, 120);
     const marginFrac = clamp(inDeadzone.get() || 0, 0, 0.45);
     const evalZoom = (lerpMode === "Off (Update Trigger)" && easing === "Exponential") ? lerp(zoomLevel, targetZoom, alpha) : targetZoom;
-    const bbHalfX = (canvasW * (0.5 - marginFrac)) / evalZoom;
-    const bbHalfY = (canvasH * (0.5 - marginFrac)) / evalZoom;
+    const deadzoneBox = computeDeadzoneBox(canvasW, canvasH, marginFrac, deadzoneAspect);
+    const bbHalfX = (deadzoneBox.width * 0.5) / evalZoom;
+    const bbHalfY = (deadzoneBox.height * 0.5) / evalZoom;
 
     const targetViewX = mouseX - stageCenterX;
     const targetViewY = mouseY - stageCenterY;
@@ -415,8 +456,9 @@ function updateTransforms() {
         }
     } else {
         // Deadzone (default)
-        const followX = (layoutW * evalZoom) > canvasW;
-        const followY = (layoutH * evalZoom) > canvasH;
+        const clampEnabled = !!inClamp.get();
+        const followX = (deadzoneAspect !== "Canvas" && !clampEnabled) || (layoutW * evalZoom) > canvasW;
+        const followY = (deadzoneAspect !== "Canvas" && !clampEnabled) || (layoutH * evalZoom) > canvasH;
 
         if (followX && Math.abs(targetViewX - refX) > bbHalfX) {
             desiredViewX = deadzoneBehavior === "Recenter"
@@ -473,6 +515,8 @@ function updateTransforms() {
         mouseY,
         mode,
         marginFrac,
+        deadzoneAspect,
+        deadzoneBox,
         easing,
         animDurationMs,
         animFps
@@ -701,7 +745,8 @@ function buildFrameForState(vx, vy, z, ctx) {
         mouseX,
         mouseY,
         mode,
-        marginFrac
+        marginFrac,
+        deadzoneBox
     } = ctx;
 
     const computedTransforms = [];
@@ -830,6 +875,49 @@ function buildFrameForState(vx, vy, z, ctx) {
         normY: viewMouseY / canvasH
     });
 
+    if (inVendorMouseEnabled.get()) {
+        const normalized = !!inVendorMouseNormalized.get();
+        const vendorName = (inVendorName.get() || "obs-browser").trim();
+        const vendorRequestType = (inVendorRequestType.get() || "emit_event").trim();
+        const vendorEventName = (inVendorEventName.get() || "mousePosition").trim();
+        const vMouseX = normalized ? (viewMouseX / canvasW) : viewMouseX;
+        const vMouseY = normalized ? (viewMouseY / canvasH) : viewMouseY;
+        const eps = normalized ? 0.0001 : 0.01;
+
+        const changed = !lastSentVendorMouse ||
+            Math.abs(lastSentVendorMouse.x - vMouseX) > eps ||
+            Math.abs(lastSentVendorMouse.y - vMouseY) > eps ||
+            lastSentVendorMouse.normalized !== normalized ||
+            lastSentVendorMouse.vendorName !== vendorName ||
+            lastSentVendorMouse.requestType !== vendorRequestType ||
+            lastSentVendorMouse.eventName !== vendorEventName;
+
+        if (changed && vendorName && vendorRequestType) {
+            lastSentVendorMouse = {
+                x: vMouseX,
+                y: vMouseY,
+                normalized,
+                vendorName,
+                requestType: vendorRequestType,
+                eventName: vendorEventName
+            };
+            const payload = { x: vMouseX, y: vMouseY };
+            const innerRequestData = vendorRequestType === "emit_event"
+                ? { event_name: vendorEventName, event_data: payload }
+                : payload;
+            batchRequests.push({
+                requestType: "CallVendorRequest",
+                requestData: {
+                    vendorName,
+                    requestType: vendorRequestType,
+                    requestData: innerRequestData
+                }
+            });
+        }
+    } else {
+        lastSentVendorMouse = null;
+    }
+
     // 4. Transform all configured perimeter / view-window overlays
     const viewRect = { x: 0, y: 0, width: canvasW, height: canvasH };
     const overlays = store.overlays || [];
@@ -848,12 +936,12 @@ function buildFrameForState(vx, vy, z, ctx) {
         zoomLevel: z,
         monitors: previewMonitors,
         perimeter: perimeterRect,
-        deadzoneRect: mode === "Center" ? null : {
+        deadzoneRect: mode === "Center" ? null : (deadzoneBox || {
             x: canvasW * marginFrac,
             y: canvasH * marginFrac,
             width: canvasW * (1 - marginFrac * 2),
             height: canvasH * (1 - marginFrac * 2)
-        },
+        }),
         cursor: {
             x: viewMouseX,
             y: viewMouseY

@@ -22,6 +22,7 @@ Click **Show Editor** in the op inspector to open the mapping & live stage previ
 - **Zoom Scale**: Zoom multiplier (`>= 0.05`; values `< 1.0` zoom out to fit multiple monitors in the OBS canvas).
 - **Follow Mode**: `Deadzone`, `Center`, or `Edge Push`.
 - **Deadzone Margin**: Normalized inner margin (`0.0–0.45`) before panning begins.
+- **Deadzone Aspect**: Constrains the deadzone box aspect ratio (`Canvas`, `Vertical (9:16)`, `Vertical (4:5)`, or `Square (1:1)`), useful for keeping the deadzone inside a vertical recording crop on a landscape canvas.
 - **Deadzone Behavior**: `Follow Edge` (keeps cursor at deadzone boundary) or `Recenter` (glides back to center on the cursor when exiting deadzone).
 - **Smoothing**: Smoothing amount (`0` = instant, `0.01–0.99` = smooth) when `Lerp Mode` is `Off (Update Trigger)`.
 - **Easing**: Motion easing curve (`Exponential`, `Ease Out Quad`, `Ease Out Cubic`, `Ease In Out Quad`, `Ease In Out Cubic`, `Ease Out Expo`).
@@ -29,6 +30,10 @@ Click **Show Editor** in the op inspector to open the mapping & live stage previ
 - **Animation Duration (ms)**: Duration of each lerp transition (`Timer Animation` and `OBS Batch Sleep`).
 - **Animation FPS**: Frame rate (`10–120`) for generating intermediate lerp steps.
 - **Clamp to Monitor**: Keeps the mapped monitor layout covering the OBS stage without black borders.
+- **Vendor Mouse Request**: Appends a `CallVendorRequest` with the relative mouse position (`x`, `y`) to `Batch Request` whenever it changes.
+- **Normalize Vendor Mouse**: Outputs the vendor request `x`, `y` normalized `0..1` by `Canvas Width` / `Canvas Height` instead of canvas pixels.
+- **Vendor Name / Vendor Request Type / Vendor Event Name**: Target OBS vendor plugin settings (defaults: `obs-browser`, `emit_event`, `mousePosition`).
+- **Debug Log**: Logs transform anomalies (reversals, large jumps, mid-tween resets, overlapping batches) to the Cables console.
 - **Update**: Trigger to evaluate transforms and emit changed requests.
 
 ## Outputs
