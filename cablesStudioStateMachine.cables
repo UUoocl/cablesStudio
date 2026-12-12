@@ -6,7 +6,7 @@
     "userId": "6a5204fba38f50d1a7edfab5",
     "cachedUsername": "",
     "created": 1783760123008,
-    "updated": 1796868669445,
+    "updated": 1797039743998,
     "visibility": "private",
     "ops": [
         {
@@ -488,148 +488,6 @@
                 {
                     "name": "Error",
                     "value": ""
-                }
-            ]
-        },
-        {
-            "opId": "ms000002-3e5f-4a0b-9304-954992688013",
-            "id": "8opdzfy4m",
-            "attribs": {
-                "area": "dntdpwegi"
-            },
-            "uiAttribs": {
-                "translate": {
-                    "x": -3701.681591310103,
-                    "y": -1485.498677028366
-                }
-            },
-            "portsIn": [
-                {
-                    "name": "Active",
-                    "value": 1
-                },
-                {
-                    "name": "PPS Limit",
-                    "value": 20
-                }
-            ],
-            "portsOut": [
-                {
-                    "name": "On Move",
-                    "links": [
-                        {
-                            "portIn": "0",
-                            "portOut": "On Move",
-                            "objIn": "b0142vr4y",
-                            "objOut": "8opdzfy4m"
-                        },
-                        {
-                            "portIn": "Trigger",
-                            "portOut": "On Move",
-                            "objIn": "8phmhxk10",
-                            "objOut": "8opdzfy4m"
-                        }
-                    ]
-                },
-                {
-                    "name": "On Click",
-                    "links": [
-                        {
-                            "portIn": "1",
-                            "portOut": "On Click",
-                            "objIn": "b0142vr4y",
-                            "objOut": "8opdzfy4m"
-                        }
-                    ]
-                },
-                {
-                    "name": "On Scroll",
-                    "links": [
-                        {
-                            "portIn": "2",
-                            "portOut": "On Scroll",
-                            "objIn": "b0142vr4y",
-                            "objOut": "8opdzfy4m"
-                        }
-                    ]
-                },
-                {
-                    "name": "Pos X",
-                    "links": [
-                        {
-                            "portIn": "Value",
-                            "portOut": "Pos X",
-                            "objIn": "at49x1nlt",
-                            "objOut": "8opdzfy4m"
-                        }
-                    ]
-                },
-                {
-                    "name": "Pos Y",
-                    "links": [
-                        {
-                            "portIn": "Value",
-                            "portOut": "Pos Y",
-                            "objIn": "uweerfy22",
-                            "objOut": "8opdzfy4m"
-                        }
-                    ]
-                },
-                {
-                    "name": "Button",
-                    "links": [
-                        {
-                            "portIn": "Number",
-                            "portOut": "Button",
-                            "objIn": "o1jsrd50w",
-                            "objOut": "8opdzfy4m"
-                        }
-                    ]
-                },
-                {
-                    "name": "Button Is Down",
-                    "links": [
-                        {
-                            "portIn": "Boolean",
-                            "portOut": "Button Is Down",
-                            "objIn": "p1fmgr8zp",
-                            "objOut": "8opdzfy4m"
-                        }
-                    ]
-                },
-                {
-                    "name": "Button Is Up",
-                    "value": true
-                },
-                {
-                    "name": "Scroll Delta X",
-                    "links": [
-                        {
-                            "portIn": "Number",
-                            "portOut": "Scroll Delta X",
-                            "objIn": "f9ak35s5p",
-                            "objOut": "8opdzfy4m"
-                        }
-                    ]
-                },
-                {
-                    "name": "Scroll Delta Y",
-                    "links": [
-                        {
-                            "portIn": "Number",
-                            "portOut": "Scroll Delta Y",
-                            "objIn": "q4ooapymh",
-                            "objOut": "8opdzfy4m"
-                        }
-                    ]
-                },
-                {
-                    "name": "Running",
-                    "value": true
-                },
-                {
-                    "name": "Status",
-                    "value": "Running"
                 }
             ]
         },
@@ -1450,7 +1308,7 @@
                 },
                 {
                     "name": "Found",
-                    "value": 1
+                    "value": 0
                 }
             ]
         },
@@ -1609,7 +1467,7 @@
                 },
                 {
                     "name": "Found",
-                    "value": 1
+                    "value": 0
                 }
             ]
         },
@@ -2117,7 +1975,7 @@
                 },
                 {
                     "name": "Found",
-                    "value": 1
+                    "value": 0
                 }
             ]
         },
@@ -3918,7 +3776,7 @@
                 },
                 {
                     "name": "Found",
-                    "value": 1
+                    "value": 0
                 }
             ]
         },
@@ -4639,7 +4497,7 @@
                 },
                 {
                     "name": "Found",
-                    "value": 1
+                    "value": 0
                 }
             ]
         },
@@ -5260,7 +5118,7 @@
                 },
                 {
                     "name": "Found",
-                    "value": 1
+                    "value": 0
                 }
             ]
         },
@@ -7671,7 +7529,7 @@
                 },
                 {
                     "name": "Duration MS",
-                    "value": 112
+                    "value": 182
                 }
             ]
         },
@@ -8325,7 +8183,7 @@
                 },
                 {
                     "name": "Stderr",
-                    "value": ""
+                    "value": "Error: The shortcut could not be run because an action could not be found.\n"
                 },
                 {
                     "name": "JSON Output",
@@ -8340,7 +8198,7 @@
                 },
                 {
                     "name": "Exit Code",
-                    "value": 0
+                    "value": 1
                 },
                 {
                     "name": "Running",
@@ -9705,7 +9563,7 @@
                 },
                 {
                     "name": "Found",
-                    "value": 1
+                    "value": 0
                 }
             ]
         },
@@ -11861,7 +11719,7 @@
                     "x": 434.8715289407373,
                     "y": -945.0646555803288
                 },
-                "comment": " "
+                "comment": ""
             },
             "portsIn": [
                 {
@@ -14365,7 +14223,7 @@
                 },
                 {
                     "name": "OBS Connected",
-                    "value": 1
+                    "value": 0
                 },
                 {
                     "name": "Status",
@@ -14405,7 +14263,7 @@
                 },
                 {
                     "name": "Progress",
-                    "value": 1
+                    "value": 0.985904589999991
                 }
             ]
         },
@@ -14579,7 +14437,9 @@
         {
             "opId": "2b60d12d-2884-4ad0-bda4-0caeb6882f5c",
             "id": "48vdbnks6",
-            "attribs": {},
+            "attribs": {
+                "area": "dntdpwegi"
+            },
             "uiAttribs": {
                 "widthOnlyGrow": true,
                 "translate": {
@@ -14590,14 +14450,16 @@
             "portsOut": [
                 {
                     "name": "Result",
-                    "value": 0.5540776446065659
+                    "value": 0
                 }
             ]
         },
         {
             "opId": "2b60d12d-2884-4ad0-bda4-0caeb6882f5c",
             "id": "ef1h36qrh",
-            "attribs": {},
+            "attribs": {
+                "area": "dntdpwegi"
+            },
             "uiAttribs": {
                 "widthOnlyGrow": true,
                 "translate": {
@@ -14608,7 +14470,7 @@
             "portsOut": [
                 {
                     "name": "Result",
-                    "value": 0.48499999999999993
+                    "value": 0
                 }
             ]
         },
@@ -14762,6 +14624,271 @@
                     ]
                 }
             ]
+        },
+        {
+            "opId": "2b60d12d-2884-4ad0-bda4-0caeb6882f5c",
+            "id": "i5izg4ev7",
+            "attribs": {
+                "area": "dntdpwegi"
+            },
+            "uiAttribs": {
+                "widthOnlyGrow": true,
+                "translate": {
+                    "x": -3451.1592045089596,
+                    "y": -1380.355515969233
+                }
+            },
+            "portsOut": [
+                {
+                    "name": "Result",
+                    "value": 0
+                }
+            ]
+        },
+        {
+            "opId": "2b60d12d-2884-4ad0-bda4-0caeb6882f5c",
+            "id": "awwg8c3wk",
+            "attribs": {
+                "area": "dntdpwegi"
+            },
+            "uiAttribs": {
+                "widthOnlyGrow": true,
+                "translate": {
+                    "x": -3445.05254971819,
+                    "y": -1424.905677267327
+                }
+            },
+            "portsOut": [
+                {
+                    "name": "Result",
+                    "value": 0
+                }
+            ]
+        },
+        {
+            "opId": "b4c93fde-85c6-4c7e-9962-a6463a84838b",
+            "id": "vszehze5h",
+            "attribs": {
+                "area": "kdfmg04zr"
+            },
+            "uiAttribs": {
+                "height": 108.12486384774206,
+                "width": 185.150426836336,
+                "resizable": true,
+                "vizLayerMaxZoom": 3500,
+                "translate": {
+                    "x": -3432,
+                    "y": -1300
+                },
+                "comment": " "
+            },
+            "portsIn": [
+                {
+                    "name": "ZoomText",
+                    "value": 0
+                },
+                {
+                    "name": "Line Numbers",
+                    "value": 0
+                },
+                {
+                    "name": "Whitespace",
+                    "value": 0
+                },
+                {
+                    "name": "Wrap lines",
+                    "value": 0
+                },
+                {
+                    "name": "Syntax index",
+                    "value": 0
+                },
+                {
+                    "name": "Syntax",
+                    "value": "text"
+                },
+                {
+                    "name": "Font Size",
+                    "value": 10
+                },
+                {
+                    "name": "Scroll",
+                    "value": 0
+                },
+                {
+                    "name": "Scroll to diagnose",
+                    "value": 1
+                }
+            ]
+        },
+        {
+            "opId": "ms000002-3e5f-4a0b-9304-954992688013",
+            "id": "sn7jz7of6",
+            "attribs": {
+                "area": "dntdpwegi"
+            },
+            "uiAttribs": {
+                "translate": {
+                    "x": -3701.681591310103,
+                    "y": -1485.498677028366
+                }
+            },
+            "portsIn": [
+                {
+                    "name": "Active",
+                    "value": 1
+                },
+                {
+                    "name": "PPS Limit",
+                    "value": 20
+                }
+            ],
+            "portsOut": [
+                {
+                    "name": "On Move",
+                    "links": [
+                        {
+                            "portIn": "0",
+                            "portOut": "On Move",
+                            "objIn": "b0142vr4y",
+                            "objOut": "sn7jz7of6"
+                        },
+                        {
+                            "portIn": "Trigger",
+                            "portOut": "On Move",
+                            "objIn": "8phmhxk10",
+                            "objOut": "sn7jz7of6"
+                        }
+                    ]
+                },
+                {
+                    "name": "On Click",
+                    "links": [
+                        {
+                            "portIn": "1",
+                            "portOut": "On Click",
+                            "objIn": "b0142vr4y",
+                            "objOut": "sn7jz7of6"
+                        }
+                    ]
+                },
+                {
+                    "name": "On Scroll",
+                    "links": [
+                        {
+                            "portIn": "2",
+                            "portOut": "On Scroll",
+                            "objIn": "b0142vr4y",
+                            "objOut": "sn7jz7of6"
+                        }
+                    ]
+                },
+                {
+                    "name": "Pos X",
+                    "links": [
+                        {
+                            "portIn": "Value",
+                            "portOut": "Pos X",
+                            "objIn": "at49x1nlt",
+                            "objOut": "sn7jz7of6"
+                        },
+                        {
+                            "portIn": "Number",
+                            "portOut": "Pos X",
+                            "objIn": "awwg8c3wk",
+                            "objOut": "sn7jz7of6"
+                        }
+                    ]
+                },
+                {
+                    "name": "Pos Y",
+                    "links": [
+                        {
+                            "portIn": "Value",
+                            "portOut": "Pos Y",
+                            "objIn": "uweerfy22",
+                            "objOut": "sn7jz7of6"
+                        },
+                        {
+                            "portIn": "Number",
+                            "portOut": "Pos Y",
+                            "objIn": "i5izg4ev7",
+                            "objOut": "sn7jz7of6"
+                        }
+                    ]
+                },
+                {
+                    "name": "Button",
+                    "links": [
+                        {
+                            "portIn": "Number",
+                            "portOut": "Button",
+                            "objIn": "o1jsrd50w",
+                            "objOut": "sn7jz7of6"
+                        }
+                    ]
+                },
+                {
+                    "name": "Button Is Down",
+                    "links": [
+                        {
+                            "portIn": "Boolean",
+                            "portOut": "Button Is Down",
+                            "objIn": "p1fmgr8zp",
+                            "objOut": "sn7jz7of6"
+                        }
+                    ]
+                },
+                {
+                    "name": "Button Is Up",
+                    "value": false
+                },
+                {
+                    "name": "Scroll Delta X",
+                    "links": [
+                        {
+                            "portIn": "Number",
+                            "portOut": "Scroll Delta X",
+                            "objIn": "f9ak35s5p",
+                            "objOut": "sn7jz7of6"
+                        }
+                    ]
+                },
+                {
+                    "name": "Scroll Delta Y",
+                    "links": [
+                        {
+                            "portIn": "Number",
+                            "portOut": "Scroll Delta Y",
+                            "objIn": "q4ooapymh",
+                            "objOut": "sn7jz7of6"
+                        }
+                    ]
+                },
+                {
+                    "name": "Cursor Context",
+                    "links": [
+                        {
+                            "portIn": "String",
+                            "portOut": "Cursor Context",
+                            "objIn": "vszehze5h",
+                            "objOut": "sn7jz7of6"
+                        }
+                    ]
+                },
+                {
+                    "name": "Raw Cursor Context",
+                    "value": "unknown"
+                },
+                {
+                    "name": "Running",
+                    "value": true
+                },
+                {
+                    "name": "Status",
+                    "value": "Running"
+                }
+            ]
         }
     ],
     "settings": {
@@ -14793,9 +14920,9 @@
         "bookmarks": [],
         "viewBoxesGl": {
             "0": {
-                "x": 2158.0717404903985,
-                "y": 1511.7972906715436,
-                "z": 6643.508922863612
+                "x": -3583.8182021411735,
+                "y": -3096.4644400745547,
+                "z": 603.461838428936
             },
             "bp2sub_9yl8ogfw8": {
                 "x": 137.01789724371042,
@@ -14822,7 +14949,7 @@
     "summary": {
         "title": "cablesStudioStateMachine"
     },
-    "opsHash": "12767652082434c48b4c0f55031f45447fe6ef17",
+    "opsHash": "c53bcc719154f58d53dfe23a925ef01e3c95d4f4",
     "buildInfo": {
         "updateWarning": false,
         "core": {

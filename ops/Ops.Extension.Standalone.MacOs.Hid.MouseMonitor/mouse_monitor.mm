@@ -2,11 +2,180 @@
 #include <CoreGraphics/CoreGraphics.h>
 #include <Foundation/Foundation.h>
 #include <ApplicationServices/ApplicationServices.h>
+#import <AppKit/AppKit.h>
 #include <thread>
 #include <atomic>
 #include <string>
+#include <vector>
 #include <sys/time.h>
 #include <iostream>
+
+struct CursorReference {
+    std::string name;
+    NSPoint hotSpot;
+    NSSize size;
+    NSData* tiffData;
+    std::vector<NSData*> repTiffs;
+};
+
+static void EnsureAppKitInitialized() {
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        if (NSApp == nil) {
+            [NSApplication sharedApplication];
+        }
+    });
+}
+
+static void AddCursorReference(std::vector<CursorReference>& refs, const char* name, NSCursor* cursor) {
+    if (!cursor || !cursor.image) return;
+    NSData* tiff = [cursor.image TIFFRepresentation];
+    if (!tiff) return;
+    std::vector<NSData*> repTiffs;
+    for (NSImageRep* rep in cursor.image.representations) {
+        if ([rep isKindOfClass:[NSBitmapImageRep class]]) {
+            NSData* repTiff = [(NSBitmapImageRep*)rep TIFFRepresentation];
+            if (repTiff) {
+                repTiffs.push_back([repTiff retain]);
+            }
+        }
+    }
+    refs.push_back({ name, cursor.hotSpot, cursor.image.size, [tiff retain], std::move(repTiffs) });
+}
+
+static const std::vector<CursorReference>& GetCursorReferenceTable() {
+    static std::vector<CursorReference>* refs = nullptr;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        refs = new std::vector<CursorReference>();
+        AddCursorReference(*refs, "arrow", [NSCursor arrowCursor]);
+        AddCursorReference(*refs, "ibeam", [NSCursor IBeamCursor]);
+        AddCursorReference(*refs, "ibeamVertical", [NSCursor IBeamCursorForVerticalLayout]);
+        AddCursorReference(*refs, "pointingHand", [NSCursor pointingHandCursor]);
+        AddCursorReference(*refs, "openHand", [NSCursor openHandCursor]);
+        AddCursorReference(*refs, "closedHand", [NSCursor closedHandCursor]);
+        AddCursorReference(*refs, "crosshair", [NSCursor crosshairCursor]);
+        AddCursorReference(*refs, "operationNotAllowed", [NSCursor operationNotAllowedCursor]);
+        AddCursorReference(*refs, "dragLink", [NSCursor dragLinkCursor]);
+        AddCursorReference(*refs, "dragCopy", [NSCursor dragCopyCursor]);
+        AddCursorReference(*refs, "contextualMenu", [NSCursor contextualMenuCursor]);
+        AddCursorReference(*refs, "disappearingItem", [NSCursor disappearingItemCursor]);
+
+        #pragma clang diagnostic push
+        #pragma clang diagnostic ignored "-Wdeprecated-declarations"
+        AddCursorReference(*refs, "resizeLeftRight", [NSCursor resizeLeftRightCursor]);
+        AddCursorReference(*refs, "resizeLeft", [NSCursor resizeLeftCursor]);
+        AddCursorReference(*refs, "resizeRight", [NSCursor resizeRightCursor]);
+        AddCursorReference(*refs, "resizeUpDown", [NSCursor resizeUpDownCursor]);
+        AddCursorReference(*refs, "resizeUp", [NSCursor resizeUpCursor]);
+        AddCursorReference(*refs, "resizeDown", [NSCursor resizeDownCursor]);
+        #pragma clang diagnostic pop
+
+        if (@available(macOS 15.0, *)) {
+            if ([NSCursor respondsToSelector:@selector(zoomInCursor)]) {
+                AddCursorReference(*refs, "zoomIn", [NSCursor zoomInCursor]);
+            }
+            if ([NSCursor respondsToSelector:@selector(zoomOutCursor)]) {
+                AddCursorReference(*refs, "zoomOut", [NSCursor zoomOutCursor]);
+            }
+            if ([NSCursor respondsToSelector:@selector(columnResizeCursor)]) {
+                AddCursorReference(*refs, "columnResize", [NSCursor columnResizeCursor]);
+            }
+            if ([NSCursor respondsToSelector:@selector(rowResizeCursor)]) {
+                AddCursorReference(*refs, "rowResize", [NSCursor rowResizeCursor]);
+            }
+            if ([NSCursor respondsToSelector:@selector(frameResizeCursorFromPosition:inDirections:)]) {
+                AddCursorReference(*refs, "frameResizeVertical", [NSCursor frameResizeCursorFromPosition:NSCursorFrameResizePositionTop inDirections:NSCursorFrameResizeDirectionsAll]);
+                AddCursorReference(*refs, "frameResizeHorizontal", [NSCursor frameResizeCursorFromPosition:NSCursorFrameResizePositionLeft inDirections:NSCursorFrameResizeDirectionsAll]);
+                AddCursorReference(*refs, "frameResizeDiagonalNWSE", [NSCursor frameResizeCursorFromPosition:NSCursorFrameResizePositionTopLeft inDirections:NSCursorFrameResizeDirectionsAll]);
+                AddCursorReference(*refs, "frameResizeDiagonalNESW", [NSCursor frameResizeCursorFromPosition:NSCursorFrameResizePositionTopRight inDirections:NSCursorFrameResizeDirectionsAll]);
+            }
+        }
+    });
+    return *refs;
+}
+
+struct CursorContextInfo {
+    std::string name;
+    std::string raw;
+};
+
+static uint64_t Fnv1a64(const void* data, size_t len) {
+    const uint8_t* bytes = static_cast<const uint8_t*>(data);
+    uint64_t hash = 14695981039346656037ULL;
+    for (size_t i = 0; i < len; ++i) {
+        hash ^= bytes[i];
+        hash *= 1099511628211ULL;
+    }
+    return hash;
+}
+
+static CursorContextInfo DetectCursorContext() {
+    @autoreleasepool {
+        EnsureAppKitInitialized();
+        const auto& refs = GetCursorReferenceTable();
+
+        NSCursor* sysCursor = nil;
+        #pragma clang diagnostic push
+        #pragma clang diagnostic ignored "-Wdeprecated-declarations"
+        sysCursor = [NSCursor currentSystemCursor];
+        #pragma clang diagnostic pop
+
+        if (!sysCursor || !sysCursor.image) {
+            return { "unknown", "unknown" };
+        }
+
+        NSPoint sysHotSpot = sysCursor.hotSpot;
+        NSSize sysSize = sysCursor.image.size;
+        NSData* sysTiff = [sysCursor.image TIFFRepresentation];
+        uint64_t hash = sysTiff ? Fnv1a64(sysTiff.bytes, sysTiff.length) : 0;
+        unsigned long tiffLen = sysTiff ? (unsigned long)sysTiff.length : 0;
+
+        char rawBuf[256];
+        snprintf(
+            rawBuf,
+            sizeof(rawBuf),
+            "size:%.0fx%.0f|hotSpot:%.0f,%.0f|bytes:%lu|hash:%016llx",
+            sysSize.width,
+            sysSize.height,
+            sysHotSpot.x,
+            sysHotSpot.y,
+            tiffLen,
+            (unsigned long long)hash
+        );
+        std::string raw(rawBuf);
+        if (sysCursor.image.name) {
+            raw += "|name:";
+            raw += [sysCursor.image.name UTF8String];
+        }
+
+        NSData* sysFirstRepTiff = nil;
+        for (NSImageRep* rep in sysCursor.image.representations) {
+            if ([rep isKindOfClass:[NSBitmapImageRep class]]) {
+                sysFirstRepTiff = [(NSBitmapImageRep*)rep TIFFRepresentation];
+                if (sysFirstRepTiff) break;
+            }
+        }
+
+        for (const auto& entry : refs) {
+            if (!NSEqualPoints(sysHotSpot, entry.hotSpot) || !NSEqualSizes(sysSize, entry.size)) {
+                continue;
+            }
+            if (sysTiff && entry.tiffData && [sysTiff isEqualToData:entry.tiffData]) {
+                return { entry.name, raw };
+            }
+            if (sysFirstRepTiff) {
+                for (NSData* repTiff : entry.repTiffs) {
+                    if ([sysFirstRepTiff isEqualToData:repTiff]) {
+                        return { entry.name, raw };
+                    }
+                }
+            }
+        }
+
+        return { "other", raw };
+    }
+}
 
 struct MouseEvent {
     std::string type; // "mousePosition", "mouseClick", "mouseScroll"
@@ -50,6 +219,15 @@ static void call_js(napi_env env, napi_value js_cb, void* context, void* data) {
         napi_create_int32(env, ev->y, &y_val);
         napi_set_named_property(env, data_obj, "x", x_val);
         napi_set_named_property(env, data_obj, "y", y_val);
+
+        CursorContextInfo cursor_context = DetectCursorContext();
+        napi_value ctx_val = nullptr;
+        napi_create_string_utf8(env, cursor_context.name.c_str(), NAPI_AUTO_LENGTH, &ctx_val);
+        napi_set_named_property(env, data_obj, "cursorContext", ctx_val);
+
+        napi_value raw_ctx_val = nullptr;
+        napi_create_string_utf8(env, cursor_context.raw.c_str(), NAPI_AUTO_LENGTH, &raw_ctx_val);
+        napi_set_named_property(env, data_obj, "rawCursorContext", raw_ctx_val);
 
         if (ev->type == "mouseClick") {
             napi_value btn_val = nullptr, pressed_val = nullptr;

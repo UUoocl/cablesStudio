@@ -507,6 +507,7 @@
     "prefix": "/Users/jonwood/.nvm/versions/node/v24.18.1",
     "user_agent": "npm/11.16.0 node/v24.18.1 darwin arm64 workspaces/false",
     "cache": "/Users/jonwood/.npm",
+    "yes": "true",
     "node_gyp": "/Users/jonwood/.nvm/versions/node/v24.18.1/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js",
     "npm_version": "11.16.0",
     "script_shell": "/bin/bash",

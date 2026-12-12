@@ -17,6 +17,11 @@
                 "group": "Controls"
             },
             {
+                "type": 1,
+                "name": "Query Cursor",
+                "group": "Controls"
+            },
+            {
                 "type": 2,
                 "name": "Mouse Object",
                 "group": "Controls"
@@ -31,6 +36,16 @@
             {
                 "type": 2,
                 "name": "Emitted Mouse",
+                "group": "Status"
+            },
+            {
+                "type": 5,
+                "name": "Cursor Context",
+                "group": "Status"
+            },
+            {
+                "type": 5,
+                "name": "Raw Cursor Context",
                 "group": "Status"
             },
             {

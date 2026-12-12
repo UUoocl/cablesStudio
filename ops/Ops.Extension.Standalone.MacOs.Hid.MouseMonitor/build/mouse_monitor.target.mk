@@ -22,7 +22,7 @@ CFLAGS_Debug := \
 	-O0 \
 	-gdwarf-2 \
 	-fno-strict-aliasing \
-	-mmacosx-version-min=13.5 \
+	-mmacosx-version-min=10.15 \
 	-arch \
 	arm64 \
 	-Wall \
@@ -38,7 +38,9 @@ CFLAGS_CC_Debug := \
 	-std=gnu++20 \
 	-stdlib=libc++ \
 	-fno-rtti \
-	-fno-exceptions
+	-fno-exceptions \
+	-std=c++17 \
+	-stdlib=libc++
 
 # Flags passed to only ObjC files.
 CFLAGS_OBJC_Debug :=
@@ -73,7 +75,7 @@ CFLAGS_Release := \
 	-O3 \
 	-gdwarf-2 \
 	-fno-strict-aliasing \
-	-mmacosx-version-min=13.5 \
+	-mmacosx-version-min=10.15 \
 	-arch \
 	arm64 \
 	-Wall \
@@ -89,7 +91,9 @@ CFLAGS_CC_Release := \
 	-std=gnu++20 \
 	-stdlib=libc++ \
 	-fno-rtti \
-	-fno-exceptions
+	-fno-exceptions \
+	-std=c++17 \
+	-stdlib=libc++
 
 # Flags passed to only ObjC files.
 CFLAGS_OBJC_Release :=
@@ -136,35 +140,52 @@ $(obj).$(TOOLSET)/$(TARGET)/%.o: $(obj)/%.mm FORCE_DO_CMD
 # End of this set of suffix rules
 ### Rules for final target.
 LDFLAGS_Debug := \
+	-framework CoreGraphics \
+	-framework Foundation \
+	-framework ApplicationServices \
+	-framework AppKit \
 	-undefined dynamic_lookup \
 	-Wl,-search_paths_first \
-	-mmacosx-version-min=13.5 \
+	-mmacosx-version-min=10.15 \
 	-arch \
 	arm64 \
 	-L$(builddir) \
 	-stdlib=libc++
 
 LIBTOOLFLAGS_Debug := \
+	-framework CoreGraphics \
+	-framework Foundation \
+	-framework ApplicationServices \
+	-framework AppKit \
 	-undefined dynamic_lookup \
 	-Wl,-search_paths_first
 
 LDFLAGS_Release := \
+	-framework CoreGraphics \
+	-framework Foundation \
+	-framework ApplicationServices \
+	-framework AppKit \
 	-undefined dynamic_lookup \
 	-Wl,-search_paths_first \
-	-mmacosx-version-min=13.5 \
+	-mmacosx-version-min=10.15 \
 	-arch \
 	arm64 \
 	-L$(builddir) \
 	-stdlib=libc++
 
 LIBTOOLFLAGS_Release := \
+	-framework CoreGraphics \
+	-framework Foundation \
+	-framework ApplicationServices \
+	-framework AppKit \
 	-undefined dynamic_lookup \
 	-Wl,-search_paths_first
 
 LIBS := \
 	-framework CoreGraphics \
 	-framework Foundation \
-	-framework ApplicationServices
+	-framework ApplicationServices \
+	-framework AppKit
 
 $(builddir)/mouse_monitor.node: GYP_LDFLAGS := $(LDFLAGS_$(BUILDTYPE))
 $(builddir)/mouse_monitor.node: LIBS := $(LIBS)

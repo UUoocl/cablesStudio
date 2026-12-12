@@ -20,13 +20,15 @@ const
     outIsUp = op.outBool("Button Is Up", false),
     outScrollDeltaX = op.outNumber("Scroll Delta X", 0),
     outScrollDeltaY = op.outNumber("Scroll Delta Y", 0),
+    outCursorContext = op.outString("Cursor Context", "unknown"),
+    outRawCursorContext = op.outString("Raw Cursor Context", "unknown"),
 
     outRunning = op.outBool("Running", false),
     outStatus = op.outString("Status", "Stopped");
 
 op.setPortGroup("Controls", [inActive, inPps]);
 op.setPortGroup("Status", [outStatus, outRunning, outTriggerMove, outTriggerClick, outTriggerScroll]);
-op.setPortGroup("Coordinates & State", [outPosX, outPosY, outButton, outIsDown, outIsUp, outScrollDeltaX, outScrollDeltaY]);
+op.setPortGroup("Coordinates & State", [outPosX, outPosY, outButton, outIsDown, outIsUp, outScrollDeltaX, outScrollDeltaY, outCursorContext, outRawCursorContext]);
 
 let addon = null;
 let active = false;
@@ -110,6 +112,12 @@ function handleEvent(event) {
     if (!event || !event.type) return;
     
     const msg = event;
+    if (msg.data && msg.data.cursorContext) {
+        outCursorContext.set(msg.data.cursorContext);
+    }
+    if (msg.data && msg.data.rawCursorContext) {
+        outRawCursorContext.set(msg.data.rawCursorContext);
+    }
 
     if (msg.type === "mousePosition") {
         outPosX.set(msg.data.x);

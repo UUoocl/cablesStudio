@@ -8,84 +8,80 @@
             {
                 "type": 0,
                 "name": "Active",
-                "subType": "boolean",
-                "group": "Controls"
+                "group": "Controls",
+                "subType": "boolean"
             },
             {
                 "type": 0,
                 "name": "PPS Limit",
-                "subType": "integer",
-                "group": "Controls"
+                "group": "Controls",
+                "subType": "integer"
             }
         ],
         "portsOut": [
             {
                 "type": 1,
-                "name": "On Move",
-                "group": "Status"
+                "name": "On Move"
             },
             {
                 "type": 1,
-                "name": "On Click",
-                "group": "Status"
+                "name": "On Click"
             },
             {
                 "type": 1,
-                "name": "On Scroll",
-                "group": "Status"
+                "name": "On Scroll"
             },
             {
                 "type": 0,
                 "name": "Pos X",
-                "subType": "number",
-                "group": "Coordinates & State"
+                "subType": "number"
             },
             {
                 "type": 0,
                 "name": "Pos Y",
-                "subType": "number",
-                "group": "Coordinates & State"
+                "subType": "number"
             },
             {
                 "type": 0,
                 "name": "Button",
-                "subType": "number",
-                "group": "Coordinates & State"
+                "subType": "number"
             },
             {
                 "type": 0,
                 "name": "Button Is Down",
-                "subType": "boolean",
-                "group": "Coordinates & State"
+                "subType": "boolean"
             },
             {
                 "type": 0,
                 "name": "Button Is Up",
-                "subType": "boolean",
-                "group": "Coordinates & State"
+                "subType": "boolean"
             },
             {
                 "type": 0,
                 "name": "Scroll Delta X",
-                "subType": "number",
-                "group": "Coordinates & State"
+                "subType": "number"
             },
             {
                 "type": 0,
                 "name": "Scroll Delta Y",
-                "subType": "number",
-                "group": "Coordinates & State"
+                "subType": "number"
+            },
+            {
+                "type": 5,
+                "name": "Cursor Context"
+            },
+            {
+                "type": 5,
+                "name": "Raw Cursor Context"
             },
             {
                 "type": 0,
                 "name": "Running",
-                "subType": "boolean",
-                "group": "Status"
+                "subType": "boolean"
             },
             {
                 "type": 5,
-                "name": "Status",
-                "group": "Status"
+                "name": "Status"
             }
         ]
     }

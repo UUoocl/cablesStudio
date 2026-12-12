@@ -9,16 +9,19 @@ const fs = op.require("fs");
 const
     inActive = op.inBool("Active", false),
     inEmit = op.inTrigger("Emit"),
+    inQueryCursor = op.inTrigger("Query Cursor"),
     inMouseObj = op.inObject("Mouse Object"),
     
     outEmitted = op.outObject("Emitted Mouse"),
     outTrigger = op.outTrigger("On Emitted"),
+    outCursorContext = op.outString("Cursor Context", "unknown"),
+    outRawCursorContext = op.outString("Raw Cursor Context", "unknown"),
     
     outRunning = op.outBool("Running", false),
     outStatus = op.outString("Status", "Stopped");
 
-op.setPortGroup("Controls", [inActive, inEmit, inMouseObj]);
-op.setPortGroup("Status", [outStatus, outRunning, outTrigger, outEmitted]);
+op.setPortGroup("Controls", [inActive, inEmit, inQueryCursor, inMouseObj]);
+op.setPortGroup("Status", [outStatus, outRunning, outTrigger, outEmitted, outCursorContext, outRawCursorContext]);
 
 let addon = null;
 
@@ -82,6 +85,8 @@ inEmit.onTriggered = () => {
                     
                     const emitted = Object.assign({}, resultUp, { action: "click" });
                     outEmitted.set(emitted);
+                    outCursorContext.set((emitted && emitted.cursorContext) || "unknown");
+                    outRawCursorContext.set((emitted && emitted.rawCursorContext) || "unknown");
                     outTrigger.trigger();
                 } catch (errUp) {
                     op.logError("[MacOs.Hid.MouseController] Error during click up release: " + errUp.message);
@@ -95,11 +100,32 @@ inEmit.onTriggered = () => {
         try {
             const result = addon.emit(payload);
             outEmitted.set(result || {});
+            outCursorContext.set((result && result.cursorContext) || "unknown");
+            outRawCursorContext.set((result && result.rawCursorContext) || "unknown");
             outTrigger.trigger();
         } catch (e) {
             op.logError("[MacOs.Hid.MouseController] Error emitting event: " + e.message);
             outStatus.set("Error: " + e.message);
         }
+    }
+};
+
+inQueryCursor.onTriggered = () => {
+    if (!inActive.get()) return;
+    if (!initAddon()) return;
+
+    try {
+        const result = addon.getCursorContext();
+        if (result && typeof result === "object") {
+            outCursorContext.set(result.cursorContext || "unknown");
+            outRawCursorContext.set(result.rawCursorContext || "unknown");
+        } else {
+            outCursorContext.set(result || "unknown");
+            outRawCursorContext.set("unknown");
+        }
+    } catch (e) {
+        op.logError("[MacOs.Hid.MouseController] Error querying cursor context: " + e.message);
+        outStatus.set("Error: " + e.message);
     }
 };
 

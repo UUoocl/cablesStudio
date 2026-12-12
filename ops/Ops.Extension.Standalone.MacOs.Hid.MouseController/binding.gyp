@@ -7,22 +7,22 @@
         "libraries": [
           "-framework CoreGraphics",
           "-framework Foundation",
-          "-framework ApplicationServices"
+          "-framework ApplicationServices",
+          "-framework AppKit"
         ]
-      },
-      "xcode_settings": {
-        "OTHER_CPLUSPLUSFLAGS": ["-std=c++17", "-stdlib=libc++"],
-        "OTHER_LDFLAGS": [
-          "-framework CoreGraphics",
-          "-framework Foundation",
-          "-framework ApplicationServices"
-        ],
-        "MACOSX_DEPLOYMENT_TARGET": "10.15"
       },
       "cflags+": ["-arch x86_64", "-arch arm64"],
       "ldflags+": ["-arch x86_64", "-arch arm64"],
       "xcode_settings": {
-        "ARCHS": ["x86_64", "arm64"]
+        "ARCHS": ["x86_64", "arm64"],
+        "OTHER_CPLUSPLUSFLAGS": ["-std=c++17", "-stdlib=libc++"],
+        "OTHER_LDFLAGS": [
+          "-framework CoreGraphics",
+          "-framework Foundation",
+          "-framework ApplicationServices",
+          "-framework AppKit"
+        ],
+        "MACOSX_DEPLOYMENT_TARGET": "10.15"
       }
     }
   ]
