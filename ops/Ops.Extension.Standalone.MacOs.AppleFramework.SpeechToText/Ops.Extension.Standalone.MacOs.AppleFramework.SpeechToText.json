@@ -1,0 +1,141 @@
+{
+    "id": "a7e4d21b-8c3e-4f91-9b52-3c1a6d8e4f01",
+    "name": "Ops.Extension.Standalone.MacOs.AppleFramework.SpeechToText",
+    "created": 1797370800000,
+    "license": "MIT",
+    "authorName": "cables user",
+    "coreLibs": [
+        "standalone_electron"
+    ],
+    "summary": "Real-time on-device macOS Speech-to-Text via an isolated LaunchServices helper app (no Cables Info.plist edits required).",
+    "layout": {
+        "portsIn": [
+            {
+                "type": 0,
+                "name": "Active",
+                "subType": "boolean"
+            },
+            {
+                "type": 0,
+                "name": "Continuous Capture",
+                "subType": "boolean"
+            },
+            {
+                "type": 5,
+                "name": "Language Locale",
+                "values": [
+                    "en-US",
+                    "en-GB",
+                    "es-ES",
+                    "fr-FR",
+                    "de-DE",
+                    "it-IT",
+                    "ja-JP",
+                    "zh-CN",
+                    "pt-BR"
+                ]
+            },
+            {
+                "type": 5,
+                "name": "Audio Input Device",
+                "values": [
+                    "Default System Microphone"
+                ]
+            },
+            {
+                "type": 5,
+                "name": "Output Mode",
+                "values": [
+                    "Full Transcript",
+                    "New Words Only",
+                    "Chunk"
+                ]
+            },
+            {
+                "type": 0,
+                "name": "Silence Duration (s)",
+                "subType": "number"
+            },
+            {
+                "type": 1,
+                "name": "Reset Text"
+            }
+        ],
+        "portsOut": [
+            {
+                "type": 5,
+                "name": "Transcribed Text"
+            },
+            {
+                "type": 1,
+                "name": "On Word Received"
+            },
+            {
+                "type": 0,
+                "name": "Is Final Segment",
+                "subType": "boolean"
+            },
+            {
+                "type": 0,
+                "name": "Running",
+                "subType": "boolean"
+            },
+            {
+                "type": 5,
+                "name": "Status"
+            }
+        ]
+    },
+    "docs": {
+        "ports": [
+            {
+                "name": "Active",
+                "text": "Enable or disable microphone listening and speech transcription."
+            },
+            {
+                "name": "Continuous Capture",
+                "text": "Keep listening continuously across finalized speech segments. When off, stops after one finalized segment."
+            },
+            {
+                "name": "Language Locale",
+                "text": "Select the speech recognition language locale (e.g. en-US, en-GB, es-ES, fr-FR)."
+            },
+            {
+                "name": "Audio Input Device",
+                "text": "Select from dynamically discovered macOS audio input devices."
+            },
+            {
+                "name": "Output Mode",
+                "text": "Full Transcript, New Words Only, or Chunk (emits finalized segments only)."
+            },
+            {
+                "name": "Silence Duration (s)",
+                "text": "Seconds of silence before finalizing and resetting the current transcription segment."
+            },
+            {
+                "name": "Reset Text",
+                "text": "Clears the transcribed text output and restarts the recognition segment."
+            },
+            {
+                "name": "Transcribed Text",
+                "text": "Real-time transcribed text output."
+            },
+            {
+                "name": "On Word Received",
+                "text": "Triggers when new transcription text is emitted."
+            },
+            {
+                "name": "Is Final Segment",
+                "text": "True when the current transcribed text represents a finalized segment."
+            },
+            {
+                "name": "Running",
+                "text": "True when speech recognition is actively running."
+            },
+            {
+                "name": "Status",
+                "text": "Human-readable status of the speech recognition engine."
+            }
+        ]
+    }
+}
